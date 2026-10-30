@@ -1,0 +1,1 @@
+Is it worth spinning up a Claude Science project to improve upon the GitHub repository jday96314/QuantumAI so we can generate a better decoder?
