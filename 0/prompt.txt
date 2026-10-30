@@ -1,0 +1,1 @@
+Draft an amendment for Claude Science: question 1 fitting must run on the GPU (RTX 4060 Ti) per D-PRA245-06, or stay as Windows screening only. Put it on my clipboard.
