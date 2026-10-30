@@ -1,0 +1,77 @@
+It worked, next prompt?
+
+
+```
+
+<pasted_content id="6c4c">
+I'll locate every "field by field" claim and check the open reviewer findings first.
+
+I found one open reviewer finding, matching Chris's point about an unsupported "field by field" claim on line 3 that's absent from the JSON. I'll add a corrected comparison block for it, starting with the check in the harness.
+
+The edit tool failed to write and left the original file unchanged. I'll retry once.
+
+The retry wrote the file. Next I'll reload the harness and run the check on v7's `chem_verify.json`.
+
+All assertions pass: of the 14 shared fields, 11 match exactly (though `temporary_qubits` only agrees coincidentally since max(321, 84)=321) and 3 differ only in their ANGLE terms. I'll note this in the notes along with the line 3 claim, a short mapping table in section 2, and the new harness hash.
+
+Next I'll update the JSON, add the missing blank line after the scores sentence, normalise the md's mixed CRLF/LF line endings, and re-hash the inputs against `input_sha256.tsv`.
+
+No input file changed. `input_sha256.tsv` lists only the 56 inputs, none under `out\`, so it stays as it is. Next I'll read the edited passages back and list the final files with their hashes.
+
+The edits read back correctly. I'll save the three changed files as new versions of their artifacts. The tsv is unchanged, and its hash still equals the saved artifact's checksum.
+
+I've corrected the statement, and the new check passes. The notes and JSON now say 11 of 14 fields match directly and the other 3 differ only by the ANGLE terms; both still say the scores match the verifier exactly.
+
+**Changed lines**
+
+`out\notes\2026-10-26_section8_reproduction.md`
+
+- **Line 3, before:** "The `SpinFreeData_V1` cost split matches `chem_verify.json` field by field."
+- **Line 3, after:** "For the `SpinFreeData_V1` cost split, 11 of 14 fields match `chem_verify.json` directly; the other 3 differ only by the ANGLE terms (10,032 ANGLE Toffolis; 32 = J·brot word-register qubits), see §2. Both scores match the verifier exactly."
+- **§2, new paragraph and table (lines 46–52), inserted after line 44.** Line 44 itself ("Both scores equal the verifier's…") is unchanged. The new paragraph says the two functions use the same field names for different scopes. It also says that one of the 11 direct matches, `temporary_qubits`, is itself a name clash: it agrees only because max(321 inner, 84 ANGLE) = 321. The table has your three rows (`toffoli` 13,660 / 23,692; `persistent_qubits` 87 / 119; `qubits` 408 / 440).
+- **Line 80, harness SHA-256:**
+  - before: `48f17144…dafa72e`
+  - after: `0c51e59580976ebab596ebdad6d9321e636b6636e9b5cb08a3cf65e2b038163e`; adds `check_resources_against_verifier`.
+- **Line endings:** I normalised the file to LF, because the edits had left it with 79 CRLF and 9 LF line endings. That changes every byte of the file but none of the text.
+
+`out\notes\section8_reproduction.json`
+
+- **Comparison block:** the JSON never contained "field by field", so there was nothing to replace. I added a `cost_model_comparison_v7` block instead. It holds the same statement, the `temporary_qubits` note and the full check result.
+- **Harness hash:** `harness.sha256` now reads `48f17144…` → `0c51e595…`.
+
+**New check: `check_resources_against_verifier`, run on v7's `chem_verify.json`.** All assertions pass.
+
+| Identity | Values | Result |
+|---|---|---|
+| heuristic toffoli + ANGLE Toffolis == total toffoli | 13,660 + 10,032 = 23,692 | ✓ |
+| heuristic persistent + J·brot == total persistent | 87 + 32 = 119 | ✓ |
+| heuristic qubits + J·brot == total qubits | 408 + 32 = 440 | ✓ |
+
+It also asserts four more things, all passing:
+- the 10 same-name fields that mean the same thing in both are equal;
+- the verifier's `heuristic_*` fields equal the model's state-prep values;
+- `angles_persistent_qubits` = J·brot = 32;
+- total `temporary_qubits` = max(heuristic 321, ANGLE 84) = 321.
+
+The third identity only holds while the state-prep temporaries are at least the ANGLE temporaries. So the check asserts that as a precondition, and it will fail loudly for any future candidate where that isn't true.
+
+**`input_sha256.tsv`:** I re-hashed all 56 inputs and none changed. The tsv lists only inputs, not anything under `out\`, so it stays as it was.
+
+**Final files**
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `out\notes\2026-10-26_section8_reproduction.md` | 7,938 | `21b53d6436a3bfcdde5ab2b8a976836c6372ef18889e3a79f873e1ef38493b45` |
+| `out\notes\input_sha256.tsv` | 6,666 | `acaacb581f61d82550da12c71415ec9b5c3a401c0f417e514b39ed3b0213224f` (unchanged) |
+| `out\notes\section8_reproduction.json` | 5,987 | `49e0fd5a7745919a98a74b5cec5240404c2efe016e968507dfb80d1a90fc6828` |
+| `out\harness\vqcc_eval.py` | 9,490 | `0c51e59580976ebab596ebdad6d9321e636b6636e9b5cb08a3cf65e2b038163e` |
+
+I've marked the reviewer's finding as addressed. Question 1 waits for your next message.
+
+Files:
+- [2026-10-26_section8_reproduction.md](df2e6dcc-6cfd-478e-ace6-221d19a18168)
+- [section8_reproduction.json](cfa16e7b-4d88-4c63-9ebf-5862f9546fca)
+- [vqcc_eval.py](68dd6ee1-36c9-493b-9adc-090e3f1f4fd3)
+</pasted_content id="6c4c">
+
+```
