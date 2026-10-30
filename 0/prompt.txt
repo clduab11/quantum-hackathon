@@ -1,0 +1,1 @@
+https://www.kaggle.com/code/metric/google-quantum-ai-metric linked is the Google Quantum AI Metric Competition Notebook
