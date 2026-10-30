@@ -1,0 +1,14 @@
+@"C:\Users\cld-main\Proton Drive\clduab11\My files\70_library\2026-07-07_quantum-computing-10-terms-briefing_quantum.pdf"
+Claude, activate any Connectors, Skills, Plugins we need for our next quantum project. We will be realigning `qrc-thresher` and our Claude Science work into the following hackathon which will be spearheaded by my Paperclip agents and progress kept track of by Linear (additionally, we can utilize Claude Science if needed).
+
+The hackathon is located here...
+https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation
+
+And the GitHub repo for this is located here...
+https://github.com/clduab11/quantum-hackathon
+
+I've attached a relevant PDF for the first idea to go off of, and am leaning on your expertise and requisite training/knowledge to help put together a prompt for the-high-table in order to win this hackathon as a solo founder & builder. We can additionally utilize Microsoft's Majorana work if it fits in this profile (but watch out for the scientific backlash). Additionally, I want to see if anything in OpenAI's open repo of mathematics can assist at https://github.com/openai/math/tree/main/ . 
+
+Resources here https://heypcb.ai/world can be utilized if we have something that can be designed from a hardware perspective.
+
+Ask any questions needed prior to generating the requested prompt.
