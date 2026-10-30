@@ -1,0 +1,1 @@
+Once Claude Science has fixed the notes, commit out\notes and out\harness to op-vqcc/dfthcsos-factorization in the WSL repo and open a PR. Don't merge it.
