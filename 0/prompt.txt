@@ -1,0 +1,1 @@
+Draft the Claude Science project brief for the dfthcsos factorization lane, seeded from the public Apache-2.0 v7 lineage, with jday96314's docs as a dead-ends list. Put it in the scratchpad, not the Desktop repo. Also, fire up Claude Science for me in order for me to copy and paste the project brief into it.
