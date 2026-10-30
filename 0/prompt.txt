@@ -1,0 +1,1 @@
+Yes, download ahmedberatozer/vqcc-v7-chemistry from Kaggle into the WSL data/vqcc-v7-chemistry/ folder, without using any Kaggle credentials. Tell me first if it needs a login.
