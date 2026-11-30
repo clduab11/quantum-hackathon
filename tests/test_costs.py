@@ -14,12 +14,27 @@ from invsqrt.verify_submission_invsqrt import rotation_t_count
 @pytest.mark.parametrize('failures,epsilon,repetition', [
     (0, 0.0008660587301657926, 1.1912604648115832),
     (1, 0.0009104197583220583, 1.1967314991687559),
+    # Failure price ladder at 102,400 shots, from the package helper (read 2026-11-30).
+    (2, 0.0009488155716079551, 1.2013880602795501),
+    (3, 0.000983909102617945, 1.2055843238398525),
+    (4, 0.001016763883917165, 1.209464049815962),
+    (5, 0.0010479495500463393, 1.2131052140444296),
+    (8, 0.0011344950381555927, 1.2230139975925918),
 ])
 def test_confidence_and_repetition(failures, epsilon, repetition):
     upper = clopper_pearson_upper_bound(failures, 102400, log2_delta=-128)
     assert upper == pytest.approx(epsilon, rel=1e-12)
     assert repetition_overhead(upper) == pytest.approx(repetition, rel=1e-12)
     assert repetition_overhead(upper) == math.log(2) / -math.log(.5 + 2 * math.sqrt(upper))
+
+
+@pytest.mark.parametrize('failures,percent', [(1, 0.459), (2, 0.850), (3, 1.202), (4, 1.528), (5, 1.834), (8, 2.666)])
+def test_failed_shots_raise_dqi_cost_in_steps(failures, percent):
+    # dqi cost is R * Q^2 * Toffoli, so at fixed Q and Toffoli a failed shot moves cost by R alone.
+    # The first failure costs 0.459%: worth taking only for a saving larger than that.
+    clean = repetition_overhead(clopper_pearson_upper_bound(0, 102400, log2_delta=-128))
+    failed = repetition_overhead(clopper_pearson_upper_bound(failures, 102400, log2_delta=-128))
+    assert 100 * (dqi_cost(900, 316111.1, failed) / dqi_cost(900, 316111.1, clean) - 1) == pytest.approx(percent, abs=1e-3)
 
 
 def test_zero_failure_bound_without_loss_of_precision():
