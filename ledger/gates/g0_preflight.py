@@ -11,8 +11,17 @@ from harness.archive import unpack
 from harness.runtime import load_metric
 
 
-def parse_submission(root, metric=None):
+TASKS = ('invsqrt', 'dqi', 'dfthcsos')
+
+
+def parse_submission(root, metric=None, tasks=None):
+    """Parse a submission directory. G0 parses every task. `tasks` limits parsing to the named
+    ones, so the multi-salt sweep can hold one large circuit in memory at a time; every file name
+    is still resolved and checked first."""
     metric = metric or load_metric()
+    wanted = set(TASKS if tasks is None else tasks)
+    if not wanted or not wanted <= set(TASKS):
+        raise ValueError(f'tasks must name some of {TASKS}.')
     from dfthcsos import verify as dfthc
     from dfthcsos.scoreinfra.reference import FACTORIZATION_KEYS, ORBITALS
     from dqi import verify_submission_dqi as dqi
@@ -46,15 +55,20 @@ def parse_submission(root, metric=None):
     }
     if set(npz_spec) != {*FACTORIZATION_KEYS, 'tree_edges'}:
         raise ValueError('Verifier factorization keys changed; review the metric NPZ spec.')
-    arrays = read(npz_path, metric.read_npz, npz_spec)
-    invsqrt = read(inv_path, metric.read_circuit, 1)
-    if invsqrt.num_registers != 1:
-        raise ValueError('invsqrt must have exactly one named register.')
-    spec = dqi.ProblemSpecDQI.benchmark_instance()
-    return {'invsqrt': invsqrt,
-            'dqi': read(dqi_path, metric.read_circuit, spec.n + spec.m),
-            'angles': [read(angle_paths[s], metric.read_circuit, dfthc.QUBIT_CAP) for s in stems],
-            'tree_edges': arrays.pop('tree_edges'), 'factorization': arrays}
+    checked = {}
+    arrays = read(npz_path, metric.read_npz, npz_spec) if 'dfthcsos' in wanted else None
+    if 'invsqrt' in wanted:
+        checked['invsqrt'] = read(inv_path, metric.read_circuit, 1)
+        if checked['invsqrt'].num_registers != 1:
+            raise ValueError('invsqrt must have exactly one named register.')
+    if 'dqi' in wanted:
+        spec = dqi.ProblemSpecDQI.benchmark_instance()
+        checked['dqi'] = read(dqi_path, metric.read_circuit, spec.n + spec.m)
+    if 'dfthcsos' in wanted:
+        checked['angles'] = [read(angle_paths[s], metric.read_circuit, dfthc.QUBIT_CAP) for s in stems]
+        checked['tree_edges'] = arrays.pop('tree_edges')
+        checked['factorization'] = arrays
+    return checked
 
 
 def preflight(submission_dir: Path) -> dict:

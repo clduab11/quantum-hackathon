@@ -30,17 +30,22 @@ def fingerprint():
             'packages': {n: importlib.metadata.version(n) for n in ('numpy', 'scipy', 'pandas')}}
 
 
-def verify_all(checked):
+def task_calls(checked, salt=LOCAL_SALT):
+    """One full-shot verifier call per task, all under `salt`. G3 uses the fixed public salt;
+    `harness/salt_sweep.py` passes others to measure how a submission fares under an unknown one."""
     from invsqrt import verify_submission_invsqrt as inv
     from dqi import verify_submission_dqi as dqi
     from dfthcsos import verify as df
-    calls = {
-        'invsqrt': lambda: inv.verify(checked['invsqrt'], inv.ProblemSpecInvSqrt.for_n_p(10), salt=LOCAL_SALT),
-        'dqi': lambda: dqi.verify(checked['dqi'], dqi.ProblemSpecDQI.benchmark_instance(), salt=LOCAL_SALT),
+    return {
+        'invsqrt': lambda: inv.verify(checked['invsqrt'], inv.ProblemSpecInvSqrt.for_n_p(10), salt=salt),
+        'dqi': lambda: dqi.verify(checked['dqi'], dqi.ProblemSpecDQI.benchmark_instance(), salt=salt),
         'dfthcsos': lambda: df.verify(checked['angles'], checked['factorization'], checked['tree_edges'],
-                                    salt=LOCAL_SALT, shots_per_address=df.SHOTS_PER_ADDRESS),
+                                    salt=salt, shots_per_address=df.SHOTS_PER_ADDRESS),
     }
-    for name, call in calls.items():
+
+
+def verify_all(checked):
+    for name, call in task_calls(checked).items():
         print(f'Verifying {name} (full shots)...', file=sys.stderr, flush=True)
         start = time.monotonic()
         result = call()
