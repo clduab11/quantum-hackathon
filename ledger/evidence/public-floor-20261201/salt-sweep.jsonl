@@ -6,3 +6,4 @@
 {"task": "invsqrt", "salt": "PRX334_PRIVATE_SALT_SWEEP_0002", "status": "PASS", "seconds": 2098.5372707000934, "cost": 60566.556204201595, "Q": 36, "toffoli": 1446.3135445897608, "worst_error_over_tolerance": 0.9988234118645649, "rotation_eps": 3.0347127157720326e-13}
 {"task": "dqi", "salt": "PRX334_PRIVATE_SALT_SWEEP_0001", "status": "PASS", "seconds": 2750.7664705999196, "cost": 305022852895.0009, "Q": 900, "toffoli": 316111.74419921875, "failures": 0, "repetition": 1.1912604648115832}
 {"task": "dqi", "salt": "PRX334_PRIVATE_SALT_SWEEP_0002", "status": "PASS", "seconds": 2713.2379606999457, "cost": 307613275612.3834, "Q": 900, "toffoli": 316108.91486328124, "failures": 2, "repetition": 1.2013880602795501}
+{"task": "dqi", "salt": "PRX334_PRIVATE_SALT_SWEEP_0003", "status": "PASS", "seconds": 2671.6302008000202, "cost": 307618230041.12573, "Q": 900, "toffoli": 316114.00612304686, "failures": 2, "repetition": 1.2013880602795501}
