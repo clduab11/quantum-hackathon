@@ -1,0 +1,32 @@
+{
+  "candidate_id": "submission-015",
+  "commands": [
+    "kaggle competitions submissions google-verifiable-quantum-circuit-compilation --csv (Kaggle CLI 2.2.4, Chris's configured account); row ref 59225374 copied to ledger/evidence/public-floor-20261201b/kaggle-result.csv",
+    "public leaderboard read 2026-12-01T23:08:55Z through Kaggle's public page API (4035 rows; our row matched on TeamId 17188255)"
+  ],
+  "kaggle": {
+    "competition": "google-verifiable-quantum-circuit-compilation",
+    "date": "2026-12-01T22:35:09.133Z",
+    "description": "submission-015 public-floor-20261201b zip 6edfbd66 Elias T.-H. Shieh invsqrt 36q + konradbhopenottaken dqi 900q + goodpjw2008 chemistry, Apache-2.0 vendored, local 33.35437",
+    "fileName": "submission.zip",
+    "publicScore": "33.40543",
+    "ref": 59225374,
+    "status": "COMPLETE",
+    "totalBytes": 151391338
+  },
+  "kind": "kaggle_public_score",
+  "leaderboard": {
+    "leader_score": "35.08412",
+    "prize_line_place": 6,
+    "prize_line_score": "33.84716",
+    "rank": 143,
+    "read_at_utc": "2026-12-01T23:08:55+00:00",
+    "teams": 4035
+  },
+  "local_geometric_mean": 33.35436632429478,
+  "notes": "Public score read back with the Kaggle CLI after the single upload attempt (status COMPLETE at the 23:08:36Z poll). Kaggle public 33.40543 against a local fixed-salt G3 geometric mean of 33.35436632429478: the gap is the one failed dqi shot of our fixed salt. Kaggle's score implies a dqi ratio of 80.123, the zero-failure price; the dqi file is byte-identical to submission-014's, so its public tests are the same. Under our sweep salts the bundle prices between 33.31 and 33.41, and only the decoder moves it.",
+  "operator": "clduab11 (Claude Code session for Chris)",
+  "source_candidate_id": "public-floor-20261201b",
+  "timestamp_utc": "2026-12-01T23:08:55+00:00",
+  "zip_sha256": "6edfbd66adb5ff6c9aaed755e09ae22dc5abc59a43cf54646e63e0515d37b5fa"
+}
