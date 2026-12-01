@@ -31,7 +31,8 @@ Against submission-014 the gain is the invsqrt file; the new chemistry weights a
 - dqi: not run again. The file is byte-identical to submission-014's, so the three sweep results in
   `../public-floor-20261201/salt-sweep.jsonl` apply: zero failed shots under sweep salt 0001, two under 0002 and 0003.
 
-So under an unknown salt this bundle should land between about 33.31 and 33.41, and only the decoder moves it.
+So on the four salts measured so far this bundle prices between about 33.31 and 33.41, and only the decoder moves it.
+An unknown salt can fall outside that range.
 
 ## Files
 
