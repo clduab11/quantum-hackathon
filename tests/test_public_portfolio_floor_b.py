@@ -1,0 +1,345 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Candidate public-floor-20261201b: one public notebook output, pinned file by file (D-CLAUDE-20261201-08).
+
+The stager itself is covered by test_public_portfolio.py and test_public_portfolio_mix.py. These
+tests pin what is specific to this candidate: the files, the gate config, the runner and the
+licence records.
+"""
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import re
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+import yaml
+
+from ledger.benchmark_health import declared_input_problems
+from ledger.gates.runner import load_config
+from ledger.registers import decision_rows
+from ledger.run_manifest import vendored_circuit_licence_problems
+from tasks.public_portfolio import gates, generate
+
+REPO = Path(__file__).resolve().parents[1]
+PIN_NAME = 'FLOOR-20261201B.json'
+PIN_PATH = REPO / 'tasks/public_portfolio' / PIN_NAME
+CANDIDATE = 'public-floor-20261201b'
+CONFIG = REPO / f'configs/gates/{CANDIDATE}.yaml'
+MIX_CONFIG = REPO / 'configs/gates/hermes-mix-20261113.yaml'
+RUNNER = REPO / f'ledger/evidence/{CANDIDATE}/run_candidate.py'
+RECORD = f'ledger/evidence/{CANDIDATE}/provenance.md'
+PROVENANCE = REPO / RECORD
+DECISION = REPO / 'docs/decisions/D-CLAUDE-20261201-08.md'
+NOTICE = REPO / 'notices/53-public-floor-b.txt'
+
+SOURCE = 'goodpjw-v46'
+URL = 'https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054'
+VERSION = '46'
+INPUT_DIR = 'inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46'
+OUTPUT_ZIP_SHA256 = '328d6a5250a22e4d11db3029253ecc4fe5e44d4d9d047572c4a62904c7dba2ad'
+INVSQRT = ('4c903fac94428b7f3c6754b6867766ea5c3452c20a5a649815bc8b0494ea4e09', 301473)
+DQI = ('3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f', 1014609960)
+FACTOR = ('4f814bfec859ef805b6b543cd2f40984c5fc9b2cca5a5552e638cece1bfa79f2', 1864776)
+ANGLE_PREFIXES = {0: 'f2004c1f1d12f4a0', 1: '58a6872daeae102b', 2: '29904affa1722a77', 3: '2bb6f847a117ee67',
+                  4: 'f1f4d4fed75c6f69', 5: '2792c29547b3e793', 6: 'f6b73d41c2e9b513', 7: 'fccbd626570dbce0',
+                  8: 'd9b184e454b7e80d', 9: 'c19dcdeb1284cb00', 10: 'e779ca18acaf2c7e', 11: 'a3e64e5547c79c48',
+                  12: 'edf8ba4028da7281', 13: '7d66ccb79fae7466', 14: 'a3310559e88ed16e'}
+# The two files this candidate replaces (public-floor-20261201) must not ride along; the other 16 stay.
+OLD_PIN_PATH = REPO / 'tasks/public_portfolio/FLOOR-20261201.json'
+OLD_INVSQRT = 'c52e0b946cdd58bff7453e7b5db64c81f59cf7d7f0595263b309f575ef361bbc'
+OLD_FACTOR = 'a066c07f026a19159f86f196c8949ac5eee04847cff3a8ebd1fa7196a88b84e8'
+
+
+@pytest.fixture(scope='module')
+def pin():
+    return json.loads(PIN_PATH.read_text(encoding='utf-8'))
+
+
+# --- the pin -------------------------------------------------------------------------------------
+
+
+def test_pins_are_exact(pin):
+    generate.validate_pin(pin)
+    by_name = {f['dataset_file']: (f['sha256'], f['size_bytes']) for f in pin['files']}
+    assert by_name['invsqrt.kmb'] == INVSQRT
+    assert by_name['dqi.kmb'] == DQI
+    assert by_name['dfthcsos__submission.npz'] == FACTOR
+    assert {k: by_name[f'dfthcsos__angle_k_{k}.kmb'][0][:16] for k in range(15)} == ANGLE_PREFIXES
+    assert len(pin['files']) == 18 and {f['source'] for f in pin['files']} == {SOURCE}
+    assert sum(f['kind'] == 'vendored_circuit' for f in pin['files']) == 17
+    (npz,) = [f for f in pin['files'] if f['kind'] == 'package_input']
+    assert npz['output'] == 'dfthcsos/submission.npz'
+
+
+def test_task_map(pin):
+    by_task: dict[str, set] = {}
+    for f in pin['files']:
+        by_task.setdefault(f['task'], set()).add(f['output'])
+    assert by_task == {'invsqrt': {'invsqrt.kmb'}, 'dqi': {'dqi.kmb'},
+                       'dfthcsos': {f'dfthcsos/angle_k_{k}.kmb' for k in range(15)} | {'dfthcsos/submission.npz'}}
+
+
+def test_source_is_pinned_by_url_version_and_licence(pin):
+    assert set(pin['sources']) == {SOURCE}
+    source = pin['sources'][SOURCE]
+    assert (source['source_url'], source['version'], source['input_dir']) == (URL, VERSION, INPUT_DIR)
+    assert source['licence'] == 'Apache-2.0' and source['output_zip_sha256'] == OUTPUT_ZIP_SHA256
+    assert pin['licence_record'] == RECORD and pin['decision'] == 'D-CLAUDE-20261201-08'
+
+
+def test_only_the_invsqrt_and_the_factor_differ_from_the_first_floor(pin):
+    assert not {OLD_INVSQRT, OLD_FACTOR} & {f['sha256'] for f in pin['files']}
+    old = {f['output']: f['sha256'] for f in json.loads(OLD_PIN_PATH.read_text(encoding='utf-8'))['files']}
+    assert (old['invsqrt.kmb'], old['dfthcsos/submission.npz']) == (OLD_INVSQRT, OLD_FACTOR)
+    new = {f['output']: f['sha256'] for f in pin['files']}
+    assert sorted(o for o in new if new[o] != old.get(o)) == ['dfthcsos/submission.npz', 'invsqrt.kmb']
+    assert set(new) == set(old)
+
+
+# --- gates ---------------------------------------------------------------------------------------
+
+
+def _fake_kickmix(monkeypatch, num_qubits=36):
+    import sys
+    from types import ModuleType
+
+    class Circuit:
+        register_data = {'x': range(22)}
+
+        def __init__(self):
+            self.num_qubits = num_qubits
+
+        @classmethod
+        def from_file(cls, path):
+            return cls()
+
+        def operation_statistics(self):
+            return SimpleNamespace(num_toffoli_like=3)
+
+    module = ModuleType('kickmix')
+    module.Circuit = Circuit
+    monkeypatch.setitem(sys.modules, 'kickmix', module)
+
+
+def test_invsqrt_hooks_check_this_pin_and_no_other(tmp_path, monkeypatch):
+    blob = b'toy floor invsqrt\n' * 3
+    toy = {'files': [{'task': 'invsqrt', 'output': 'invsqrt.kmb', 'size_bytes': len(blob),
+                      'sha256': hashlib.sha256(blob).hexdigest()}]}
+    monkeypatch.setattr(gates, 'floor_b_pin', lambda: toy)
+    _fake_kickmix(monkeypatch)
+    (tmp_path / 'invsqrt.kmb').write_bytes(blob)
+    result = gates.g1_floor_b_invsqrt(tmp_path)
+    assert result['status'] == 'PASS' and result['sha256'] == toy['files'][0]['sha256']
+    assert result['num_qubits'] == 36
+    assert gates.g1_invsqrt(tmp_path)['status'].startswith('FAIL')      # the v12 pin still guards v12
+    assert gates.g1_mix_invsqrt(tmp_path)['status'].startswith('FAIL')  # and the mix pin the mix
+    assert gates.g1_floor_invsqrt(tmp_path)['status'].startswith('FAIL')  # and the first floor pin its own
+    (tmp_path / 'invsqrt.kmb').write_bytes(b'x' * len(blob))
+    assert gates.g1_floor_b_invsqrt(tmp_path)['status'].startswith('FAIL')
+    assert gates.g2_floor_b_invsqrt(tmp_path)['status'].startswith('FAIL')
+
+
+def test_floor_b_pin_is_the_committed_file():
+    assert gates.floor_b_pin() == json.loads(PIN_PATH.read_text(encoding='utf-8'))
+
+
+# --- gate config ---------------------------------------------------------------------------------
+
+
+@pytest.fixture(scope='module')
+def config():
+    return load_config(CONFIG)
+
+
+@pytest.fixture(scope='module')
+def raw():
+    return yaml.safe_load(CONFIG.read_text(encoding='utf-8'))
+
+
+def test_config_gates_are_the_mix_gates_but_for_the_hook_and_the_chemistry_shots(config, raw):
+    assert [g.id for g in config.gates] == ['G0', 'G1', 'G2', 'G3', 'G4', 'G5']
+    assert [g.id for g in config.gates if g.waivable] == []
+    mix = yaml.safe_load(MIX_CONFIG.read_text(encoding='utf-8'))
+    mine = {g['id']: g for g in raw['gates']}
+    theirs = {g['id']: g for g in mix['gates']}
+    for gate in ('G0', 'G4', 'G5'):
+        assert mine[gate] == theirs[gate]
+    assert raw['salt_label'] == mix['salt_label']
+    assert mine['G1']['params']['hooks'] == {'invsqrt': 'tasks.public_portfolio.gates:g1_floor_b_invsqrt',
+                                             'dqi': 'tasks.dqi.gates:g1_smoke',
+                                             'dfthcsos': 'tasks.dfthcsos.gates:g1_smoke'}
+    assert mine['G2']['params']['hooks'] == {'invsqrt': 'tasks.public_portfolio.gates:g2_floor_b_invsqrt',
+                                             'dqi': 'tasks.dqi.gates:g2_proxy',
+                                             'dfthcsos': 'tasks.dfthcsos.gates:g2_proxy'}
+    # 1,219 angle words x 64 shots each; the mix's factor has 1,220 words (78,080 shots).
+    assert mine['G3']['params']['expected_shots'] == {'invsqrt': 200540928, 'dqi': 102400, 'dfthcsos': 78016}
+    theirs['G3']['params']['expected_shots']['dfthcsos'] = 78016
+    assert mine['G3'] == theirs['G3']
+
+
+def test_config_generators_stage_from_this_pin(config):
+    for task in generate.TASKS:
+        assert config.generators[task] == ['{python}', '-m', 'tasks.public_portfolio.generate',
+                                           '--pin', PIN_NAME, '--task', task, '--out', '{out}']
+
+
+def test_config_inputs_equal_the_pins(config, pin):
+    flat = {e['path']: (task, e) for task, entries in config.inputs.items() for e in entries}
+    want = {f"{INPUT_DIR}/{f['dataset_file']}": f for f in pin['files']}
+    assert set(flat) == set(want)
+    for path, (task, entry) in flat.items():
+        pinned = want[path]
+        assert task == pinned['task'] and entry['sha256'] == pinned['sha256']
+        assert declared_input_problems(task, entry) == []
+        if pinned['kind'] == 'vendored_circuit':
+            assert entry == {'kind': 'vendored_circuit', 'path': path, 'sha256': pinned['sha256'],
+                             'source_url': URL, 'version': VERSION, 'licence': 'Apache-2.0',
+                             'licence_record': RECORD}
+        else:
+            assert entry == {'path': path, 'sha256': pinned['sha256']}
+    assert vendored_circuit_licence_problems(config.inputs) == []
+    assert 'k256' not in CONFIG.read_text(encoding='utf-8').lower()
+
+
+# --- runner --------------------------------------------------------------------------------------
+
+
+def _runner():
+    spec = importlib.util.spec_from_file_location('public_floor_b_run_candidate', RUNNER)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_runner_identity():
+    run = _runner()
+    assert run.CANDIDATE_ID == CANDIDATE and run.PARENT_ID == 'public-floor-20261201'
+    assert run.CONFIG == CONFIG and run.SOURCE == PIN_PATH
+    assert re.fullmatch(r'[0-9a-f]{64}', run.ZIP_SHA256) and run.ZIP_SIZE > 0
+    for rel in ('tasks/public_portfolio', f'configs/gates/{CANDIDATE}.yaml',
+                f'ledger/evidence/{CANDIDATE}/run_candidate.py', RECORD,
+                'docs/decisions/D-CLAUDE-20261201-08.md', 'notices/53-public-floor-b.txt',
+                'ledger/benchmark_health.py', 'ledger/gates', 'harness'):
+        assert rel in run.CANDIDATE_PATHS
+    assert f'ledger/evidence/{CANDIDATE}' not in run.CANDIDATE_PATHS
+
+
+def test_runner_refuses_another_zip(tmp_path):
+    other = tmp_path / 'other.zip'
+    other.write_bytes(b'not the candidate')
+    with pytest.raises(ValueError, match='expected the built candidate'):
+        _runner().check_zip(other)
+
+
+def test_runner_resumes_only_this_zip_at_the_recorded_revision(tmp_path):
+    run = _runner()
+    path = tmp_path / 'manifest.json'
+    recorded = SimpleNamespace(zip_sha256=run.ZIP_SHA256, generator_commit='a' * 40)
+    run.check_resume(recorded, 'a' * 40, path)
+    with pytest.raises(ValueError, match='another zip'):
+        run.check_resume(SimpleNamespace(zip_sha256='0' * 64, generator_commit='a' * 40), 'a' * 40, path)
+    with pytest.raises(ValueError, match='HEAD is ' + 'b' * 40):
+        run.check_resume(recorded, 'b' * 40, path)
+
+
+def test_runner_refuses_to_resume_on_other_declared_inputs(tmp_path):
+    run = _runner()
+    path = tmp_path / 'manifest.json'
+    inputs = {'invsqrt': [{'path': 'a', 'sha256': '1' * 64}]}
+    other = {'invsqrt': [{'path': 'a', 'sha256': '2' * 64}]}
+    gated = SimpleNamespace(zip_sha256=run.ZIP_SHA256, generator_commit='a' * 40, gates=['G0'],
+                            declared_inputs=inputs)
+    run.check_resume(gated, 'a' * 40, path, inputs)
+    with pytest.raises(ValueError, match='other declared inputs'):
+        run.check_resume(gated, 'a' * 40, path, other)
+    # A manifest written before any gate ran has recorded no inputs yet; nothing can be stale.
+    fresh = SimpleNamespace(zip_sha256=run.ZIP_SHA256, generator_commit='a' * 40, gates=[],
+                            declared_inputs={})
+    run.check_resume(fresh, 'a' * 40, path, inputs)
+
+
+def _upload_helper():
+    spec = importlib.util.spec_from_file_location('public_floor_b_upload',
+                                                  RUNNER.with_name('upload_submission.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_upload_helper_uploads_only_the_gated_bytes(tmp_path, monkeypatch, capsys):
+    helper = _upload_helper()
+    assert helper.GATED_SHA256 == _runner().ZIP_SHA256
+    other = tmp_path / 'swapped.zip'
+    other.write_bytes(b'not the gated zip')
+    monkeypatch.setattr(helper, 'LOG', str(tmp_path / 'upload.log'))
+
+    def no_kaggle(*args, **kwargs):
+        raise AssertionError('the Kaggle CLI must not be called for other bytes')
+
+    monkeypatch.setattr(helper, 'rows', no_kaggle)
+    monkeypatch.setattr(helper.subprocess, 'run', no_kaggle)
+    assert helper.main(['upload_submission.py', 'a message', str(other)]) == 1
+    assert 'nothing uploaded' in capsys.readouterr().err
+
+
+def test_runner_pins_and_provenance_per_task():
+    run = _runner()
+    expected = run.pinned_files()
+    assert expected['invsqrt'] == {'invsqrt.kmb': INVSQRT[0]}
+    assert expected['dqi'] == {'dqi.kmb': DQI[0]}
+    assert len(expected['dfthcsos']) == 16
+    assert expected['dfthcsos']['dfthcsos/submission.npz'] == FACTOR[0]
+    manifest = SimpleNamespace(tasks={t: SimpleNamespace(files=dict(f)) for t, f in expected.items()})
+    run.check_pins(manifest)
+    manifest.tasks['dqi'].files = {'dqi.kmb': '0' * 64}
+    with pytest.raises(ValueError, match='dqi'):
+        run.check_pins(manifest)
+    for record in run.provenance().values():
+        assert record.parent_url == URL
+        assert record.licence == 'Apache-2.0' and 'not certified' in record.notes
+
+
+def test_runner_refuses_uncommitted_candidate_paths(monkeypatch):
+    run = _runner()
+    monkeypatch.setattr(run.subprocess, 'check_output', lambda argv, **kw: '?? x\n')
+    with pytest.raises(ValueError, match='commit the candidate'):
+        run.check_committed()
+
+
+# --- records -------------------------------------------------------------------------------------
+
+
+def test_decision_records_the_direction_and_the_open_review():
+    (row,) = [r for r in decision_rows(REPO) if r.id == 'D-CLAUDE-20261201-08']
+    text = DECISION.read_text(encoding='utf-8')
+    assert len([ln for ln in text.splitlines() if ln.strip()]) == 1
+    for needle in ('2027-01-20', 'licen', 'deferred', 'D-HERMES-20261113-01', 'D-HERMES-20261126-01',
+                   'D-CLAUDE-20261130-01', 'goodpjw2008', 'Elias T.-H. Shieh', 'maoxin123', 'konradbhopenottaken',
+                   'jday96314', 'Syed Asad Ali', '4c903fac', '3fb3bafb', '4f814bfe', 'not prize money',
+                   'No gate is waived', 'waits for'):
+        assert needle in text, needle
+    assert row.date == '2026-12-01'
+
+
+def test_provenance_names_every_pin_the_source_and_the_limits(pin):
+    text = PROVENANCE.read_text(encoding='utf-8')
+    for f in pin['files']:
+        assert f['sha256'] in text and f['dataset_file'] in text
+    assert URL in text and OUTPUT_ZIP_SHA256 in text
+    lowered = text.lower()
+    assert 'not certified' in lowered and '2027-01-20' in text and 'D-CLAUDE-20261201-08' in text
+    assert 'k256' in lowered and 'jday96314' in text and 'unconfirmed' in lowered
+    assert 'not prize money' in lowered
+
+
+def test_notice_is_one_valid_bullet_file_that_names_the_original_builder_first():
+    text = NOTICE.read_text(encoding='utf-8')
+    lines = text.splitlines()
+    assert text.endswith('\n') and all(line.startswith('- ') for line in lines)
+    assert 'Syed Asad Ali' in lines[0] and 'must name "Syed Asad Ali" as the original' in lines[0]
+    for needle in ('goodpjw2008', 'Elias T.-H. Shieh', 'maoxin123', 'konradbhopenottaken', 'Tony Li', 'ozertuu',
+                   'Apache', URL):
+        assert needle in text, needle
