@@ -234,6 +234,17 @@ def test_runner_refuses_another_zip(tmp_path):
         _runner().check_zip(other)
 
 
+def test_runner_resumes_only_this_zip_at_the_recorded_revision(tmp_path):
+    run = _runner()
+    path = tmp_path / 'manifest.json'
+    recorded = SimpleNamespace(zip_sha256=run.ZIP_SHA256, generator_commit='a' * 40)
+    run.check_resume(recorded, 'a' * 40, path)
+    with pytest.raises(ValueError, match='another zip'):
+        run.check_resume(SimpleNamespace(zip_sha256='0' * 64, generator_commit='a' * 40), 'a' * 40, path)
+    with pytest.raises(ValueError, match='HEAD is ' + 'b' * 40):
+        run.check_resume(recorded, 'b' * 40, path)
+
+
 def test_runner_pins_and_provenance_per_task():
     run = _runner()
     expected = run.pinned_files()

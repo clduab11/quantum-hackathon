@@ -107,6 +107,19 @@ def check_committed() -> str:
     return subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
 
 
+def check_resume(manifest, head: str, path) -> None:
+    """A manifest is resumed only for this zip and at the revision it recorded.
+
+    G5 rebuilds the recorded revision, while the gate hooks and the config come from the checkout, so
+    resuming at another HEAD would put evidence from two revisions in one manifest.
+    """
+    if manifest.zip_sha256 != ZIP_SHA256:
+        raise ValueError(f'{path} records another zip; refusing to mix evidence')
+    if manifest.generator_commit != head:
+        raise ValueError(f'{path} recorded revision {manifest.generator_commit}, HEAD is {head}; '
+                         'check out the recorded revision to resume')
+
+
 def check_pins(manifest) -> None:
     for task, files in pinned_files().items():
         if dict(manifest.tasks[task].files) != files:
@@ -130,8 +143,7 @@ def main(argv=None) -> int:
         path = MANIFESTS_DIR / 'candidates' / f'{CANDIDATE_ID}.json'
         if path.exists():
             manifest = read_manifest(path)
-            if manifest.zip_sha256 != ZIP_SHA256:
-                raise ValueError(f'{path} records another zip; refusing to mix evidence')
+            check_resume(manifest, head, path)
         else:
             manifest = start_candidate(zip_path, CANDIDATE_ID, provenance(),
                                        parent_candidate_id=PARENT_ID, notes=NOTES)
