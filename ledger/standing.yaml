@@ -12,29 +12,29 @@
 schema: 1
 
 leaderboard:
-  # 2026-12-01 full public board read at 00:10Z (3992 teams) through Kaggle's public page API,
-  # Claude session for Chris. Our best public entry is still submission-013 (27.28993), now rank
-  # 2086. Top of the board: #1 Cat with 2 Qubits 35.00685, #2 Entangled Team 34.95780, #6 33.77708,
-  # #17 33.46983 (last gold). 243 teams sit at or above 33.3279, the best public bundle. Prior
-  # standing was the 2026-11-26 read (rank 1888 of 3784 at 27.28993; #1 34.50408; #6 33.53418).
-  read_at_utc: "2026-12-01T00:10:00+00:00"
-  our_score: 27.28993         # our public score when the rank was read
-  rank: 2086
-  teams: 3992
+  # 2026-12-01 full public board read at 02:45:50Z (3994 teams) through Kaggle's public page API,
+  # Claude session for Chris, after submission-014 scored 33.32790. Rank 130 is Kaggle's own Rank
+  # field; 186 teams share the score and 293 are at or above it. Top of the board: #1 Cat with 2
+  # Qubits 35.00685, #2 Entangled Team 35.00306, #6 33.77708, #17 33.47939 (last gold). Prior
+  # standing was the 00:10Z read the same day (rank 2086 of 3992 at 27.28993, submission-013).
+  read_at_utc: "2026-12-01T02:45:50+00:00"
+  our_score: 33.32790         # our public score when the rank was read
+  rank: 130
+  teams: 3994
   leader_score: 35.00685
   prize_line_place: 6         # last paid place (D-PRA202-14)
   prize_line_score: 33.77708
 
 best_public_per_task:
-  # Kaggle publishes no per-task scores. These are the figures stated in the best public notebooks
-  # (the 33.3279 bundle, Apache-2.0 per each notebook page), not yet our own measurement; Linear
-  # PRX-330 rebuilds and verifies them. Read 2026-11-30 and 2026-12-01:
-  #   invsqrt 34.29: 36 qubits, cost 60,566 (maoxin123).
-  #   dqi 80.12: 900 qubits, about 316,111 Toffolis per shot. This is the value the bundle's board
-  #     score implies, and it equals the zero-failure price; one failed shot would give 79.76.
-  #   dfthcsos 13.47: 405 qubits, T 13,108, lambda_eff 46.9106 (goodpjw2008).
+  # Kaggle publishes no per-task scores. These are the best public circuits, which submission-014
+  # ships unchanged, as we measured them on 2026-12-01 with Google's verifier:
+  #   invsqrt 34.29: 36 qubits, cost 60,566.56, zero failures (maoxin123).
+  #   dqi 80.12: 900 qubits, about 316,112 Toffolis per shot, with no failed shot (measured under one
+  #     sweep salt, and what Kaggle's public draw gave). Under our fixed salt it had one failed shot
+  #     and measured 79.76, which is the "ours" figure on the page.
+  #   dfthcsos 13.47: 405 qubits, T 13,108, lambda_eff 46.9106 (goodpjw2008 loaders, konradbhopenottaken refit).
   # Earlier floor (2026-11-13, our own G3 measurement of the submission-013 mix): 26.37 / 67.85 / 11.36.
-  read_at_utc: "2026-12-01T00:10:00+00:00"
+  read_at_utc: "2026-12-01T02:45:50+00:00"
   invsqrt: 34.29
   dqi: 80.12
   dfthcsos: 13.47
@@ -53,6 +53,7 @@ submission_notes:
   submission-011: "Only change: a cheaper chemistry circuit (dfthcsos), from a denser description of the molecule."
   submission-012: All three circuits replaced by a licensed public set, copied unchanged.
   submission-013: "All three circuits replaced by cheaper licensed public ones, copied unchanged from three public notebooks."
+  submission-014: The best public circuits of the day, copied unchanged.
 
 # The public Kaggle notebook, once it is published. null hides the link.
 notebook_url: null

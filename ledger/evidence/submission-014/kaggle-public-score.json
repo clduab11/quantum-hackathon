@@ -1,0 +1,32 @@
+{
+  "candidate_id": "submission-014",
+  "commands": [
+    "kaggle competitions submissions google-verifiable-quantum-circuit-compilation --csv (Kaggle CLI 2.2.4, Chris's configured account); row ref 59185198 copied to ledger/evidence/public-floor-20261201/kaggle-result.csv",
+    "public leaderboard read 2026-12-01T02:45:50Z through Kaggle's public page API (3994 rows; our row matched on TeamId 17188255)"
+  ],
+  "kaggle": {
+    "competition": "google-verifiable-quantum-circuit-compilation",
+    "date": "2026-12-01T02:12:22.740Z",
+    "description": "submission-014 public-floor-20261201 zip a86f7121 maoxin123 invsqrt 36q + konradbhopenottaken dqi 900q + goodpjw2008 chemistry loaders, Apache-2.0 vendored, local 33.27695",
+    "fileName": "submission.zip",
+    "publicScore": "33.32790",
+    "ref": 59185198,
+    "status": "COMPLETE",
+    "totalBytes": 151390682
+  },
+  "kind": "kaggle_public_score",
+  "leaderboard": {
+    "leader_score": "35.00685",
+    "prize_line_place": 6,
+    "prize_line_score": "33.77708",
+    "rank": 130,
+    "read_at_utc": "2026-12-01T02:45:50+00:00",
+    "teams": 3994
+  },
+  "local_geometric_mean": 33.27694742740853,
+  "notes": "Public score read back with the Kaggle CLI after the single upload attempt (status COMPLETE at the 02:45:39Z poll). Kaggle public 33.32790 against a local fixed-salt G3 geometric mean of 33.27694742740853: the gap is one failed dqi shot. Under our fixed salt the decoder had one value error (ratio 79.7565); the zero-failure price is 80.124, and with our measured invsqrt 34.2891 and dfthcsos 13.4744 that gives 33.3279, so Kaggle's public draw had no failed shot. submission-NNN.json manifests are never rewritten (docs/ledger-schema.md), so the score is recorded here. The circuits are the best public set of the day, copied unchanged from one public notebook output (konradbhopenottaken \"QCC | Best-per-task merge\" version 6: maoxin123 invsqrt, konradbhopenottaken dqi selector rewrite, goodpjw2008 chemistry loaders), Apache-2.0 as stated in the notebook text, shipped as vendored_circuit inputs (D-PRA341-01, D-HERMES-20261126-01, D-CLAUDE-20261201-01), not our own synthesis; the full licence review is due before 2027-01-20. totalBytes is the local candidate zip size from the ledger. Rank 130 is Kaggle's own Rank field in the 02:45:50Z read; 186 teams share 33.32790 and 293 teams are at or above it, so the rank moves as the board does. Multi-salt sweep at this time: dfthcsos three salts at one cost; invsqrt three salts with zero failures; dqi zero and two failed shots under two sweep salts. No salt grinding follows.",
+  "operator": "clduab11 (Claude Code session for Chris)",
+  "source_candidate_id": "public-floor-20261201",
+  "timestamp_utc": "2026-12-01T02:45:50+00:00",
+  "zip_sha256": "a86f7121a7eeae9347a99ee514fc4721cab91fda3f695c3f6f903386c03dafa3"
+}
