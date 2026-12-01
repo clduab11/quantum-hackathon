@@ -22,7 +22,8 @@ The local score is lower than Kaggle's by exactly one failed dqi shot: Kaggle's 
 
 - dfthcsos: fixed salt and two sweep salts, same cost each time.
 - invsqrt: fixed salt and two sweep salts, zero failures each time, worst error over tolerance 0.99882 each time.
-- dqi: zero failed shots under sweep salt 0001 (ratio 80.124) and two under sweep salt 0002 (79.45).
+- dqi: zero failed shots under sweep salt 0001 (ratio 80.124), two under 0002 and two under 0003 (79.45 each).
+  With the one under the fixed salt, that is 1.25 failed shots a run on average over four salts.
 
 So under an unknown salt this bundle should land between about 33.23 and 33.33, and only the decoder moves it.
 
