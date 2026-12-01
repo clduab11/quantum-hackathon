@@ -2,7 +2,9 @@
 """G1/G2 hooks for a pinned public invsqrt circuit (46 qubits at most).
 
 ``g1_invsqrt``/``g2_invsqrt`` check the syed3000 v12 pin (SOURCE.json); ``g1_mix_invsqrt``/
-``g2_mix_invsqrt`` check the three-source mix pin (MIX-20261113.json, D-HERMES-20261113-01).
+``g2_mix_invsqrt`` check the three-source mix pin (MIX-20261113.json, D-HERMES-20261113-01);
+``g1_floor_invsqrt``/``g2_floor_invsqrt`` check the one-source public-floor pin
+(FLOOR-20261201.json, D-CLAUDE-20261201-01).
 
 dqi and dfthcsos reuse the existing hooks unchanged (tasks.dqi.gates, tasks.dfthcsos.gates).
 Those two G1 smokes are builder smoke tests that ignore the submission directory, and the G2
@@ -18,6 +20,7 @@ from pathlib import Path
 from .generate import PIN, load_pin
 
 MIX_PIN_NAME = 'MIX-20261113.json'
+FLOOR_PIN_NAME = 'FLOOR-20261201.json'
 
 SALT = 'PRA171_LOCAL_PUBLIC_FIXED_SALT_0001'
 MAX_QUBITS = 46
@@ -30,6 +33,10 @@ SPEC_SHOTS_PER_X = 1
 
 def mix_pin() -> dict:
     return load_pin(MIX_PIN_NAME)
+
+
+def floor_pin() -> dict:
+    return load_pin(FLOOR_PIN_NAME)
 
 
 def _pinned_invsqrt(pin: dict | None = None) -> dict:
@@ -92,3 +99,11 @@ def g1_mix_invsqrt(submission_dir) -> dict:
 
 def g2_mix_invsqrt(submission_dir) -> dict:
     return g2_invsqrt(submission_dir, mix_pin())
+
+
+def g1_floor_invsqrt(submission_dir) -> dict:
+    return g1_invsqrt(submission_dir, floor_pin())
+
+
+def g2_floor_invsqrt(submission_dir) -> dict:
+    return g2_invsqrt(submission_dir, floor_pin())
