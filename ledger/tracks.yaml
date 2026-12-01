@@ -40,7 +40,7 @@ tracks:
         state: shipped
         note: A licensed public circuit; our own best is 9.78.
       # 2026-11-26 reset (Linear PRX-330, PRX-334); the invsqrt qubit cut is PRX-331.
-      - label: Rebuild and retest the best public set (33.26)
+      - label: Rebuild and retest the best public set (33.33)
         state: in work
 
   - id: B
@@ -75,7 +75,7 @@ tracks:
       - label: Best public decoder, shipped unchanged
         value: 67.85
         state: shipped
-      # 2026-11-26 reset (Linear PRX-332): the best public decoder states 80.10 at 900 qubits.
+      # 2026-11-26 reset (Linear PRX-332): the best public decoder prices at 80.12 at 900 qubits.
       - label: A decoder with fewer than 900 qubits
         state: in work
 

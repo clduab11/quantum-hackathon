@@ -12,31 +12,31 @@
 schema: 1
 
 leaderboard:
-  # 2026-11-26 public-board page read at about 21:58Z (3784 teams), Claude session for Chris
-  # (quantum-hackathon reset, Linear P-PRX-23 status update of the same day). The rank is Chris's
-  # own read of team "Chris Dukes" that day; our best public entry is still submission-013
-  # (27.28993). Top of the board: #1 Cat with 2 Qubits 34.50408, #6 yu4u 33.53418, #17 33.32083
-  # (last gold). Prior standing was the 2026-11-13 21:54:55Z read (rank 140 of 3002 at 27.28993;
-  # #1 29.90871; #6 28.56411).
-  read_at_utc: "2026-11-26T21:58:00+00:00"
+  # 2026-12-01 full public board read at 00:10Z (3992 teams) through Kaggle's public page API,
+  # Claude session for Chris. Our best public entry is still submission-013 (27.28993), now rank
+  # 2086. Top of the board: #1 Cat with 2 Qubits 35.00685, #2 Entangled Team 34.95780, #6 33.77708,
+  # #17 33.46983 (last gold). 243 teams sit at or above 33.3279, the best public bundle. Prior
+  # standing was the 2026-11-26 read (rank 1888 of 3784 at 27.28993; #1 34.50408; #6 33.53418).
+  read_at_utc: "2026-12-01T00:10:00+00:00"
   our_score: 27.28993         # our public score when the rank was read
-  rank: 1888
-  teams: 3784
-  leader_score: 34.50408
+  rank: 2086
+  teams: 3992
+  leader_score: 35.00685
   prize_line_place: 6         # last paid place (D-PRA202-14)
-  prize_line_score: 33.53418
+  prize_line_score: 33.77708
 
 best_public_per_task:
-  # Kaggle publishes no per-task scores. Since 2026-11-26 these are the figures stated in the best
-  # public notebooks (the 33.25906 bundle, Apache-2.0 per each notebook page), not yet our own
-  # measurement; Linear PRX-330 rebuilds and verifies them. Read 2026-11-26 about 22:05Z:
-  #   invsqrt 34.09: 37 qubits, 1,406.3 Toffolis per shot (prvsiyan verifier-guided lineage).
-  #   dqi 80.10: 900 qubits, 316,124 Toffolis per shot (logiclab zero-test cuts on areebbb b183c793).
-  #   dfthcsos 13.47: 405 qubits, T 13,110, lambda_eff 46.914 (goodpjw2008 and maoxin123 loaders).
+  # Kaggle publishes no per-task scores. These are the figures stated in the best public notebooks
+  # (the 33.3279 bundle, Apache-2.0 per each notebook page), not yet our own measurement; Linear
+  # PRX-330 rebuilds and verifies them. Read 2026-11-30 and 2026-12-01:
+  #   invsqrt 34.29: 36 qubits, cost 60,566 (maoxin123).
+  #   dqi 80.12: 900 qubits, about 316,111 Toffolis per shot. This is the value the bundle's board
+  #     score implies, and it equals the zero-failure price; one failed shot would give 79.76.
+  #   dfthcsos 13.47: 405 qubits, T 13,108, lambda_eff 46.9106 (goodpjw2008).
   # Earlier floor (2026-11-13, our own G3 measurement of the submission-013 mix): 26.37 / 67.85 / 11.36.
-  read_at_utc: "2026-11-26T22:05:00+00:00"
-  invsqrt: 34.09
-  dqi: 80.10
+  read_at_utc: "2026-12-01T00:10:00+00:00"
+  invsqrt: 34.29
+  dqi: 80.12
   dfthcsos: 13.47
 
 submission_notes:
