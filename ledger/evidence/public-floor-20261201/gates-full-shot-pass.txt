@@ -1,0 +1,20 @@
+Verifying invsqrt (full shots)...
+Verifying dqi (full shots)...
+Verifying dfthcsos (full shots)...
+MEMGUARD: peak process memory 2.92 GB
+G3 PASS 
+G4 PASS 
+G5 PASS 
+{
+ "manifest": "C:\\Users\\cld-main\\Desktop\\ops\\quantum-hackathon-phase0-data\\worktrees\\public-floor-evidence\\ledger\\manifests\\candidates\\public-floor-20261201.json",
+ "gates": {
+  "G0": "PASS",
+  "G1": "PASS",
+  "G2": "PASS",
+  "G3": "PASS",
+  "G4": "PASS",
+  "G5": "PASS"
+ },
+ "geometric_mean": 33.27694742740853,
+ "shipping_problems": []
+}

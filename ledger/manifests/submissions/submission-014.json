@@ -1,0 +1,611 @@
+{
+  "candidate_id": "submission-014",
+  "cli_command": "ledger/evidence/public-floor-20261201/run_candidate.py --stop-after G2",
+  "declared_inputs": {
+    "dfthcsos": [
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_0.kmb",
+        "sha256": "f2004c1f1d12f4a0028252aa3febd713856d246ff21134ca91a92348c4bf2994",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_1.kmb",
+        "sha256": "58a6872daeae102b530d617fbbebfcec01ab9de7ec75247eb9e301e707c940c3",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_2.kmb",
+        "sha256": "29904affa1722a771ef2e8aa79c1942549c4457dbf8856d94c7103a518f66619",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_3.kmb",
+        "sha256": "2bb6f847a117ee67f8c5b279a8d2200283848d1aaf3a90710c4f53546303caca",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_4.kmb",
+        "sha256": "f1f4d4fed75c6f693b4b35fd7b61215342adfacccc701a9aa50bf3ce610c5034",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_5.kmb",
+        "sha256": "2792c29547b3e7930a43b11bb0e51fc13b7ed1e4dcfddbf8e387a8de788f6873",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_6.kmb",
+        "sha256": "f6b73d41c2e9b5138d53534861d26dbb83d9f3cb6d1781f112f7bc419b0f5109",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_7.kmb",
+        "sha256": "fccbd626570dbce081d62032b98d0b3bef2a860e803fa4ce9e7530f1c3cacd71",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_8.kmb",
+        "sha256": "d9b184e454b7e80dde499de5f526a6505819cc819bc1cc2fdc3c6f2813287595",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_9.kmb",
+        "sha256": "c19dcdeb1284cb00fa7b3f38efd8ff87d1f1f4ecbc03f688c98740221d8ff7fe",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_10.kmb",
+        "sha256": "e779ca18acaf2c7e00853d2957f3d8284d6f89ecf4a38b8f0e0740a1d1a5d56a",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_11.kmb",
+        "sha256": "a3e64e5547c79c48e11b26757a2361cff4a05c23a491bcbd6a5aa8bc2582f2ae",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_12.kmb",
+        "sha256": "edf8ba4028da728179528ddac5c84823d223f7304069fdad6c07a8eef9138061",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_13.kmb",
+        "sha256": "7d66ccb79fae746629c432ba4de9bd54161ac68019f26717c2223cde97525aa9",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_14.kmb",
+        "sha256": "a3310559e88ed16e7a88fc7241b35342276b9603731d7ed2694034f58729b301",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      },
+      {
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__submission.npz",
+        "sha256": "a066c07f026a19159f86f196c8949ac5eee04847cff3a8ebd1fa7196a88b84e8"
+      }
+    ],
+    "dqi": [
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dqi.kmb",
+        "sha256": "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      }
+    ],
+    "invsqrt": [
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201/provenance.md",
+        "path": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/invsqrt.kmb",
+        "sha256": "c52e0b946cdd58bff7453e7b5db64c81f59cf7d7f0595263b309f575ef361bbc",
+        "source_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051",
+        "version": "6"
+      }
+    ]
+  },
+  "gates": [
+    {
+      "details": {},
+      "evidence_sha256": null,
+      "gate": "G0",
+      "reason": "",
+      "status": "PASS",
+      "timestamp_utc": "2026-12-01T00:44:11.298988+00:00",
+      "zip_sha256": "a86f7121a7eeae9347a99ee514fc4721cab91fda3f695c3f6f903386c03dafa3"
+    },
+    {
+      "details": {
+        "tasks": {
+          "dfthcsos": {
+            "qubits": 9,
+            "status": "PASS"
+          },
+          "dqi": {
+            "modulus": 4179,
+            "primitive_element": 2,
+            "product": 233,
+            "qubits": 36,
+            "status": "PASS",
+            "toffoli": 63
+          },
+          "invsqrt": {
+            "max_qubits": 46,
+            "num_qubits": 36,
+            "sha256": "c52e0b946cdd58bff7453e7b5db64c81f59cf7d7f0595263b309f575ef361bbc",
+            "static_toffoli": 1789,
+            "status": "PASS"
+          }
+        }
+      },
+      "evidence_sha256": null,
+      "gate": "G1",
+      "reason": "",
+      "status": "PASS",
+      "timestamp_utc": "2026-12-01T00:44:11.719851+00:00",
+      "zip_sha256": "a86f7121a7eeae9347a99ee514fc4721cab91fda3f695c3f6f903386c03dafa3"
+    },
+    {
+      "details": {
+        "tasks": {
+          "dfthcsos": {
+            "E_gap": 3.9148980001045857,
+            "Lambda": 283.0123730122671,
+            "brot": 7,
+            "error_1": 0.01999999989500207,
+            "error_2": 0.019999999895000124,
+            "estimated_cost": 249036084.0084954,
+            "estimated_qubits": 405,
+            "estimated_toffoli": 13108,
+            "heuristic_qubits": 370,
+            "heuristic_toffoli": 6500,
+            "lambda_eff": 46.91058217364108,
+            "parity": false,
+            "resources": {
+              "angles_persistent_qubits": 35,
+              "angles_qubits": 128,
+              "angles_selection_qubits": 11,
+              "angles_temporary_qubits": 82,
+              "angles_toffoli": 6608,
+              "angles_toffoli_per_pass": 3304.0,
+              "angles_within_cap": true,
+              "brot": 7,
+              "givens_rotations_toffoli": 1950,
+              "heuristic_persistent_qubits": 83,
+              "heuristic_qubits": 370,
+              "heuristic_temporary_qubits": 287,
+              "heuristic_toffoli": 6500,
+              "inner_state_prep_persistent_qubits": 43,
+              "inner_state_prep_qubits": 330,
+              "inner_state_prep_temporary_qubits": 287,
+              "inner_state_prep_toffoli": 4213,
+              "keep_bits": 10,
+              "outer_state_prep_persistent_qubits": 40,
+              "outer_state_prep_qubits": 130,
+              "outer_state_prep_temporary_qubits": 90,
+              "outer_state_prep_toffoli": 337,
+              "persistent_qubits": 118,
+              "qubits": 405,
+              "temporary_qubits": 287,
+              "toffoli": 13108
+            },
+            "status": "PASS"
+          },
+          "dqi": {
+            "failures": 0,
+            "num_qubits": 900,
+            "parity": false,
+            "shots": 1536,
+            "status": "PASS",
+            "toffoli_count": 316105.771484375
+          },
+          "invsqrt": {
+            "circuit_sha256": "c52e0b946cdd58bff7453e7b5db64c81f59cf7d7f0595263b309f575ef361bbc",
+            "max_toffoli_count": 1789,
+            "num_ops": 35560,
+            "num_qubits": 36,
+            "parity": false,
+            "reaction_depth": 1659,
+            "rotation_count": 33.0,
+            "rotation_eps": 3.0347127157720326e-13,
+            "scope": "x=1..1536, one shot per input",
+            "score": 60557.8701614702,
+            "status": "PASS",
+            "t_count": 1.0,
+            "toffoli_count": 1446.072265625,
+            "toffoli_equivalent": 1682.163060040839,
+            "verified_shots": 1536,
+            "worst_error_over_tolerance": 0.9988234118645649,
+            "worst_x": 484
+          }
+        }
+      },
+      "evidence_sha256": null,
+      "gate": "G2",
+      "reason": "",
+      "status": "PASS",
+      "timestamp_utc": "2026-12-01T00:45:51.989540+00:00",
+      "zip_sha256": "a86f7121a7eeae9347a99ee514fc4721cab91fda3f695c3f6f903386c03dafa3"
+    },
+    {
+      "details": {
+        "geometric_mean": 33.27694742740853
+      },
+      "evidence_sha256": "f86bcd553d8fddf9577a047bb6b5e7c606cf7305d135a4e21961e9d902f53a48",
+      "gate": "G3",
+      "reason": "",
+      "status": "PASS",
+      "timestamp_utc": "2026-12-01T02:11:10.834253+00:00",
+      "zip_sha256": "a86f7121a7eeae9347a99ee514fc4721cab91fda3f695c3f6f903386c03dafa3"
+    },
+    {
+      "details": {
+        "archive_best": {
+          "candidate_id": "hermes-mix-20261113",
+          "geometric_mean": 27.289927495685724
+        },
+        "geometric_mean": 33.27694742740853,
+        "parent": 27.289927495685724
+      },
+      "evidence_sha256": null,
+      "gate": "G4",
+      "reason": "",
+      "status": "PASS",
+      "timestamp_utc": "2026-12-01T02:11:11.274267+00:00",
+      "zip_sha256": "a86f7121a7eeae9347a99ee514fc4721cab91fda3f695c3f6f903386c03dafa3"
+    },
+    {
+      "details": {
+        "rebuild": {
+          "commit": "6af05ea781026012107403583e749e17bf9a6651",
+          "copied_inputs": {
+            "dfthcsos/submission.npz": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__submission.npz"
+          },
+          "inputs": {
+            "2792c29547b3e7930a43b11bb0e51fc13b7ed1e4dcfddbf8e387a8de788f6873": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_5.kmb",
+            "29904affa1722a771ef2e8aa79c1942549c4457dbf8856d94c7103a518f66619": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_2.kmb",
+            "2bb6f847a117ee67f8c5b279a8d2200283848d1aaf3a90710c4f53546303caca": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_3.kmb",
+            "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dqi.kmb",
+            "58a6872daeae102b530d617fbbebfcec01ab9de7ec75247eb9e301e707c940c3": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_1.kmb",
+            "7d66ccb79fae746629c432ba4de9bd54161ac68019f26717c2223cde97525aa9": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_13.kmb",
+            "a066c07f026a19159f86f196c8949ac5eee04847cff3a8ebd1fa7196a88b84e8": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__submission.npz",
+            "a3310559e88ed16e7a88fc7241b35342276b9603731d7ed2694034f58729b301": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_14.kmb",
+            "a3e64e5547c79c48e11b26757a2361cff4a05c23a491bcbd6a5aa8bc2582f2ae": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_11.kmb",
+            "c19dcdeb1284cb00fa7b3f38efd8ff87d1f1f4ecbc03f688c98740221d8ff7fe": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_9.kmb",
+            "c52e0b946cdd58bff7453e7b5db64c81f59cf7d7f0595263b309f575ef361bbc": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/invsqrt.kmb",
+            "d9b184e454b7e80dde499de5f526a6505819cc819bc1cc2fdc3c6f2813287595": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_8.kmb",
+            "e779ca18acaf2c7e00853d2957f3d8284d6f89ecf4a38b8f0e0740a1d1a5d56a": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_10.kmb",
+            "edf8ba4028da728179528ddac5c84823d223f7304069fdad6c07a8eef9138061": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_12.kmb",
+            "f1f4d4fed75c6f693b4b35fd7b61215342adfacccc701a9aa50bf3ce610c5034": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_4.kmb",
+            "f2004c1f1d12f4a0028252aa3febd713856d246ff21134ca91a92348c4bf2994": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_0.kmb",
+            "f6b73d41c2e9b5138d53534861d26dbb83d9f3cb6d1781f112f7bc419b0f5109": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_6.kmb",
+            "fccbd626570dbce081d62032b98d0b3bef2a860e803fa4ce9e7530f1c3cacd71": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_7.kmb"
+          },
+          "status": "PASS",
+          "tasks": {
+            "dfthcsos": {
+              "argv": [
+                "C:\\Users\\cld-main\\Desktop\\github-projects\\quantum-hackathon\\.venv\\Scripts\\python.exe",
+                "-m",
+                "tasks.public_portfolio.generate",
+                "--pin",
+                "FLOOR-20261201.json",
+                "--task",
+                "dfthcsos",
+                "--out",
+                "C:\\Users\\cld-main\\AppData\\Local\\Temp\\ledger-rebuild-fecbapl7\\out\\dfthcsos"
+              ],
+              "copied": {
+                "dfthcsos/angle_k_0.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_0.kmb",
+                "dfthcsos/angle_k_1.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_1.kmb",
+                "dfthcsos/angle_k_10.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_10.kmb",
+                "dfthcsos/angle_k_11.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_11.kmb",
+                "dfthcsos/angle_k_12.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_12.kmb",
+                "dfthcsos/angle_k_13.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_13.kmb",
+                "dfthcsos/angle_k_14.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_14.kmb",
+                "dfthcsos/angle_k_2.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_2.kmb",
+                "dfthcsos/angle_k_3.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_3.kmb",
+                "dfthcsos/angle_k_4.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_4.kmb",
+                "dfthcsos/angle_k_5.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_5.kmb",
+                "dfthcsos/angle_k_6.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_6.kmb",
+                "dfthcsos/angle_k_7.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_7.kmb",
+                "dfthcsos/angle_k_8.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_8.kmb",
+                "dfthcsos/angle_k_9.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_9.kmb",
+                "dfthcsos/submission.npz": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__submission.npz"
+              },
+              "diffs": {
+                "changed": [],
+                "extra": [],
+                "missing": []
+              },
+              "identical": true,
+              "returncode": 0,
+              "stderr_tail": ""
+            },
+            "dqi": {
+              "argv": [
+                "C:\\Users\\cld-main\\Desktop\\github-projects\\quantum-hackathon\\.venv\\Scripts\\python.exe",
+                "-m",
+                "tasks.public_portfolio.generate",
+                "--pin",
+                "FLOOR-20261201.json",
+                "--task",
+                "dqi",
+                "--out",
+                "C:\\Users\\cld-main\\AppData\\Local\\Temp\\ledger-rebuild-fecbapl7\\out\\dqi"
+              ],
+              "copied": {
+                "dqi.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dqi.kmb"
+              },
+              "diffs": {
+                "changed": [],
+                "extra": [],
+                "missing": []
+              },
+              "identical": true,
+              "returncode": 0,
+              "stderr_tail": ""
+            },
+            "invsqrt": {
+              "argv": [
+                "C:\\Users\\cld-main\\Desktop\\github-projects\\quantum-hackathon\\.venv\\Scripts\\python.exe",
+                "-m",
+                "tasks.public_portfolio.generate",
+                "--pin",
+                "FLOOR-20261201.json",
+                "--task",
+                "invsqrt",
+                "--out",
+                "C:\\Users\\cld-main\\AppData\\Local\\Temp\\ledger-rebuild-fecbapl7\\out\\invsqrt"
+              ],
+              "copied": {
+                "invsqrt.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/invsqrt.kmb"
+              },
+              "diffs": {
+                "changed": [],
+                "extra": [],
+                "missing": []
+              },
+              "identical": true,
+              "returncode": 0,
+              "stderr_tail": ""
+            }
+          },
+          "vendored_circuits": {
+            "dfthcsos/angle_k_0.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_0.kmb",
+            "dfthcsos/angle_k_1.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_1.kmb",
+            "dfthcsos/angle_k_10.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_10.kmb",
+            "dfthcsos/angle_k_11.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_11.kmb",
+            "dfthcsos/angle_k_12.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_12.kmb",
+            "dfthcsos/angle_k_13.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_13.kmb",
+            "dfthcsos/angle_k_14.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_14.kmb",
+            "dfthcsos/angle_k_2.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_2.kmb",
+            "dfthcsos/angle_k_3.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_3.kmb",
+            "dfthcsos/angle_k_4.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_4.kmb",
+            "dfthcsos/angle_k_5.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_5.kmb",
+            "dfthcsos/angle_k_6.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_6.kmb",
+            "dfthcsos/angle_k_7.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_7.kmb",
+            "dfthcsos/angle_k_8.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_8.kmb",
+            "dfthcsos/angle_k_9.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dfthcsos__angle_k_9.kmb",
+            "dqi.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/dqi.kmb",
+            "invsqrt.kmb": "inputs/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051-v6/invsqrt.kmb"
+          }
+        }
+      },
+      "evidence_sha256": null,
+      "gate": "G5",
+      "reason": "",
+      "status": "PASS",
+      "timestamp_utc": "2026-12-01T02:11:45.139089+00:00",
+      "zip_sha256": "a86f7121a7eeae9347a99ee514fc4721cab91fda3f695c3f6f903386c03dafa3"
+    }
+  ],
+  "generator_commit": "6af05ea781026012107403583e749e17bf9a6651",
+  "geometric_mean": 33.27694742740853,
+  "git_branch": "op-vqcc/public-floor-evidence",
+  "kaggle_submission_id": "59185198",
+  "kickmix_build_id": "cf84657d91fb53d7558872ac64969dd5ad88d0bf7fdd8ae5f7e00b8c95fdf4cc",
+  "kind": "submission",
+  "manifest_id": "5661bd26-36f8-496e-9fc2-93c35401e667",
+  "notes": "Apache-2.0 vendored circuits from public Kaggle notebook outputs, pinned by URL, version and SHA-256; the authors' credits and own-work statements are recorded, not certified by this repository. Full licence review deferred to before 2027-01-20 (D-HERMES-20261113-01, D-CLAUDE-20261201-01).",
+  "operator": "unknown",
+  "parent_candidate_id": "hermes-mix-20261113",
+  "platform": "Windows-11-AMD64",
+  "python_version": "3.13.12",
+  "qualtran_pin": null,
+  "salt_label": "PRA171_LOCAL_PUBLIC_FIXED_SALT_0001",
+  "schema_version": "1",
+  "source_candidate_id": "public-floor-20261201",
+  "submitted_at_utc": "2026-12-01T02:12:25.708800+00:00",
+  "tasks": {
+    "dfthcsos": {
+      "baseline_cost": 3355599588.3155365,
+      "cost": 249036084.0084954,
+      "eps_plus": null,
+      "evidence": [
+        "f86bcd553d8fddf9577a047bb6b5e7c606cf7305d135a4e21961e9d902f53a48"
+      ],
+      "failures": null,
+      "files": {
+        "dfthcsos/angle_k_0.kmb": "f2004c1f1d12f4a0028252aa3febd713856d246ff21134ca91a92348c4bf2994",
+        "dfthcsos/angle_k_1.kmb": "58a6872daeae102b530d617fbbebfcec01ab9de7ec75247eb9e301e707c940c3",
+        "dfthcsos/angle_k_10.kmb": "e779ca18acaf2c7e00853d2957f3d8284d6f89ecf4a38b8f0e0740a1d1a5d56a",
+        "dfthcsos/angle_k_11.kmb": "a3e64e5547c79c48e11b26757a2361cff4a05c23a491bcbd6a5aa8bc2582f2ae",
+        "dfthcsos/angle_k_12.kmb": "edf8ba4028da728179528ddac5c84823d223f7304069fdad6c07a8eef9138061",
+        "dfthcsos/angle_k_13.kmb": "7d66ccb79fae746629c432ba4de9bd54161ac68019f26717c2223cde97525aa9",
+        "dfthcsos/angle_k_14.kmb": "a3310559e88ed16e7a88fc7241b35342276b9603731d7ed2694034f58729b301",
+        "dfthcsos/angle_k_2.kmb": "29904affa1722a771ef2e8aa79c1942549c4457dbf8856d94c7103a518f66619",
+        "dfthcsos/angle_k_3.kmb": "2bb6f847a117ee67f8c5b279a8d2200283848d1aaf3a90710c4f53546303caca",
+        "dfthcsos/angle_k_4.kmb": "f1f4d4fed75c6f693b4b35fd7b61215342adfacccc701a9aa50bf3ce610c5034",
+        "dfthcsos/angle_k_5.kmb": "2792c29547b3e7930a43b11bb0e51fc13b7ed1e4dcfddbf8e387a8de788f6873",
+        "dfthcsos/angle_k_6.kmb": "f6b73d41c2e9b5138d53534861d26dbb83d9f3cb6d1781f112f7bc419b0f5109",
+        "dfthcsos/angle_k_7.kmb": "fccbd626570dbce081d62032b98d0b3bef2a860e803fa4ce9e7530f1c3cacd71",
+        "dfthcsos/angle_k_8.kmb": "d9b184e454b7e80dde499de5f526a6505819cc819bc1cc2fdc3c6f2813287595",
+        "dfthcsos/angle_k_9.kmb": "c19dcdeb1284cb00fa7b3f38efd8ff87d1f1f4ecbc03f688c98740221d8ff7fe",
+        "dfthcsos/submission.npz": "a066c07f026a19159f86f196c8949ac5eee04847cff3a8ebd1fa7196a88b84e8"
+      },
+      "measured": true,
+      "metrics": {
+        "E_gap": 3.9148980001045857,
+        "Lambda": 283.0123730122671,
+        "angles_qubits": 128,
+        "batch_size": 5,
+        "brot": 7,
+        "error_1": 0.01999999989500207,
+        "error_2": 0.019999999895000124,
+        "lambda_eff": 46.91058217364108,
+        "num_circuits": 15,
+        "persistent_qubits": 118,
+        "submission_sha256": "d3d0742c0743c769d67a2865e96f51049a04ba407e93eacfa5370e334ad7b78d",
+        "temporary_qubits": 287
+      },
+      "num_qubits": 405,
+      "provenance": {
+        "licence": "Apache-2.0",
+        "notes": "Apache-2.0 vendored circuits from public Kaggle notebook outputs, pinned by URL, version and SHA-256; the authors' credits and own-work statements are recorded, not certified by this repository. Full licence review deferred to before 2027-01-20 (D-HERMES-20261113-01, D-CLAUDE-20261201-01).",
+        "parent_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051"
+      },
+      "ratio": 13.474350922579823,
+      "rotation_count": null,
+      "shots": 78016,
+      "t_count": null,
+      "task": "dfthcsos",
+      "toffoli_count": 13108.0,
+      "verifier_sha256": "0775be7a528922367caebe9e4d051d6199811f1aefeaa4b793eaaa4621b8ec9d"
+    },
+    "dqi": {
+      "baseline_cost": 24439465632206.816,
+      "cost": 306425940832.18787,
+      "eps_plus": 0.0009104197583220583,
+      "evidence": [
+        "f86bcd553d8fddf9577a047bb6b5e7c606cf7305d135a4e21961e9d902f53a48"
+      ],
+      "failures": 1,
+      "files": {
+        "dqi.kmb": "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f"
+      },
+      "measured": true,
+      "metrics": {
+        "circuit_sha256": "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f",
+        "empirical_error_rate": 9.765625e-06,
+        "log2_delta": -128.0,
+        "max_toffoli_count": 318962,
+        "mean_error_weight": 31.046737331746634,
+        "phase_errors": 0,
+        "repetition_factor": 1.1967314991687559,
+        "value_errors": 1
+      },
+      "num_qubits": 900,
+      "provenance": {
+        "licence": "Apache-2.0",
+        "notes": "Apache-2.0 vendored circuits from public Kaggle notebook outputs, pinned by URL, version and SHA-256; the authors' credits and own-work statements are recorded, not certified by this repository. Full licence review deferred to before 2027-01-20 (D-HERMES-20261113-01, D-CLAUDE-20261201-01).",
+        "parent_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051"
+      },
+      "ratio": 79.75651658549016,
+      "rotation_count": null,
+      "shots": 102400,
+      "t_count": null,
+      "task": "dqi",
+      "toffoli_count": 316114.04138671875,
+      "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65"
+    },
+    "invsqrt": {
+      "baseline_cost": 2076774.233715282,
+      "cost": 60566.555658118545,
+      "eps_plus": null,
+      "evidence": [
+        "f86bcd553d8fddf9577a047bb6b5e7c606cf7305d135a4e21961e9d902f53a48"
+      ],
+      "failures": 0,
+      "files": {
+        "invsqrt.kmb": "c52e0b946cdd58bff7453e7b5db64c81f59cf7d7f0595263b309f575ef361bbc"
+      },
+      "measured": true,
+      "metrics": {
+        "circuit_sha256": "c52e0b946cdd58bff7453e7b5db64c81f59cf7d7f0595263b309f575ef361bbc",
+        "max_toffoli_count": 1789,
+        "rotation_eps": 3.0347127157720326e-13,
+        "toffoli_equivalent": 1682.4043238366262,
+        "worst_error_over_tolerance": 0.9988234118645649,
+        "worst_x": 484
+      },
+      "num_qubits": 36,
+      "provenance": {
+        "licence": "Apache-2.0",
+        "notes": "Apache-2.0 vendored circuits from public Kaggle notebook outputs, pinned by URL, version and SHA-256; the authors' credits and own-work statements are recorded, not certified by this repository. Full licence review deferred to before 2027-01-20 (D-HERMES-20261113-01, D-CLAUDE-20261201-01).",
+        "parent_url": "https://www.kaggle.com/code/konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051"
+      },
+      "ratio": 34.2891255933076,
+      "rotation_count": 33.0,
+      "shots": 200540928,
+      "t_count": 1.0,
+      "task": "invsqrt",
+      "toffoli_count": 1446.3135294207873,
+      "verifier_sha256": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a"
+    }
+  },
+  "timestamp_utc": "2026-12-01T02:12:25.708800+00:00",
+  "zip_sha256": "a86f7121a7eeae9347a99ee514fc4721cab91fda3f695c3f6f903386c03dafa3"
+}
