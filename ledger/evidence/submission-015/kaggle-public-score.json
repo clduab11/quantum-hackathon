@@ -24,7 +24,7 @@
     "teams": 4035
   },
   "local_geometric_mean": 33.35436632429478,
-  "notes": "Public score read back with the Kaggle CLI after the single upload attempt (status COMPLETE at the 23:08:36Z poll). Kaggle public 33.40543 against a local fixed-salt G3 geometric mean of 33.35436632429478: the gap is the one failed dqi shot of our fixed salt. Kaggle's score implies a dqi ratio of 80.123, the zero-failure price; the dqi file is byte-identical to submission-014's, so its public tests are the same. Under our sweep salts the bundle prices between 33.31 and 33.41, and only the decoder moves it.",
+  "notes": "Public score read back with the Kaggle CLI after the single upload attempt (status COMPLETE at the 23:08:36Z poll). Kaggle public 33.40543 against a local fixed-salt G3 geometric mean of 33.35436632429478: the gap is the one failed dqi shot of our fixed salt. Kaggle's score implies a dqi ratio of 80.123, the zero-failure price; the dqi file is byte-identical to submission-014's, so its public tests are the same. Combining this bundle's fixed-salt invsqrt and dfthcsos ratios with the lowest and highest dqi ratio measured for the same dqi file under the earlier sweep salts gives a computed range of 33.31 to 33.41; only the fixed salt was run on all three tasks of this bundle.",
   "operator": "clduab11 (Claude Code session for Chris)",
   "source_candidate_id": "public-floor-20261201b",
   "timestamp_utc": "2026-12-01T23:08:55+00:00",

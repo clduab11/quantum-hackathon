@@ -31,8 +31,11 @@ Against submission-014 the gain is the invsqrt file; the new chemistry weights a
 - dqi: not run again. The file is byte-identical to submission-014's, so the three sweep results in
   `../public-floor-20261201/salt-sweep.jsonl` apply: zero failed shots under sweep salt 0001, two under 0002 and 0003.
 
-So on the four salts measured so far this bundle prices between about 33.31 and 33.41, and only the decoder moves it.
-An unknown salt can fall outside that range.
+A computed range, not a measured one: this bundle's fixed-salt invsqrt and dfthcsos ratios (their costs moved by less
+than 0.0001% across the salts swept), combined with the lowest and the highest dqi ratio measured for the same dqi
+file in `../public-floor-20261201/salt-sweep.jsonl` (79.45 with two failed shots, 80.12 with none), give a geometric
+mean of 33.31 to 33.41. Only the fixed salt has been run on all three tasks of this bundle, and an unknown salt can
+fall outside that range.
 
 ## Files
 
