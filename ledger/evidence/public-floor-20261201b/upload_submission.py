@@ -5,6 +5,9 @@ Called by `ledger.scorecard submit --upload-command`, which appends the zip path
 All Kaggle CLI output goes to stderr so stdout carries only the ref. If the ref cannot be found,
 nothing is printed and the ledger keeps the reservation pending for `record`/`reconcile`.
 No credentials are read here; the Kaggle CLI uses its own configuration.
+
+This copy belongs to candidate public-floor-20261201b: it uploads only bytes whose SHA-256 is the
+gated candidate zip's (GATED_SHA256, the ZIP_SHA256 of run_candidate.py beside it).
 """
 import csv
 import io
@@ -16,6 +19,7 @@ import time
 KAGGLE = 'C:/Users/cld-main/.local/bin/kaggle.exe'
 COMP = 'google-verifiable-quantum-circuit-compilation'
 LOG = 'C:/Users/cld-main/Desktop/ops/quantum-hackathon-phase0-data/kaggle-upload-cli.log'
+GATED_SHA256 = '6edfbd66adb5ff6c9aaed755e09ae22dc5abc59a43cf54646e63e0515d37b5fa'
 
 
 def rows():
@@ -33,8 +37,10 @@ def main(argv):
                   file=sys.stderr)
         return 0
     message, zip_path = argv[1], argv[2]
-    # Kaggle refuses any upload not named submission.zip (D-PRA178-03). Upload a byte-identical
-    # copy under that name and refuse if the copy's SHA-256 differs from the gated zip.
+    # Kaggle refuses any upload not named submission.zip (D-PRA178-03). Upload a copy under that
+    # name. The copy is checked against the digest of the gated zip, not against the path it was
+    # copied from, so a file put in that path after the gate is refused. The copy is left in the
+    # stage folder with its digest in the log; nothing here deletes files.
     import hashlib
     import shutil
     stage = os.path.join(os.path.dirname(LOG), 'upload-stage', f'{os.getpid()}')
@@ -46,8 +52,9 @@ def main(argv):
         with open(path, 'rb') as handle:
             return hashlib.file_digest(handle, 'sha256').hexdigest()
 
-    if digest(staged) != digest(zip_path):
-        print('staged submission.zip differs from the gated zip', file=sys.stderr)
+    if digest(staged) != GATED_SHA256:
+        print(f'staged submission.zip is not the gated zip {GATED_SHA256[:12]}; nothing uploaded',
+              file=sys.stderr)
         return 1
     before = {row['ref'] for row in rows()}
     log = open(LOG, 'a', encoding='utf-8')

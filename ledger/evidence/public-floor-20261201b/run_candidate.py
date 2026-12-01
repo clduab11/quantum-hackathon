@@ -107,17 +107,22 @@ def check_committed() -> str:
     return subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
 
 
-def check_resume(manifest, head: str, path) -> None:
-    """A manifest is resumed only for this zip and at the revision it recorded.
+def check_resume(manifest, head: str, path, declared_inputs=None) -> None:
+    """A manifest is resumed only for this zip, at the revision and with the inputs it recorded.
 
     G5 rebuilds the recorded revision, while the gate hooks and the config come from the checkout, so
-    resuming at another HEAD would put evidence from two revisions in one manifest.
+    resuming at another HEAD would put evidence from two revisions in one manifest. The pipeline
+    overwrites the manifest's declared inputs with the config's on every call and skips gates that
+    already passed, so a resume with other declared inputs would keep a G5 PASS earned on the old ones.
     """
     if manifest.zip_sha256 != ZIP_SHA256:
         raise ValueError(f'{path} records another zip; refusing to mix evidence')
     if manifest.generator_commit != head:
         raise ValueError(f'{path} recorded revision {manifest.generator_commit}, HEAD is {head}; '
                          'check out the recorded revision to resume')
+    if declared_inputs is not None and manifest.gates and manifest.declared_inputs != declared_inputs:
+        raise ValueError(f'{path} recorded other declared inputs than {CONFIG.name} declares now; '
+                         'refusing to keep gate results that were earned on other inputs')
 
 
 def check_pins(manifest) -> None:
@@ -127,7 +132,7 @@ def check_pins(manifest) -> None:
 
 
 def main(argv=None) -> int:
-    from ledger.gates.runner import load_config, run_pipeline, start_candidate
+    from ledger.gates.runner import copy_declared_inputs, load_config, run_pipeline, start_candidate
     from ledger.run_manifest import (MANIFESTS_DIR, ManifestError, manifest_path, read_manifest,
                                      write_manifest)
 
@@ -140,10 +145,11 @@ def main(argv=None) -> int:
     try:
         zip_path = check_zip(args.zip)
         head = check_committed()
+        config = load_config(CONFIG)
         path = MANIFESTS_DIR / 'candidates' / f'{CANDIDATE_ID}.json'
         if path.exists():
             manifest = read_manifest(path)
-            check_resume(manifest, head, path)
+            check_resume(manifest, head, path, copy_declared_inputs(config.inputs))
         else:
             manifest = start_candidate(zip_path, CANDIDATE_ID, provenance(),
                                        parent_candidate_id=PARENT_ID, notes=NOTES)
@@ -152,7 +158,7 @@ def main(argv=None) -> int:
             check_pins(manifest)
             path = write_manifest(manifest, manifest_path(manifest), exclusive=True)
         check_pins(manifest)
-        records = run_pipeline(manifest, zip_path, load_config(CONFIG), stop_after=args.stop_after,
+        records = run_pipeline(manifest, zip_path, config, stop_after=args.stop_after,
                                manifest_file=path, package_root=args.package_root)
     except (ManifestError, ValueError, subprocess.CalledProcessError) as exc:
         print(f'REFUSED: {exc}', file=sys.stderr)

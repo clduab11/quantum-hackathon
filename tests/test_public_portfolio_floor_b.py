@@ -245,6 +245,46 @@ def test_runner_resumes_only_this_zip_at_the_recorded_revision(tmp_path):
         run.check_resume(recorded, 'b' * 40, path)
 
 
+def test_runner_refuses_to_resume_on_other_declared_inputs(tmp_path):
+    run = _runner()
+    path = tmp_path / 'manifest.json'
+    inputs = {'invsqrt': [{'path': 'a', 'sha256': '1' * 64}]}
+    other = {'invsqrt': [{'path': 'a', 'sha256': '2' * 64}]}
+    gated = SimpleNamespace(zip_sha256=run.ZIP_SHA256, generator_commit='a' * 40, gates=['G0'],
+                            declared_inputs=inputs)
+    run.check_resume(gated, 'a' * 40, path, inputs)
+    with pytest.raises(ValueError, match='other declared inputs'):
+        run.check_resume(gated, 'a' * 40, path, other)
+    # A manifest written before any gate ran has recorded no inputs yet; nothing can be stale.
+    fresh = SimpleNamespace(zip_sha256=run.ZIP_SHA256, generator_commit='a' * 40, gates=[],
+                            declared_inputs={})
+    run.check_resume(fresh, 'a' * 40, path, inputs)
+
+
+def _upload_helper():
+    spec = importlib.util.spec_from_file_location('public_floor_b_upload',
+                                                  RUNNER.with_name('upload_submission.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_upload_helper_uploads_only_the_gated_bytes(tmp_path, monkeypatch, capsys):
+    helper = _upload_helper()
+    assert helper.GATED_SHA256 == _runner().ZIP_SHA256
+    other = tmp_path / 'swapped.zip'
+    other.write_bytes(b'not the gated zip')
+    monkeypatch.setattr(helper, 'LOG', str(tmp_path / 'upload.log'))
+
+    def no_kaggle(*args, **kwargs):
+        raise AssertionError('the Kaggle CLI must not be called for other bytes')
+
+    monkeypatch.setattr(helper, 'rows', no_kaggle)
+    monkeypatch.setattr(helper.subprocess, 'run', no_kaggle)
+    assert helper.main(['upload_submission.py', 'a message', str(other)]) == 1
+    assert 'nothing uploaded' in capsys.readouterr().err
+
+
 def test_runner_pins_and_provenance_per_task():
     run = _runner()
     expected = run.pinned_files()
