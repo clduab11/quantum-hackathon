@@ -35,7 +35,11 @@ from typing import Any
 import yaml
 
 from ledger.archive import UnsafeArchive, safe_extract
-from ledger.benchmark_health import PACKAGE_ROOT, declared_input_problems
+from ledger.benchmark_health import (
+    PACKAGE_ROOT,
+    declared_input_problems,
+    declared_inputs_clashes,
+)
 from ledger.evidence import EVIDENCE_DIR, classify_submission
 from ledger.run_manifest import (
     GATE_IDS,
@@ -152,6 +156,9 @@ def load_config(path: Path = DEFAULT_CONFIG) -> GateConfig:
             found = declared_input_problems(task, entry)
             if found:
                 raise ValueError(f"{path}: " + "; ".join(found))
+    clashes = declared_inputs_clashes(inputs)
+    if clashes:
+        raise ValueError(f"{path}: " + "; ".join(clashes))
     return GateConfig(path=path, gates=gates, salt_label=raw.get("salt_label"),
                       generators=generators, inputs=inputs)
 

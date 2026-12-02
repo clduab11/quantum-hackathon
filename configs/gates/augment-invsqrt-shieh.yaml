@@ -6,7 +6,9 @@
 # tasks/public_portfolio/FLOOR-20261201.json) with Elias T.-H. Shieh's two published patch lists, held as
 # pinned data in tasks/public_portfolio/AUGMENT-INVSQRT-SHIEH.json. The parent is a declared input of kind
 # augmented_circuit: G5 fails if it ships unchanged, and passes only when the clean-worktree rebuild gives
-# the shipped invsqrt.kmb byte for byte and the change record is committed.
+# the shipped invsqrt.kmb byte for byte, cannot give it with the parent withheld, and the change record is
+# a non-empty file in the generator commit. The patch lists are borrowed, so their source (the notebook
+# they were read from) is declared as a change source and held to the checks a borrowed circuit is.
 # dqi and dfthcsos are the public-floor-20261202 entries, unchanged: 16 vendored_circuit inputs and the
 # factor .npz. Every gate is the public-floor-20261202 gate; no gate is waived.
 # Provenance: ledger/evidence/augment-invsqrt-shieh/provenance.md. What changed: CHANGES.md beside it.
@@ -97,6 +99,11 @@ inputs:
     licence_record: ledger/evidence/augment-invsqrt-shieh/provenance.md
     output: invsqrt.kmb
     change_record: ledger/evidence/augment-invsqrt-shieh/CHANGES.md
+    change_sources:
+    - source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+      version: '50'
+      licence: Apache-2.0
+      sha256: 641578197a5bd3ed259ed797b6afd0df3b2d2c357a53d5732fcc50cb2d7f1bba
   dqi:
   - kind: vendored_circuit
     path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dqi.kmb

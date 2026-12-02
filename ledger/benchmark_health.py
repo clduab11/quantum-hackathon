@@ -14,9 +14,10 @@ An output byte-identical to a declared input is a copied package file, not a gen
 is recorded per task as `copied`. R10 is about circuits: a copied circuit (`.kmb`) fails the
 check and a circuit can never be a declared input, except a `vendored_circuit` whose shipped
 bytes match the pinned licensed source and whose licence-record ticket is set (D-PRA341-01), or
-an `augmented_circuit`: a pinned, licensed parent that must not ship unchanged, whose named
-output the rebuild regenerates byte for byte from it with committed code, and whose change
-record is committed (D-HERMES-20261126-01).
+an `augmented_circuit`: a pinned, licensed parent that must not ship unchanged anywhere, whose
+named output the rebuild regenerates byte for byte with committed code and cannot regenerate
+with the parent withheld, and whose change record is a non-empty file in the generator commit
+(D-HERMES-20261126-01).
 A declared non-circuit input (the dfthcsos factorization `.npz`) may ship as a recorded copy
 (Chris's ruling on PRA-211, 2026-10-25; D-PRA211-05).
 """
@@ -95,7 +96,8 @@ def _plain_relative(text: Any) -> bool:
         return False
     if "\\" in text or ":" in text or text.startswith("/"):
         return False
-    return all(part not in ("", ".", "..") for part in text.split("/"))
+    # A segment ending in a dot or a space names another file on Windows than the one git holds.
+    return all(part not in ("", ".", "..") and part[-1] not in ". " for part in text.split("/"))
 
 
 def augmented_circuit_problems(task: str, entry: dict[str, Any]) -> list[str]:
@@ -103,7 +105,10 @@ def augmented_circuit_problems(task: str, entry: dict[str, Any]) -> list[str]:
 
     `output` names the one shipped circuit our committed code builds from this parent, so G5 can
     tie the two together. `change_record` names the committed file that records what we changed;
-    G5 checks that it exists at the generator commit.
+    G5 checks that it is a non-empty file in the generator commit. `change_sources` is optional:
+    when the changes themselves are borrowed (a published patch list, say), each source of them
+    is listed here and held to the checks a borrowed circuit's source is held to. G5 cannot find
+    borrowed change data that is not declared; this field is where an honest record puts it.
     """
     rel = str(entry.get("path", ""))
     problems: list[str] = []
@@ -118,6 +123,58 @@ def augmented_circuit_problems(task: str, entry: dict[str, Any]) -> list[str]:
             f"{task}: {AUGMENTED_CIRCUIT} {rel} needs a change_record: the repository path of "
             "the committed record of what we changed (D-HERMES-20261126-01)"
         )
+    sources = entry.get("change_sources", [])
+    if not isinstance(sources, list) or not all(isinstance(s, dict) for s in sources):
+        problems.append(f"{task}: {AUGMENTED_CIRCUIT} {rel} change_sources must be a list of objects")
+        return problems
+    for number, source in enumerate(sources, 1):
+        label = f"{task}: {AUGMENTED_CIRCUIT} {rel} change source {number}"
+        problems.extend(borrowed_source_problems(label, source))
+        if not re.fullmatch(r"[0-9a-f]{64}", str(source.get("sha256", ""))):
+            problems.append(f"{label} needs a 64-hex sha256 of the file the changes were read from")
+    return problems
+
+
+def borrowed_source_problems(label: str, source: dict[str, Any]) -> list[str]:
+    """Problems with where a borrowed thing comes from: an https URL that is not a banned
+    source, a version, and a licence the record can carry (D-PRA341-01). The same checks serve
+    a borrowed circuit and the borrowed changes of an augmented one."""
+    problems: list[str] = []
+    url = source.get("source_url")
+    url_text = "" if url is None else str(url).strip()
+    if not url_text.startswith("https://"):
+        problems.append(f"{label} needs an https source_url")
+    else:
+        lowered = url_text.lower()
+        for marker in BANNED_SOURCE_MARKERS:
+            if marker in lowered:
+                problems.append(f"{label} source {url_text} is banned ({marker}) (D-PRA341-01)")
+    if not str(source.get("version") or "").strip():
+        problems.append(f"{label} needs a version")
+    licence = str(source.get("licence") or "")
+    if licence not in VENDORED_LICENCES:
+        problems.append(f"{label} licence {licence!r} is not a licence the record can carry "
+                        "(D-PRA341-01)")
+    return problems
+
+
+def declared_inputs_clashes(inputs: dict[str, list[dict[str, Any]]] | None) -> list[str]:
+    """Problems that only show when the declared inputs are read together: two augmented
+    parents naming one output of a task, and one file declared under two kinds."""
+    problems: list[str] = []
+    kinds: dict[str, set[str]] = {}
+    for task, entries in (inputs or {}).items():
+        outputs: dict[str, int] = {}
+        for entry in entries or []:
+            kinds.setdefault(str(entry.get("path", "")), set()).add(input_kind(entry))
+            if input_kind(entry) == AUGMENTED_CIRCUIT:
+                output = str(entry.get("output") or "")
+                outputs[output] = outputs.get(output, 0) + 1
+        problems.extend(f"{task}: {count} {AUGMENTED_CIRCUIT} inputs name the output {output}; "
+                        "one output has one declared parent"
+                        for output, count in sorted(outputs.items()) if count > 1)
+    problems.extend(f"declared input {path} has more than one kind ({', '.join(sorted(found))})"
+                    for path, found in sorted(kinds.items()) if len(found) > 1)
     return problems
 
 
@@ -143,26 +200,7 @@ def declared_input_problems(task: str, entry: dict[str, Any]) -> list[str]:
         # vendored circuit is (pin, https source, version, licence, the k256.dev ban).
         if rel and not is_circuit(rel):
             problems.append(f"{task}: {kind} {rel!r} must be a circuit file")
-        url = entry.get("source_url")
-        url_text = "" if url is None else str(url).strip()
-        if not url_text.startswith("https://"):
-            problems.append(f"{task}: {kind} {rel} needs an https source_url")
-        else:
-            lowered = url_text.lower()
-            for marker in BANNED_SOURCE_MARKERS:
-                if marker in lowered:
-                    problems.append(
-                        f"{task}: {kind} source {url_text} is banned ({marker}) "
-                        "(D-PRA341-01)"
-                    )
-        if not str(entry.get("version") or "").strip():
-            problems.append(f"{task}: {kind} {rel} needs a version")
-        licence = str(entry.get("licence") or "")
-        if licence not in VENDORED_LICENCES:
-            problems.append(
-                f"{task}: {kind} licence {licence!r} is not a licence the record "
-                "can carry (D-PRA341-01)"
-            )
+        problems.extend(borrowed_source_problems(f"{task}: {kind} {rel}", entry))
         if kind == AUGMENTED_CIRCUIT:
             problems.extend(augmented_circuit_problems(task, entry))
     elif is_circuit(rel):
@@ -209,6 +247,9 @@ def stage_inputs(
     rebuild can recognise an output that is a byte copy of an input. `staging` holds nothing else,
     so the generators can read only what the config declares."""
     staged: dict[str, str] = {}
+    clashes = declared_inputs_clashes(inputs)
+    if clashes:
+        raise InputError("; ".join(clashes))
     for task, entries in (inputs or {}).items():
         for entry in entries:
             rel = str(entry.get("path", ""))
@@ -228,39 +269,58 @@ def stage_inputs(
     return staged
 
 
+def change_record_problem(repo: Path, commit: str, record: str) -> str | None:
+    """Why `record` is not a non-empty file in `commit`, or None. The commit itself is asked,
+    not a worktree: a file a generator writes during the rebuild, an untracked file and a name
+    that only matches on a case-blind file system are all refused."""
+    if not _plain_relative(record):
+        return "is not a plain repository path"
+    spec = f"{commit}:{record}"
+    kind = subprocess.run(["git", "cat-file", "-t", spec], cwd=repo, capture_output=True,
+                          text=True, check=False)
+    if kind.returncode != 0 or kind.stdout.strip() != "blob":
+        return f"is not a file in commit {commit[:12]}"
+    size = subprocess.run(["git", "cat-file", "-s", spec], cwd=repo, capture_output=True,
+                          text=True, check=False)
+    if size.returncode != 0 or not size.stdout.strip().isdigit() or int(size.stdout) == 0:
+        return f"is empty in commit {commit[:12]}"
+    return None
+
+
 def augmented_rebuild_problems(
     task: str,
     entry: dict[str, Any],
     actual: dict[str, str],
-    worktree: Path,
-    commit: str,
+    staged: dict[str, str],
+    without_parent: dict[str, str] | None,
 ) -> tuple[list[str], dict[str, str]]:
     """What the rebuild shows about one `augmented_circuit` input (D-HERMES-20261126-01).
 
     `actual` is `{relative output path: sha256}` of what the generator wrote in the clean
-    worktree. Returns the problems and `{output: parent path}` for an output that was built and
-    differs from the parent. Whether the output matches the manifest is the caller's
-    byte-for-byte comparison, the same one every shipped file gets.
+    worktree, `staged` is `{sha256: path}` of every declared input, and `without_parent` is what
+    the same generator wrote when this parent was withheld (None if it wrote nothing or failed).
+    Returns the problems and `{output: parent path}` for an output that was built, is no copy of
+    any declared input, and was not rebuilt without its parent. Whether the output matches the
+    manifest is the caller's byte-for-byte comparison, the same one every shipped file gets; an
+    unchanged copy of the parent is the caller's finding too, since it may ship from any task.
     """
     parent = str(entry.get("path", "?"))
-    pin = entry.get("sha256")
     output = str(entry.get("output") or "")
-    record = str(entry.get("change_record") or "")
-    problems = [
-        f"{task}: augmented circuit parent {parent} ships unchanged as {rel}; an unchanged "
-        f"copy must be declared {VENDORED_CIRCUIT}"
-        for rel, digest in sorted(actual.items()) if digest == pin
-    ]
+    problems: list[str] = []
     built: dict[str, str] = {}
-    if output not in actual:
+    digest = actual.get(output)
+    if digest is None:
         problems.append(f"{task}: augmented circuit {output or '?'} was not built from {parent}")
-    elif actual[output] != pin:
+    elif digest == entry.get("sha256"):
+        pass  # the unchanged parent: named once, by the caller
+    elif digest in staged:
+        problems.append(f"{task}: augmented circuit {output} is a byte copy of declared input "
+                        f"{staged[digest]}, not a change of {parent}")
+    elif without_parent is not None and without_parent.get(output) == digest:
+        problems.append(f"{task}: augmented circuit {output} is built the same with its parent "
+                        f"{parent} withheld, so it does not come from that parent")
+    else:
         built[output] = parent
-    if not _plain_relative(record) or not (Path(worktree) / record).is_file():
-        problems.append(
-            f"{task}: change record {record or '?'} of augmented circuit {output or '?'} is not "
-            f"a committed file at {commit[:12]}"
-        )
     return problems, built
 
 
@@ -290,11 +350,15 @@ def rebuild_in_clean_worktree(
     (D-PRA211-05). `vendored_circuits` maps each matching shipped circuit to its source path.
 
     An `augmented_circuit` input is a parent, not a shipped file (D-HERMES-20261126-01). It fails
-    if any output equals the parent's pin (an unchanged copy belongs under `vendored_circuit`),
-    if the rebuild does not produce the entry's named `output`, or if its `change_record` is not
-    a file in the worktree at `commit`. The output itself is held to the rule every file is held
-    to: the rebuild from committed code and the pinned inputs must match the manifest byte for
-    byte. `augmented_circuits` maps each such output to its parent's path.
+    if any output of any task equals the parent's pin (an unchanged copy belongs under
+    `vendored_circuit`), if the rebuild does not produce the entry's named `output`, if that
+    output is a byte copy of another declared input, if the generator builds the same output
+    with the parent withheld from its inputs (each parent is withheld in turn and the generator
+    run once more), or if its `change_record` is not a non-empty file in `commit`. The output
+    itself is held to the rule every file is held to: the rebuild from committed code and the
+    pinned inputs must match the manifest byte for byte. `augmented_circuits` maps each such
+    output to its parent's path. None of this measures how much of the parent survives in the
+    output or whether a change lowers cost; that is for the change record and its review.
     """
     if not re.fullmatch(r"[0-9a-f]{40}", commit or ""):
         return {"status": f"FAIL: generator commit {commit!r} is not a clean 40-hex commit"}
@@ -343,10 +407,36 @@ def rebuild_in_clean_worktree(
                     )
                 for rel in matched:
                     vendored_circuits[rel] = str(entry.get("path", ""))
-            for entry in (inputs or {}).get(task, []):
+            for number, entry in enumerate((inputs or {}).get(task, [])):
                 if input_kind(entry) != AUGMENTED_CIRCUIT:
                     continue
-                gaps, built = augmented_rebuild_problems(task, entry, actual, worktree, commit)
+                record = str(entry.get("change_record") or "")
+                missing_record = change_record_problem(repo, commit, record)
+                if missing_record:
+                    augment_gaps.append(
+                        f"{task}: change record {record or '?'} of augmented circuit "
+                        f"{entry.get('output') or '?'} {missing_record}")
+                # Withhold this parent and run the generator once more: an output that comes
+                # out the same was never built from it.
+                held = staging / str(entry.get("path", ""))
+                aside = tmp / "withheld" / task / str(number)
+                probe_out = tmp / "probe" / task / str(number)
+                aside.parent.mkdir(parents=True, exist_ok=True)
+                probe_out.mkdir(parents=True)
+                shutil.move(str(held), str(aside))
+                try:
+                    probe = subprocess.run(
+                        _expand(generators[task], out=str(probe_out), python=sys.executable,
+                                worktree=str(worktree)),
+                        cwd=worktree, capture_output=True, text=True, timeout=timeout_seconds,
+                        env={**os.environ, "PYTHONHASHSEED": "0", "VQCC_DATA": str(staging)},
+                        check=False,
+                    )
+                finally:
+                    shutil.move(str(aside), str(held))
+                without_parent = _hash_tree(probe_out) if probe.returncode == 0 else None
+                gaps, built = augmented_rebuild_problems(task, entry, actual, staged,
+                                                         without_parent)
                 augment_gaps.extend(gaps)
                 augmented_circuits.update(built)
             identical = proc.returncode == 0 and not any(diffs.values())
@@ -379,12 +469,16 @@ def rebuild_in_clean_worktree(
     copied_circuits = []
     for task, record in tasks.items():
         for rel, src in record["copied"].items():
+            entry = by_path.get(src)
+            # An augmented parent may not ship unchanged from any task, under any name.
+            if entry is not None and input_kind(entry) == AUGMENTED_CIRCUIT:
+                augment_gaps.append(
+                    f"{task}: augmented circuit parent {src} ships unchanged as {rel}; an "
+                    f"unchanged copy must be declared {VENDORED_CIRCUIT}")
+                continue
             if not is_circuit(rel):
                 continue
-            entry = by_path.get(src)
-            # A vendored copy is allowed; an unchanged augmented parent is reported by name in
-            # `augment_gaps`, so neither is repeated here as a competition-package copy.
-            if entry is not None and input_kind(entry) in BORROWED_CIRCUIT_KINDS:
+            if entry is not None and input_kind(entry) == VENDORED_CIRCUIT:
                 continue
             copied_circuits.append(f"{rel} ({task}, copy of package {src})")
     if copied_circuits:
@@ -394,7 +488,8 @@ def rebuild_in_clean_worktree(
     problems.extend(augment_gaps)
     problems.extend(vendored_circuit_licence_problems(inputs))
     copied_inputs = {rel: src for r in tasks.values() for rel, src in r["copied"].items()
-                     if not is_circuit(rel)}
+                     if not is_circuit(rel)
+                     and input_kind(by_path.get(src) or {}) != AUGMENTED_CIRCUIT}
     status = "PASS" if not problems else "FAIL: " + "; ".join(problems)
     return {"status": status, "commit": commit, "inputs": staged, "copied_inputs": copied_inputs,
             "vendored_circuits": vendored_circuits, "augmented_circuits": augmented_circuits,

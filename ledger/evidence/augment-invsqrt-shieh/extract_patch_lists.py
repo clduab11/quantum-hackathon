@@ -10,6 +10,11 @@ JSON literals, `DEFER` and `PASS2`, which the notebook credits to Elias T.-H. Sh
 parses the cells with `ast` and never executes them. It writes the two literals, unchanged, with
 the SHA-256 of the notebook file they were read from, so the committed recipe
 `tasks/public_portfolio/AUGMENT-INVSQRT-SHIEH.json` can be checked against its source.
+
+`patch_data_sha256` is computed here the way `tasks.public_portfolio.augment.patch_data_sha256`
+computes it for a recipe: over the list of steps, each reduced to its kind and its edit data, in
+canonical JSON. So the value this script prints is the value the recipe pins, and a test compares
+the two whenever the saved notebook is on the machine.
 """
 from __future__ import annotations
 
@@ -48,8 +53,8 @@ def canonical(value) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode('ascii')
 
 
-def main(argv: list[str]) -> int:
-    notebook, out = Path(argv[1]), Path(argv[2])
+def extract(notebook: Path) -> dict:
+    """The two literals, where they were read, and the fingerprint the recipe pins."""
     raw = notebook.read_bytes()
     cells = json.loads(raw.decode('utf-8'))['cells']
     result = {'source_file': notebook.name, 'source_file_sha256': hashlib.sha256(raw).hexdigest(),
@@ -58,8 +63,15 @@ def main(argv: list[str]) -> int:
         index, value = literal(cells, name)
         result['cells'][name] = index
         result[name] = value
-    result['patch_data_sha256'] = hashlib.sha256(
-        canonical({name: result[name] for name in NAMES})).hexdigest()
+    steps = [{'kind': 'deferred_repair', 'patches': result['DEFER']},
+             {'kind': 'line_edits', 'edits': result['PASS2']['edits']}]
+    result['patch_data_sha256'] = hashlib.sha256(canonical(steps)).hexdigest()
+    return result
+
+
+def main(argv: list[str]) -> int:
+    notebook, out = Path(argv[1]), Path(argv[2])
+    result = extract(notebook)
     out.write_text(json.dumps(result, indent=1, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps({k: v for k, v in result.items() if k not in NAMES}, sort_keys=True))
     return 0

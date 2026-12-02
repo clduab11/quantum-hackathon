@@ -20,8 +20,10 @@ The edits work on the circuit's kmx text, one operation per line. Two step kinds
     by ``new``. An edit whose ``old`` lines are not there stops the build.
 
 Between steps the text is written to kmb and read back, as the source notebook does, and a step
-that names ``dst_sha256`` must hit it. The result is written to ``<name>.partial`` and renamed only
-after its size and SHA-256 match the recipe. An occupied output is never overwritten. ``--data``
+that names ``dst_sha256`` must hit it. The result is checked against the recipe before anything
+is written under ``--out``; it is then written to ``<name>.partial``, hashed once more and renamed.
+An occupied output is never overwritten, and like the stager this module never deletes: if that
+last hash fails, the ``.partial`` stays for inspection. ``--data``
 defaults to $VQCC_DATA; no network. kickmix converts between kmb and kmx.
 """
 from __future__ import annotations
@@ -87,6 +89,11 @@ def deferred_repair(lines: list[str], patches: list[dict]) -> list[str]:
     for left, right in zip(ordered, ordered[1:]):
         if starts[left]['stop'] > right:
             raise RecipeError(f'patch ranges starting at {left} and {right} overlap')
+    for cut in inserts:  # a gate placed inside a range that is replaced would vanish unseen
+        for start in ordered:
+            if start < cut < starts[start]['stop']:
+                raise RecipeError(f'repair cut {cut} lies inside the replaced range '
+                                  f'{start}..{starts[start]["stop"]}')
     out, index = list(registers), 0
     while index <= len(operations):
         out.extend(inserts.get(index, []))
@@ -148,6 +155,41 @@ def _is_hash(value) -> bool:
     return isinstance(value, str) and bool(_HEX.fullmatch(value))
 
 
+def _is_index(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def _is_list_of(value, kind) -> bool:
+    return isinstance(value, list) and all(isinstance(item, kind) and not isinstance(item, bool)
+                                           for item in value)
+
+
+def step_shape_problems(number: int, step: dict) -> list[str]:
+    """Problems with the shape of one step's edit data, so a malformed recipe is refused by name
+    before any circuit is read."""
+    problems: list[str] = []
+    if step.get('kind') == 'deferred_repair':
+        for patch in step.get('patches') or []:
+            if (not isinstance(patch, dict) or not _is_index(patch.get('start'))
+                    or not _is_index(patch.get('stop')) or not _is_list_of(patch.get('body'), str)
+                    or not isinstance(patch.get('edits'), list)):
+                problems.append(f'step {number}: a patch needs integer start and stop, a body '
+                                'list of lines and an edits list')
+                continue
+            for edit in patch['edits']:
+                if (not isinstance(edit, list) or len(edit) != 3 or not _is_index(edit[0])
+                        or not _is_list_of(edit[1], int) or not _is_list_of(edit[2], int)):
+                    problems.append(f'step {number}: a repair edit is [cut, [qubits], [bits]]')
+                    break
+    elif step.get('kind') == 'line_edits':
+        for edit in step.get('edits') or []:
+            if (not isinstance(edit, list) or len(edit) != 3 or not _is_index(edit[0])
+                    or not _is_list_of(edit[1], str) or not _is_list_of(edit[2], str)):
+                problems.append(f'step {number}: a line edit is [index, [old lines], [new lines]]')
+                break
+    return problems
+
+
 def validate_recipe(recipe: dict) -> None:
     """Fail closed on a malformed recipe. Raises RecipeError listing every problem."""
     problems: list[str] = []
@@ -192,6 +234,8 @@ def validate_recipe(recipe: dict) -> None:
                 problems.append(f'step {number}: unknown kind {step.get("kind")!r}')
             elif not isinstance(step.get(data_key), list) or not step[data_key]:
                 problems.append(f'step {number}: needs a non-empty "{data_key}" list')
+            else:
+                problems.extend(step_shape_problems(number, step))
             for key in ('src_sha256', 'dst_sha256'):
                 if key in step and not _is_hash(step[key]):
                     problems.append(f'step {number}: {key} must be 64 lower-case hex characters')

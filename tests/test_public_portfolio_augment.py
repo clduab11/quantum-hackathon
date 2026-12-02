@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import importlib.util
 import json
 import os
 import shutil
@@ -54,6 +55,9 @@ needs_real_inputs = pytest.mark.skipif(
     not (_have_kickmix() and PARENT.is_file()),
     reason='needs kickmix and the pinned parent circuit under the ops inputs folder')
 
+NOTEBOOK = DATA.joinpath('inputs', 'goodpjw2008', 'qcc-shorter-chemistry-loaders-lb-33-40544-run376981251',
+                         'source', RECIPE['patch_source']['read_from']['source_file'])
+
 LINES = ['REGISTER q 4', 'X q0', 'CCX q0 q1 q2', 'HMR q2 b7', 'CCX q0 q1 q2 if b7', 'X q3', 'Z q1']
 
 
@@ -68,6 +72,13 @@ def test_deferred_repair_replaces_the_range_and_inserts_the_repayment_before_its
                    'Z q1 if b7', 'NEG if b7', 'Z q1',
                    'PUSH_CONDITION if b7', 'PUSH_CONDITION if b9', 'CZ q0 q3',
                    'POP_CONDITION', 'POP_CONDITION']
+
+
+def test_a_repayment_gate_may_sit_at_either_end_of_a_replaced_range():
+    """The published patches place gates exactly at `stop`; `start` is as harmless."""
+    patch = {'start': 1, 'stop': 3, 'body': [], 'edits': [[1, [0], [7]], [3, [1], [7]]]}
+    assert augment.deferred_repair(LINES, [patch]) == [
+        'REGISTER q 4', 'X q0', 'Z q0 if b7', 'Z q1 if b7', 'CCX q0 q1 q2 if b7', 'X q3', 'Z q1']
 
 
 def test_deferred_repair_with_an_empty_body_removes_the_range():
@@ -89,6 +100,10 @@ def test_deferred_repair_counts_operations_without_register_lines_and_drops_blan
     ([{'start': 1, 'stop': 2, 'body': [], 'edits': [[99, [0], [7]]]}], 'outside'),
     ([{'start': 1, 'stop': 2, 'body': [], 'edits': [[2, [0, 1, 2], [7]]]}], '0 to 2 qubits'),
     ([{'start': 1, 'stop': 2, 'body': [], 'edits': [[2, [0], []]]}], 'at least one bit'),
+    # A repayment gate placed strictly inside a replaced range would vanish without a trace.
+    ([{'start': 1, 'stop': 4, 'body': [], 'edits': [[2, [0], [7]]]}], 'lies inside the replaced range'),
+    ([{'start': 1, 'stop': 3, 'body': [], 'edits': []},
+      {'start': 4, 'stop': 5, 'body': [], 'edits': [[2, [0], [7]]]}], 'lies inside the replaced range'),
 ])
 def test_deferred_repair_refuses_patches_that_do_not_fit(patches, message):
     with pytest.raises(augment.RecipeError, match=message):
@@ -147,6 +162,25 @@ def test_the_recipe_names_where_the_patch_lists_were_read_and_whose_they_are():
         assert (REPO / RECIPE[key]).is_file(), RECIPE[key]
 
 
+@pytest.mark.skipif(not NOTEBOOK.is_file(), reason='needs the saved notebook source under the ops inputs folder')
+def test_the_patch_lists_are_the_literals_of_the_saved_notebook():
+    """The committed extractor, run on the saved notebook, gives the fingerprint the recipe pins,
+    the source file hash the recipe and the gate config name, and the same edit data."""
+    path = REPO / 'ledger/evidence/augment-invsqrt-shieh/extract_patch_lists.py'
+    spec = importlib.util.spec_from_file_location('extract_patch_lists', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    found = module.extract(NOTEBOOK)
+    read = RECIPE['patch_source']['read_from']
+    assert found['patch_data_sha256'] == RECIPE['patch_source']['patch_data_sha256']
+    assert found['source_file_sha256'] == read['source_file_sha256']
+    assert found['cells'] == read['cells']
+    assert found['DEFER'] == RECIPE['steps'][0]['patches']
+    assert found['PASS2']['edits'] == RECIPE['steps'][1]['edits']
+    assert (found['PASS2']['src'], found['PASS2']['dst']) == (
+        RECIPE['steps'][1]['src_sha256'], RECIPE['result']['sha256'])
+
+
 def test_the_recipe_parent_and_result_are_the_circuits_two_shipped_candidates_pin():
     """The parent is the invsqrt of public-floor-20261201 and the result is the invsqrt of
     public-floor-20261202 (and of submission-016): the recipe adds nothing of its own."""
@@ -180,6 +214,14 @@ def test_the_recipe_parent_and_result_are_the_circuits_two_shipped_candidates_pi
     (lambda r: r['steps'][1].update(edits=[]), 'non-empty "edits"'),
     (lambda r: r['steps'][1].update(dst_sha256='ab' * 32), 'not the result'),
     (lambda r: r['steps'][0]['patches'][0].update(start=6452), 'patch_data_sha256 does not match'),
+    (lambda r: r['steps'][0].update(patches=[{}]), 'a patch needs integer start and stop'),
+    (lambda r: r['steps'][0]['patches'][0].update(body='X q0'), 'a patch needs integer start and stop'),
+    (lambda r: r['steps'][0]['patches'][0].update(start=6451.0), 'a patch needs integer start and stop'),
+    (lambda r: r['steps'][0]['patches'][0]['edits'].append([1, [0]]), 'a repair edit is'),
+    (lambda r: r['steps'][0]['patches'][0]['edits'].append([1, ['q0'], [7]]), 'a repair edit is'),
+    (lambda r: r['steps'][1]['edits'].append([1.5, [], ['X q0']]), 'a line edit is'),
+    (lambda r: r['steps'][1]['edits'].append([1, 'X q0', ['X q0']]), 'a line edit is'),
+    (lambda r: r['steps'][1]['edits'].append([-1, [], ['X q0']]), 'a line edit is'),
 ])
 def test_a_malformed_or_edited_recipe_is_refused(mutate, message):
     recipe = copy.deepcopy(RECIPE)
@@ -221,6 +263,11 @@ def test_the_proof_config_declares_the_parent_as_an_augmented_circuit():
     assert entry['output'] == RECIPE['output']
     assert entry['licence_record'] == RECIPE['licence_record']
     assert entry['change_record'] == RECIPE['change_record']
+    # The patch lists are borrowed: their source is declared and held to the borrowed-source checks.
+    read = RECIPE['patch_source']['read_from']
+    assert entry['change_sources'] == [{'source_url': read['source_url'], 'version': read['version'],
+                                        'licence': RECIPE['patch_source']['licence'],
+                                        'sha256': read['source_file_sha256']}]
     # The other two tasks are the shipped candidate's, unchanged.
     shipped = yaml.safe_load((REPO / 'configs/gates/public-floor-20261202.yaml').read_text(encoding='utf-8'))
     raw = yaml.safe_load(CONFIG.read_text(encoding='utf-8'))

@@ -56,7 +56,7 @@ its cost and baseline.
 | `submitted_at_utc` | str \| null | Submission time (UTC); the day it counts against the cap |
 | `python_version`, `platform`, `cli_command` | str | Run provenance |
 | `notes` | str | Free text |
-| `declared_inputs` | map | Declared inputs copied from the gate config when a pipeline or G5 re-run starts (`{task: [{path, sha256, ...}]}`). Kind `vendored_circuit` also carries `source_url`, `version`, `licence` and `licence_record` (D-PRA341-01). Older manifests omit the field and load as `{}` |
+| `declared_inputs` | map | Declared inputs copied from the gate config when a pipeline or G5 re-run starts (`{task: [{path, sha256, ...}]}`). Kind `vendored_circuit` also carries `source_url`, `version`, `licence` and `licence_record` (D-PRA341-01); kind `augmented_circuit` carries those and `output`, `change_record` and optionally `change_sources` (D-CLAUDE-20261202-11). Older manifests omit the field and load as `{}` |
 
 ### Task record
 
@@ -119,7 +119,7 @@ The licence is a record for the end-of-hackathon credits and licensure pass; G5 
 | G2 | Fast proxy: invsqrt exhaustive numpy mirror; dqi subsampled shots; dfthcsos `heuristic_costs` + error/Λ/E_gap (`tasks.<task>.gates:g2_proxy`) | yes, with reason | generator owner |
 | G3 | Full local verifier at full shots (`harness.score_local:score_submission`); folds results into the manifest as evidence | no | P0-4 |
 | G4 | Measured geometric mean strictly beats the parent and the best measured archived candidate | yes, with reason | ledger |
-| G5 | No reference-only parent; clean 40-hex generator commit; zip holds exactly the manifest's files and is their deterministic build; clean `git worktree` at `generator_commit` regenerates every file byte for byte with `VQCC_DATA` pointing at a staging directory that holds only the config's declared, SHA-256-pinned `inputs`; an output byte-identical to a declared input is recorded as `copied`: a copied circuit fails unless that input is kind `vendored_circuit` and the shipped file is byte-identical to the source pinned by URL, version and SHA-256 with the licence-record ticket set (D-PRA341-01); any other circuit still cannot be a declared input; a copied non-circuit input (the declared dfthcsos factorization) is accepted (R10, PRA-211, D-PRA211-05, D-PRA341-01) | no | ledger |
+| G5 | No reference-only parent; clean 40-hex generator commit; zip holds exactly the manifest's files and is their deterministic build; clean `git worktree` at `generator_commit` regenerates every file byte for byte with `VQCC_DATA` pointing at a staging directory that holds only the config's declared, SHA-256-pinned `inputs`; an output byte-identical to a declared input is recorded as `copied`: a copied circuit fails unless that input is kind `vendored_circuit` and the shipped file is byte-identical to the source pinned by URL, version and SHA-256 with the licence-record ticket set (D-PRA341-01); a circuit declared `augmented_circuit` is a parent that must not ship unchanged, whose named output must be rebuilt with it and not without it, with a non-empty change record in the generator commit (D-CLAUDE-20261202-11); any other circuit still cannot be a declared input; a copied non-circuit input (the declared dfthcsos factorization) is accepted (R10, PRA-211, D-PRA211-05, D-PRA341-01) | no | ledger |
 
 Rules enforced by the runner:
 
@@ -130,7 +130,8 @@ Rules enforced by the runner:
 - An unsafe, corrupt, encrypted or unsupported zip is a G0 FAIL.
 - **Shipping rule** (`RunManifest.shipping_problems`, used by the queue and by `record_submission`): every gate G0–G5
   cleared on the current zip, G0/G3/G5 real PASS records (never WAIVED, even in a hand-edited manifest), every
-  task measured, and every `vendored_circuit` carrying a licence-record ticket (D-PRA341-01). Only zips that meet it
+  task measured, and every `vendored_circuit` and `augmented_circuit` carrying a licence-record ticket (D-PRA341-01,
+  D-CLAUDE-20261202-11). Only zips that meet it
   enter `ledger/queue/`.
 
 Hook contracts:
@@ -145,19 +146,24 @@ Hook contracts:
   staging directory holding only the config's `inputs:` (`{task: [{path, sha256}]}`, paths relative to the package
   root), copied there after a hash check; nothing else from the competition package is visible. A circuit (`.kmb`) can
   be a declared input only as kind `vendored_circuit`, which also carries `source_url`, `version`, `licence` and
-  `licence_record` (D-PRA341-01). The rebuild record lists per task `identical` (every file matches the manifest) and
+  `licence_record` (D-PRA341-01), or as kind `augmented_circuit`, described below. The rebuild record lists per task `identical` (every file matches the manifest) and
   `copied` (outputs whose bytes equal a declared input), `copied_inputs` for accepted non-circuit copies, and
   `vendored_circuits` for shipped circuits that match a vendored pin. A copied circuit is a FAIL even when every byte
   matches the manifest, unless it is that vendored pin; a copied non-circuit input is accepted and stays visible in
   the record (Chris's ruling on PRA-211; D-PRA211-05). A vendored circuit whose bytes differ from the pin fails, and
   a blank licence record fails G5 and is a shipping problem. Kind `augmented_circuit` (D-HERMES-20261126-01,
-  D-CLAUDE-20261202-11) declares a borrowed circuit that our own committed code changes before it ships. It carries
+  D-CLAUDE-20261202-11) declares a borrowed circuit that committed code changes before it ships. It carries
   everything a `vendored_circuit` does and is held to the same source checks, plus `output` (the relative path of the
-  shipped circuit built from it) and `change_record` (the repository path of the committed record of what we changed).
-  It is the parent, not the shipped file: G5 fails if any output equals the parent's pin, if the named output is not
-  built, or if the change record is not a file at the generator commit; the output must match the manifest byte for
-  byte like every other file. The rebuild record lists such outputs under `augmented_circuits` (output to parent
-  path). The generator is `python -m tasks.public_portfolio.augment --recipe NAME.json --out DIR`. `uv run python -m ledger.gates.runner rerun --generator-commit <sha>` repeats G5 on a recorded
+  one shipped circuit built from it), `change_record` (the repository path of the committed record of what was
+  changed) and, when the changes themselves are borrowed, `change_sources` (a list of `{source_url, version, licence,
+  sha256}`, each held to the source checks; G5 cannot find borrowed change data that is not declared). It is the
+  parent, not the shipped file. G5 fails if any output of any task equals the parent's pin, if the named output is not
+  built, if that output is a byte copy of another declared input, if the generator builds the same output with the
+  parent withheld (each parent is withheld in turn and the generator run once more), or if the change record is not a
+  non-empty file in the generator commit itself; two parents may not name one output and one file may not be declared
+  under two kinds. The output must match the manifest byte for byte like every other file. The rebuild record lists
+  such outputs under `augmented_circuits` (output to parent path). G5 does not measure how much of the parent survives
+  or whether a change lowers cost. The generator is `python -m tasks.public_portfolio.augment --recipe NAME.json --out DIR`. `uv run python -m ledger.gates.runner rerun --generator-commit <sha>` repeats G5 on a recorded
   manifest with the generators at that commit and appends the record; the manifest's `generator_commit` is unchanged.
 
 ## Submissions (R6)
