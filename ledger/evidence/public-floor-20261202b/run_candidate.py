@@ -142,14 +142,15 @@ def check_pins(manifest) -> None:
 
 def main(argv=None) -> int:
     from ledger.gates.runner import copy_declared_inputs, load_config, run_pipeline, start_candidate
-    from ledger.run_manifest import (MANIFESTS_DIR, ManifestError, manifest_path, read_manifest,
-                                     write_manifest)
+    from ledger.run_manifest import (GATE_IDS, MANIFESTS_DIR, ManifestError, manifest_path,
+                                     read_manifest, write_manifest)
 
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--zip', type=Path, default=DEFAULT_ZIP)
     parser.add_argument('--package-root', type=Path, default=DEFAULT_PACKAGE_ROOT,
                         help='root holding the declared inputs G5 stages (inputs/<owner>/...)')
-    parser.add_argument('--stop-after', default=None)
+    parser.add_argument('--stop-after', default=None, choices=GATE_IDS,
+                        help='stop after this gate; a value that names no gate is refused')
     args = parser.parse_args(argv)
     try:
         zip_path = check_zip(args.zip)

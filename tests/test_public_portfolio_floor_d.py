@@ -287,6 +287,12 @@ def test_runner_does_not_run_past_a_stop_boundary_that_is_already_cleared():
     assert not run.boundary_cleared(cleared, None)
 
 
+def test_runner_refuses_a_stop_boundary_that_names_no_gate(capsys):
+    with pytest.raises(SystemExit):
+        _runner().main(['--stop-after', 'G6'])
+    assert 'invalid choice' in capsys.readouterr().err
+
+
 def _upload_helper():
     spec = importlib.util.spec_from_file_location('public_floor_d_upload',
                                                   RUNNER.with_name('upload_submission.py'))
