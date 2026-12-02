@@ -106,10 +106,10 @@ def test_malformed_standing_fails_the_build(change):
 def test_page_reads_the_ledger_and_the_standing_file(tmp_path: Path):
     page = build(tmp_path / "public").read_text(encoding="utf-8")
     text = _text(page)
-    # The rank was read at 33.40544 (2026-12-02 09:52:27Z board read, after submission-016 scored).
-    assert "Our public score is 33.40544, rank 205 of 4059 teams on 2 December 2026." in text
-    assert "The leader scores 35.08412." in text
-    assert "(6th) scores 33.84716" in text
+    # The rank was read at 33.40544 (2026-12-02 14:51:06Z board read; no upload since submission-016).
+    assert "Our public score is 33.40544, rank 220 of 4079 teams on 2 December 2026." in text
+    assert "The leader scores 35.16799." in text
+    assert "(6th) scores 33.85905" in text
     assert "invsqrt 34.53 34.53 1.0" in text      # ours, best public, reference
     assert "dqi 79.76 80.12 1.0" in text          # ours had one failed shot under our fixed salt
     assert "dfthcsos 13.47 13.47 1.0" in text    # latest scored upload (submission-016)
@@ -311,7 +311,7 @@ def test_unscored_upload_waits_and_the_rank_says_when_it_is_stale():
     text = _text(render_page(shipped, _standing(), {"s-1": 9.5}))
     assert "waiting for Kaggle" in text
     # The latest scored upload is s-1, whose score differs from the one the rank was read at.
-    assert "Our public score is 9.50000, rank 205 of 4059 teams on 2 December 2026, before this " \
+    assert "Our public score is 9.50000, rank 220 of 4079 teams on 2 December 2026, before this " \
            "score came in." in text
 
 

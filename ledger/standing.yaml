@@ -12,25 +12,28 @@
 schema: 1
 
 leaderboard:
-  # 2026-12-02 full public board read at 09:52:27Z through Kaggle's public page API (4059 ranked
+  # 2026-12-02 full public board read at 14:51:06Z through Kaggle's public page API (4079 ranked
   # teams; the payload's one other row is Kaggle's unranked sample_submission.zip benchmark),
-  # Claude session for Chris, after submission-016 scored 33.40544. Rank 205 is Kaggle's own Rank
-  # field; 94 teams show the score, ours included, and 114 have a higher one. Top of the board:
-  # #1 Entangled Team 35.08412, #2 Cat with 2 Qubits 35.03188, #6 33.84716, #18 33.58063 (last
-  # gold). Prior standing was the 23:08:55Z read of 2026-12-01 (rank 143 of 4035 board rows at
-  # 33.40543, submission-015).
-  read_at_utc: "2026-12-02T09:52:27+00:00"
+  # Claude session for Chris. No upload since submission-016: the score is unchanged and the rank
+  # moved because other teams did. Rank 220 is Kaggle's own Rank field; 159 teams show 33.40544,
+  # ours included (we are 93rd of them), and 127 have a higher one, 11 of those at 33.40545. The
+  # silver medal line ends at rank 203, inside that tie, so we show bronze. Top of the board:
+  # #1 Entangled Team 35.16799, #2 Cat with 2 Qubits 35.03188, #3 34.22355, #6 33.85905,
+  # #18 33.58543 (last gold). Prior standing was the 09:52:27Z read of the same day (rank 205 of
+  # 4059, leader 35.08412, sixth 33.84716).
+  read_at_utc: "2026-12-02T14:51:06+00:00"
   our_score: 33.40544         # our public score when the rank was read
-  rank: 205
-  teams: 4059
-  leader_score: 35.08412
+  rank: 220
+  teams: 4079
+  leader_score: 35.16799
   prize_line_place: 6         # last paid place (D-PRA202-14)
-  prize_line_score: 33.84716
+  prize_line_score: 33.85905
 
 best_public_per_task:
   # Kaggle publishes no per-task scores. These are the best public circuits by Kaggle's notebook
   # ranking (no public notebook was listed above 33.40544 at the 05:43 UTC read of 2026-12-02,
-  # D-CLAUDE-20261202-04, or at the 09:19:53Z read), which submission-016 ships unchanged, as we
+  # D-CLAUDE-20261202-04, or at the 09:19:53Z, 12:33:33Z and 14:51:06Z reads), which
+  # submission-016 ships unchanged, as we
   # measured them on 2026-12-01 and 2026-12-02 with Google's verifier:
   #   invsqrt 34.53: 36 qubits, cost 60,145.79, zero failures (Elias T.-H. Shieh, on maoxin123's circuit).
   #   dqi 80.12: 900 qubits, about 316,112 Toffolis per shot, with no failed shot (measured under one
@@ -39,7 +42,7 @@ best_public_per_task:
   #   dfthcsos 13.47: 405 qubits, T 13,108, lambda_eff 46.9105 (goodpjw2008's notebook; upstream credits
   #     in ledger/evidence/public-floor-20261202/provenance.md).
   # Earlier floor (2026-11-13, our own G3 measurement of the submission-013 mix): 26.37 / 67.85 / 11.36.
-  read_at_utc: "2026-12-02T09:19:53+00:00"   # the notebook ranking read; the board read is above
+  read_at_utc: "2026-12-02T14:51:06+00:00"   # the notebook ranking read; the board read is above
   invsqrt: 34.53
   dqi: 80.12
   dfthcsos: 13.47
