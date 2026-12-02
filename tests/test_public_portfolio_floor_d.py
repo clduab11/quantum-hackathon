@@ -369,7 +369,7 @@ def test_provenance_names_every_pin_the_source_and_the_limits(pin):
     assert 'not certified' in lowered and '2027-01-20' in text and 'D-CLAUDE-20261202-18' in text
     assert 'k256' in lowered and 'jday96314' in text and 'unconfirmed' in lowered
     assert 'not prize money' in lowered
-    assert 'Aaron Flouro' in text and 'aaronflouro/vqcc-33-62172-bundle' in text and 'has not been read here' in text
+    assert 'Aaron Flouro' in text and 'aaronflouro/vqcc-33-62172-bundle' in text and '5180d86561d996cbd5fcaca7e6a9968f03a1aea1a3a245cee823d0e54715c29f' in text
 
 
 def test_notice_is_one_valid_bullet_file_that_names_the_original_builder_first():
@@ -378,5 +378,6 @@ def test_notice_is_one_valid_bullet_file_that_names_the_original_builder_first()
     assert text.endswith('\n') and all(line.startswith('- ') for line in lines)
     assert 'Syed Asad Ali' in lines[0] and 'must name "Syed Asad Ali" as the original' in lines[0]
     for needle in ('goodpjw2008', 'Elias T.-H. Shieh', 'maoxin123', 'konradbhopenottaken', 'Tony Li', 'ozertuu',
-                   'Aaron Flouro', 'aaronflouro/vqcc-33-62172-bundle', 'Apache', URL):
+                   'Aaron Flouro', 'aaronflouro/vqcc-33-62172-bundle', '5180d86561d996cbd5fcaca7e6a9968f03a1aea1a3a245cee823d0e54715c29f', '[NOTICE begins]',
+                   'Apache', URL):
         assert needle in text, needle
