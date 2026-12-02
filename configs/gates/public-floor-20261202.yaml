@@ -1,13 +1,13 @@
 # Candidate public-floor-20261202: the best public bundle at the 2026-12-02 05:43 UTC board read, from one
 # public notebook output (D-CLAUDE-20261202-04). invsqrt (36 qubits), dqi (900 qubits) and dfthcsos (405 qubits,
-# 7-bit words) are copied unchanged from goodpjw2008 "QCC | Shorter Chemistry Loaders" version 50, an
-# Apache-2.0 Kaggle notebook pinned by URL, version and SHA-256 in tasks/public_portfolio/FLOOR-20261202.json.
+# 7-bit words) are copied unchanged from goodpjw2008 "QCC | Shorter Chemistry Loaders" version 50, a Kaggle
+# notebook whose text states Apache-2.0, pinned by URL, version and SHA-256 in tasks/public_portfolio/FLOOR-20261202.json.
 # Against public-floor-20261201b four chemistry files change: loaders 3, 4 and 5 and the factor. 17 circuits are
 # vendored_circuit inputs (D-PRA341-01, D-HERMES-20261126-01); G5 passes each only when the shipped
 # file is byte-identical to its pin. The factor .npz is a declared non-circuit input (D-PRA211-05).
 # Nothing here is an own-generator claim.
 # Every gate is the public-floor-20261201b gate; no gate is waived. One change: the invsqrt G1/G2 hook
-# checks this pin. G3 still expects 78,016 chemistry shots (1,219 words x 64).
+# checks this pin. G3 still expects 78,016 chemistry shots (1,219 addresses x 64 shots).
 # Provenance: ledger/evidence/public-floor-20261202/provenance.md.
 schema: 1
 salt_label: PRA171_LOCAL_PUBLIC_FIXED_SALT_0001

@@ -43,8 +43,10 @@ def main(argv):
     # stage folder with its digest in the log; nothing here deletes files.
     import hashlib
     import shutil
-    stage = os.path.join(os.path.dirname(LOG), 'upload-stage', f'{os.getpid()}')
-    os.makedirs(stage, exist_ok=False)
+    import tempfile
+    stage_root = os.path.join(os.path.dirname(LOG), 'upload-stage')
+    os.makedirs(stage_root, exist_ok=True)
+    stage = tempfile.mkdtemp(prefix=f'{os.getpid()}-', dir=stage_root)
     staged = os.path.join(stage, 'submission.zip')
     shutil.copyfile(zip_path, staged)
 

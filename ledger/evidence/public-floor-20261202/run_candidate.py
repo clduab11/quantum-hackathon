@@ -125,6 +125,15 @@ def check_resume(manifest, head: str, path, declared_inputs=None) -> None:
                          'refusing to keep gate results that were earned on other inputs')
 
 
+def boundary_cleared(manifest, stop_after) -> bool:
+    """True when the gate named by --stop-after has already passed on this manifest.
+
+    run_pipeline skips cleared gates before it looks at its stop boundary, so asking again for a
+    boundary that is already cleared would run every later gate, the full-shot G3 included.
+    """
+    return stop_after is not None and manifest.gate_cleared(stop_after)
+
+
 def check_pins(manifest) -> None:
     for task, files in pinned_files().items():
         if dict(manifest.tasks[task].files) != files:
@@ -158,8 +167,12 @@ def main(argv=None) -> int:
             check_pins(manifest)
             path = write_manifest(manifest, manifest_path(manifest), exclusive=True)
         check_pins(manifest)
-        records = run_pipeline(manifest, zip_path, config, stop_after=args.stop_after,
-                               manifest_file=path, package_root=args.package_root)
+        if boundary_cleared(manifest, args.stop_after):
+            print(f'{args.stop_after} is already cleared on this manifest; no gate was run')
+            records = []
+        else:
+            records = run_pipeline(manifest, zip_path, config, stop_after=args.stop_after,
+                                   manifest_file=path, package_root=args.package_root)
     except (ManifestError, ValueError, subprocess.CalledProcessError) as exc:
         print(f'REFUSED: {exc}', file=sys.stderr)
         return 1

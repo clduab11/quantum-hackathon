@@ -266,6 +266,13 @@ def test_runner_refuses_to_resume_on_other_declared_inputs(tmp_path):
     run.check_resume(fresh, 'a' * 40, path, inputs)
 
 
+def test_runner_does_not_run_past_a_stop_boundary_that_is_already_cleared():
+    run = _runner()
+    cleared = SimpleNamespace(gate_cleared=lambda gate: gate in ('G0', 'G1', 'G2'))
+    assert run.boundary_cleared(cleared, 'G2') and not run.boundary_cleared(cleared, 'G3')
+    assert not run.boundary_cleared(cleared, None)
+
+
 def _upload_helper():
     spec = importlib.util.spec_from_file_location('public_floor_c_upload',
                                                   RUNNER.with_name('upload_submission.py'))
@@ -288,6 +295,9 @@ def test_upload_helper_uploads_only_the_gated_bytes(tmp_path, monkeypatch, capsy
     monkeypatch.setattr(helper.subprocess, 'run', no_kaggle)
     assert helper.main(['upload_submission.py', 'a message', str(other)]) == 1
     assert 'nothing uploaded' in capsys.readouterr().err
+    # A second call from the same process gets a stage folder of its own instead of failing on the first one.
+    assert helper.main(['upload_submission.py', 'a message', str(other)]) == 1
+    assert len(list((tmp_path / 'upload-stage').iterdir())) == 2
 
 
 def test_runner_pins_and_provenance_per_task():
