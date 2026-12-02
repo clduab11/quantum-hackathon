@@ -13,7 +13,10 @@ SHA-256-pinned inputs (PRA-211), so a generator cannot read any other competitio
 An output byte-identical to a declared input is a copied package file, not a generated one, and
 is recorded per task as `copied`. R10 is about circuits: a copied circuit (`.kmb`) fails the
 check and a circuit can never be a declared input, except a `vendored_circuit` whose shipped
-bytes match the pinned licensed source and whose licence-record ticket is set (D-PRA341-01).
+bytes match the pinned licensed source and whose licence-record ticket is set (D-PRA341-01), or
+an `augmented_circuit`: a pinned, licensed parent that must not ship unchanged, whose named
+output the rebuild regenerates byte for byte from it with committed code, and whose change
+record is committed (D-HERMES-20261126-01).
 A declared non-circuit input (the dfthcsos factorization `.npz`) may ship as a recorded copy
 (Chris's ruling on PRA-211, 2026-10-25; D-PRA211-05).
 """
@@ -33,6 +36,8 @@ from pathlib import Path
 from typing import Any
 
 from ledger.run_manifest import (
+    AUGMENTED_CIRCUIT,
+    BORROWED_CIRCUIT_KINDS,
     GATE_IDS,
     LICENCES,
     NEVER_SHIPPED_LICENCES,
@@ -59,10 +64,11 @@ PACKAGE_ROOT = Path(os.environ.get(
 
 # Submitted circuits are kickmix binaries. R10 requires every one of them to be generated, so a
 # circuit can never be a declared input, and a generator output with this suffix whose bytes equal
-# a declared input fails G5, unless that input is a vendored_circuit (D-PRA341-01). A non-circuit
-# declared input may be copied (D-PRA211-05).
+# a declared input fails G5, unless that input is a vendored_circuit (D-PRA341-01). An
+# augmented_circuit input is a parent our code changes; its unchanged bytes never ship
+# (D-HERMES-20261126-01). A non-circuit declared input may be copied (D-PRA211-05).
 CIRCUIT_SUFFIXES = (".kmb",)
-# Licences a vendored circuit may name. reference-only and no-licence never qualify; "own" is
+# Licences a borrowed circuit (vendored or augmented) may name. reference-only and no-licence never qualify; "own" is
 # Praxen code, not a borrowed source. Any other accepted label still needs the adjudicator's
 # licence-record ticket before the zip may ship.
 VENDORED_LICENCES = tuple(
@@ -83,6 +89,38 @@ def input_kind(entry: dict[str, Any]) -> str:
     return str(entry.get("kind") or "package")
 
 
+def _plain_relative(text: Any) -> bool:
+    """True for a non-empty POSIX-style relative path with no traversal, drive or backslash."""
+    if not isinstance(text, str) or not text or text != text.strip():
+        return False
+    if "\\" in text or ":" in text or text.startswith("/"):
+        return False
+    return all(part not in ("", ".", "..") for part in text.split("/"))
+
+
+def augmented_circuit_problems(task: str, entry: dict[str, Any]) -> list[str]:
+    """Schema problems only an `augmented_circuit` can have (D-HERMES-20261126-01).
+
+    `output` names the one shipped circuit our committed code builds from this parent, so G5 can
+    tie the two together. `change_record` names the committed file that records what we changed;
+    G5 checks that it exists at the generator commit.
+    """
+    rel = str(entry.get("path", ""))
+    problems: list[str] = []
+    output = entry.get("output")
+    if not _plain_relative(output) or not is_circuit(output):
+        problems.append(
+            f"{task}: {AUGMENTED_CIRCUIT} {rel} needs an output: the relative path of the "
+            "circuit file our committed code builds from it"
+        )
+    if not _plain_relative(entry.get("change_record")):
+        problems.append(
+            f"{task}: {AUGMENTED_CIRCUIT} {rel} needs a change_record: the repository path of "
+            "the committed record of what we changed (D-HERMES-20261126-01)"
+        )
+    return problems
+
+
 def declared_input_problems(task: str, entry: dict[str, Any]) -> list[str]:
     """Schema problems for one declared input.
 
@@ -92,41 +130,47 @@ def declared_input_problems(task: str, entry: dict[str, Any]) -> list[str]:
     rel = str(entry.get("path", ""))
     kind = input_kind(entry)
     problems: list[str] = []
-    if kind not in ("package", VENDORED_CIRCUIT):
-        problems.append(f"{task}: input kind {kind!r} is not 'package' or {VENDORED_CIRCUIT!r}")
+    if kind not in ("package", *BORROWED_CIRCUIT_KINDS):
+        problems.append(f"{task}: input kind {kind!r} is not 'package', {VENDORED_CIRCUIT!r} "
+                        f"or {AUGMENTED_CIRCUIT!r}")
     if not rel or rel.startswith(("/", "\\")) or ".." in Path(rel).parts:
         problems.append(f"{task}: input path {rel!r} must be relative to the package root "
                         "and contain no '..'")
     if not re.fullmatch(r"[0-9a-f]{64}", str(entry.get("sha256", ""))):
         problems.append(f"{task}: input {rel} needs a 64-hex sha256 pin")
-    if kind == VENDORED_CIRCUIT:
+    if kind in BORROWED_CIRCUIT_KINDS:
+        # One set of source checks for both kinds: an augmented parent is held to everything a
+        # vendored circuit is (pin, https source, version, licence, the k256.dev ban).
         if rel and not is_circuit(rel):
-            problems.append(f"{task}: vendored_circuit {rel!r} must be a circuit file")
+            problems.append(f"{task}: {kind} {rel!r} must be a circuit file")
         url = entry.get("source_url")
         url_text = "" if url is None else str(url).strip()
         if not url_text.startswith("https://"):
-            problems.append(f"{task}: vendored_circuit {rel} needs an https source_url")
+            problems.append(f"{task}: {kind} {rel} needs an https source_url")
         else:
             lowered = url_text.lower()
             for marker in BANNED_SOURCE_MARKERS:
                 if marker in lowered:
                     problems.append(
-                        f"{task}: vendored_circuit source {url_text} is banned ({marker}) "
+                        f"{task}: {kind} source {url_text} is banned ({marker}) "
                         "(D-PRA341-01)"
                     )
         if not str(entry.get("version") or "").strip():
-            problems.append(f"{task}: vendored_circuit {rel} needs a version")
+            problems.append(f"{task}: {kind} {rel} needs a version")
         licence = str(entry.get("licence") or "")
         if licence not in VENDORED_LICENCES:
             problems.append(
-                f"{task}: vendored_circuit licence {licence!r} is not a licence the record "
+                f"{task}: {kind} licence {licence!r} is not a licence the record "
                 "can carry (D-PRA341-01)"
             )
+        if kind == AUGMENTED_CIRCUIT:
+            problems.extend(augmented_circuit_problems(task, entry))
     elif is_circuit(rel):
         problems.append(
             f"{task}: input {rel} is a circuit file; R10 requires every submitted circuit to be "
             "generated, so a circuit cannot be a declared input unless its kind is "
-            f"{VENDORED_CIRCUIT} (D-PRA211-05, D-PRA341-01)"
+            f"{VENDORED_CIRCUIT} or {AUGMENTED_CIRCUIT} (D-PRA211-05, D-PRA341-01, "
+            "D-HERMES-20261126-01)"
         )
     return problems
 
@@ -184,6 +228,42 @@ def stage_inputs(
     return staged
 
 
+def augmented_rebuild_problems(
+    task: str,
+    entry: dict[str, Any],
+    actual: dict[str, str],
+    worktree: Path,
+    commit: str,
+) -> tuple[list[str], dict[str, str]]:
+    """What the rebuild shows about one `augmented_circuit` input (D-HERMES-20261126-01).
+
+    `actual` is `{relative output path: sha256}` of what the generator wrote in the clean
+    worktree. Returns the problems and `{output: parent path}` for an output that was built and
+    differs from the parent. Whether the output matches the manifest is the caller's
+    byte-for-byte comparison, the same one every shipped file gets.
+    """
+    parent = str(entry.get("path", "?"))
+    pin = entry.get("sha256")
+    output = str(entry.get("output") or "")
+    record = str(entry.get("change_record") or "")
+    problems = [
+        f"{task}: augmented circuit parent {parent} ships unchanged as {rel}; an unchanged "
+        f"copy must be declared {VENDORED_CIRCUIT}"
+        for rel, digest in sorted(actual.items()) if digest == pin
+    ]
+    built: dict[str, str] = {}
+    if output not in actual:
+        problems.append(f"{task}: augmented circuit {output or '?'} was not built from {parent}")
+    elif actual[output] != pin:
+        built[output] = parent
+    if not _plain_relative(record) or not (Path(worktree) / record).is_file():
+        problems.append(
+            f"{task}: change record {record or '?'} of augmented circuit {output or '?'} is not "
+            f"a committed file at {commit[:12]}"
+        )
+    return problems, built
+
+
 def rebuild_in_clean_worktree(
     commit: str,
     generators: dict[str, list[str]],
@@ -208,6 +288,13 @@ def rebuild_in_clean_worktree(
     shipped file must be byte-identical to the pinned source and the licence-record ticket must
     be set (D-PRA341-01). A copied non-circuit input is accepted and listed in `copied_inputs`
     (D-PRA211-05). `vendored_circuits` maps each matching shipped circuit to its source path.
+
+    An `augmented_circuit` input is a parent, not a shipped file (D-HERMES-20261126-01). It fails
+    if any output equals the parent's pin (an unchanged copy belongs under `vendored_circuit`),
+    if the rebuild does not produce the entry's named `output`, or if its `change_record` is not
+    a file in the worktree at `commit`. The output itself is held to the rule every file is held
+    to: the rebuild from committed code and the pinned inputs must match the manifest byte for
+    byte. `augmented_circuits` maps each such output to its parent's path.
     """
     if not re.fullmatch(r"[0-9a-f]{40}", commit or ""):
         return {"status": f"FAIL: generator commit {commit!r} is not a clean 40-hex commit"}
@@ -221,6 +308,8 @@ def rebuild_in_clean_worktree(
     staged: dict[str, str] = {}
     byte_gaps: list[str] = []
     vendored_circuits: dict[str, str] = {}
+    augment_gaps: list[str] = []
+    augmented_circuits: dict[str, str] = {}
     try:
         staging.mkdir()
         staged = stage_inputs(inputs or {}, staging, package_root)
@@ -254,6 +343,12 @@ def rebuild_in_clean_worktree(
                     )
                 for rel in matched:
                     vendored_circuits[rel] = str(entry.get("path", ""))
+            for entry in (inputs or {}).get(task, []):
+                if input_kind(entry) != AUGMENTED_CIRCUIT:
+                    continue
+                gaps, built = augmented_rebuild_problems(task, entry, actual, worktree, commit)
+                augment_gaps.extend(gaps)
+                augmented_circuits.update(built)
             identical = proc.returncode == 0 and not any(diffs.values())
             tasks[task] = {
                 "identical": identical,
@@ -287,19 +382,23 @@ def rebuild_in_clean_worktree(
             if not is_circuit(rel):
                 continue
             entry = by_path.get(src)
-            if entry is not None and input_kind(entry) == VENDORED_CIRCUIT:
+            # A vendored copy is allowed; an unchanged augmented parent is reported by name in
+            # `augment_gaps`, so neither is repeated here as a competition-package copy.
+            if entry is not None and input_kind(entry) in BORROWED_CIRCUIT_KINDS:
                 continue
             copied_circuits.append(f"{rel} ({task}, copy of package {src})")
     if copied_circuits:
         problems.append("copied competition-package circuits, not generated (R10): "
                         + "; ".join(copied_circuits))
     problems.extend(byte_gaps)
+    problems.extend(augment_gaps)
     problems.extend(vendored_circuit_licence_problems(inputs))
     copied_inputs = {rel: src for r in tasks.values() for rel, src in r["copied"].items()
                      if not is_circuit(rel)}
     status = "PASS" if not problems else "FAIL: " + "; ".join(problems)
     return {"status": status, "commit": commit, "inputs": staged, "copied_inputs": copied_inputs,
-            "vendored_circuits": vendored_circuits, "tasks": tasks}
+            "vendored_circuits": vendored_circuits, "augmented_circuits": augmented_circuits,
+            "tasks": tasks}
 
 
 # --- Ledger self-checks -----------------------------------------------------------------------

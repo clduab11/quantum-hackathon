@@ -50,6 +50,14 @@ NEVER_SHIPPED_LICENCES = frozenset({"reference-only"})
 # circuit copy still fails G5. The licence-record ticket is the-adjudicator's filing; a blank
 # one is a shipping problem, not a schema error, so the manifest can record it.
 VENDORED_CIRCUIT = "vendored_circuit"
+# A borrowed circuit that our own committed code changes before it ships (D-HERMES-20261126-01).
+# It is pinned and licensed exactly like a `vendored_circuit`, but it is the parent, not the
+# shipped file: G5 fails it if the parent ships unchanged, and passes only a named output that
+# the clean-worktree rebuild regenerates byte for byte, with a committed record of the change.
+AUGMENTED_CIRCUIT = "augmented_circuit"
+# Both kinds name a borrowed circuit, so both carry source_url, version, licence, sha256 and
+# licence_record, and both need the licence-record ticket before the zip may ship.
+BORROWED_CIRCUIT_KINDS = (VENDORED_CIRCUIT, AUGMENTED_CIRCUIT)
 
 GATE_STATUSES = ("PASS", "FAIL", "WAIVED")
 GATE_IDS = ("G0", "G1", "G2", "G3", "G4", "G5")
@@ -167,7 +175,8 @@ class RunManifest:
     notes: str = ""
     # Declared inputs copied from the gate config (`{task: [entry, ...]}`). Kind
     # `vendored_circuit` carries source_url, version, licence, sha256 and licence_record
-    # (D-PRA341-01). Older manifests omit it and load as an empty map.
+    # (D-PRA341-01); kind `augmented_circuit` carries the same and adds output and change_record
+    # (D-HERMES-20261126-01). Older manifests omit it and load as an empty map.
     declared_inputs: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
 
     @property
@@ -237,15 +246,17 @@ def licence_record_of(entry: dict[str, Any]) -> str:
 
 
 def vendored_circuit_licence_problems(inputs: dict[str, list[dict[str, Any]]] | None) -> list[str]:
-    """One problem per `vendored_circuit` whose licence-record ticket is blank (D-PRA341-01)."""
+    """One problem per borrowed circuit (`vendored_circuit` or `augmented_circuit`) whose
+    licence-record ticket is blank (D-PRA341-01, D-HERMES-20261126-01)."""
     found = []
     for task, entries in (inputs or {}).items():
         for entry in entries or []:
-            if str(entry.get("kind") or "") != VENDORED_CIRCUIT:
+            kind = str(entry.get("kind") or "")
+            if kind not in BORROWED_CIRCUIT_KINDS:
                 continue
             if not licence_record_of(entry):
                 found.append(
-                    f"vendored_circuit {task} {entry.get('path', '?')} has no licence record"
+                    f"{kind} {task} {entry.get('path', '?')} has no licence record"
                 )
     return found
 

@@ -150,7 +150,14 @@ Hook contracts:
   `vendored_circuits` for shipped circuits that match a vendored pin. A copied circuit is a FAIL even when every byte
   matches the manifest, unless it is that vendored pin; a copied non-circuit input is accepted and stays visible in
   the record (Chris's ruling on PRA-211; D-PRA211-05). A vendored circuit whose bytes differ from the pin fails, and
-  a blank licence record fails G5 and is a shipping problem. `uv run python -m ledger.gates.runner rerun --generator-commit <sha>` repeats G5 on a recorded
+  a blank licence record fails G5 and is a shipping problem. Kind `augmented_circuit` (D-HERMES-20261126-01,
+  D-CLAUDE-20261202-11) declares a borrowed circuit that our own committed code changes before it ships. It carries
+  everything a `vendored_circuit` does and is held to the same source checks, plus `output` (the relative path of the
+  shipped circuit built from it) and `change_record` (the repository path of the committed record of what we changed).
+  It is the parent, not the shipped file: G5 fails if any output equals the parent's pin, if the named output is not
+  built, or if the change record is not a file at the generator commit; the output must match the manifest byte for
+  byte like every other file. The rebuild record lists such outputs under `augmented_circuits` (output to parent
+  path). The generator is `python -m tasks.public_portfolio.augment --recipe NAME.json --out DIR`. `uv run python -m ledger.gates.runner rerun --generator-commit <sha>` repeats G5 on a recorded
   manifest with the generators at that commit and appends the record; the manifest's `generator_commit` is unchanged.
 
 ## Submissions (R6)
