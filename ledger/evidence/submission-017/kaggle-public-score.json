@@ -1,0 +1,32 @@
+{
+  "candidate_id": "submission-017",
+  "commands": [
+    "kaggle competitions submissions google-verifiable-quantum-circuit-compilation --csv (Kaggle CLI 2.2.4, Chris's configured account); row ref 59274302 copied to ledger/evidence/public-floor-20261202b/kaggle-result.csv",
+    "public leaderboard read 2026-12-02T23:36:56Z through Kaggle's public page API (4101 ranked teams; our row matched on TeamId 17188255)"
+  ],
+  "kaggle": {
+    "competition": "google-verifiable-quantum-circuit-compilation",
+    "date": "2026-12-02T23:16:22.253Z",
+    "description": "submission-017 public-floor-20261202b zip 9c755563 goodpjw2008 v52: Aaron Flouro invsqrt 36q and chemistry loaders with goodpjw2008 refit + konradbhopenottaken dqi 900q, Apache-2.0 vendored, local 33.57112",
+    "fileName": "submission.zip",
+    "publicScore": "33.62252",
+    "ref": 59274302,
+    "status": "COMPLETE",
+    "totalBytes": 151412517
+  },
+  "kind": "kaggle_public_score",
+  "leaderboard": {
+    "leader_score": "35.16799",
+    "prize_line_place": 6,
+    "prize_line_score": "33.86322",
+    "rank": 137,
+    "read_at_utc": "2026-12-02T23:36:56+00:00",
+    "teams": 4101
+  },
+  "local_geometric_mean": 33.57112339803959,
+  "notes": "Public score read back with the Kaggle CLI after the single upload attempt. Kaggle public 33.62252 against a local fixed-salt G3 geometric mean of 33.57112339803959: the gap is the one failed dqi shot of our fixed salt. Kaggle's score implies a dqi ratio of 80.123, the zero-failure price; the dqi file is byte-identical to the one shipped since submission-014, so its public tests are the same. Combining this bundle's fixed-salt invsqrt and dfthcsos ratios with the lowest and highest dqi ratio measured for the same dqi file under the earlier sweep salts gives a computed range of 33.53 to 33.62; only the fixed salt was run on all three tasks of this bundle.",
+  "operator": "clduab11 (Claude Code session for Chris)",
+  "source_candidate_id": "public-floor-20261202b",
+  "timestamp_utc": "2026-12-02T23:36:56+00:00",
+  "zip_sha256": "9c755563ec82378346c9bfe02497a6682e3eb6fd76ec2fc3f800355c002dec3d"
+}
