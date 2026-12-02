@@ -62,8 +62,9 @@ tracks:
       - label: Shipped chemistry circuit, a licensed public one
         value: 13.73
         state: shipped
-      # 2026-11-26 reset (Linear PRX-333): the best public chemistry circuit states 13.47.
-      - label: Beat the best public chemistry circuit, 13.73
+      # 2026-11-26 reset (Linear PRX-333): the best public chemistry circuit stated 13.47 then; it is
+      # 13.74 at the 2026-12-02 read (we ship 13.73).
+      - label: Beat the best public chemistry circuit, 13.74
         state: in work
 
   - id: C

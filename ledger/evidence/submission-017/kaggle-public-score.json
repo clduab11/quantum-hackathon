@@ -2,7 +2,8 @@
   "candidate_id": "submission-017",
   "commands": [
     "kaggle competitions submissions google-verifiable-quantum-circuit-compilation --csv (Kaggle CLI 2.2.4, Chris's configured account); row ref 59274302 copied to ledger/evidence/public-floor-20261202b/kaggle-result.csv",
-    "public leaderboard read 2026-12-02T23:36:56Z through Kaggle's public page API (4101 ranked teams; our row matched on TeamId 17188255)"
+    "public leaderboard read 2026-12-02T23:36:56Z through Kaggle's public page API (4102 rows: 4101 ranked teams and Kaggle's unranked sample_submission.zip benchmark row; our row matched on TeamId 17188255)",
+    "totalBytes is the size of the candidate zip public-floor-20261202b.zip (SHA-256 9c755563...), the file uploaded, measured locally; Kaggle's CSV row has no size column"
   ],
   "kaggle": {
     "competition": "google-verifiable-quantum-circuit-compilation",
@@ -24,7 +25,7 @@
     "teams": 4101
   },
   "local_geometric_mean": 33.57112339803959,
-  "notes": "Public score read back with the Kaggle CLI after the single upload attempt. Kaggle public 33.62252 against a local fixed-salt G3 geometric mean of 33.57112339803959: the gap is the one failed dqi shot of our fixed salt. Kaggle's score implies a dqi ratio of 80.123, the zero-failure price; the dqi file is byte-identical to the one shipped since submission-014, so its public tests are the same. Combining this bundle's fixed-salt invsqrt and dfthcsos ratios with the lowest and highest dqi ratio measured for the same dqi file under the earlier sweep salts gives a computed range of 33.53 to 33.62; only the fixed salt was run on all three tasks of this bundle.",
+  "notes": "Public score read back with the Kaggle CLI after the single upload attempt. Kaggle public 33.62252 against a local fixed-salt G3 geometric mean of 33.57112339803959: the gap is consistent with the one failed dqi shot of our fixed salt; that is inferred, because Kaggle returns no per-task result. Computed with our fixed-salt invsqrt and dfthcsos ratios, Kaggle's score implies a dqi ratio of 80.123, the ratio measured for this dqi file with no failed shot under sweep salt 0001; the dqi file is byte-identical to the one shipped since submission-014, whose public scores imply the same ratio. Combining this bundle's fixed-salt invsqrt and dfthcsos ratios with the lowest and highest dqi ratio measured for the same dqi file under the earlier sweep salts gives a computed range of 33.53 to 33.62; only the fixed salt was run on all three tasks of this bundle.",
   "operator": "clduab11 (Claude Code session for Chris)",
   "source_candidate_id": "public-floor-20261202b",
   "timestamp_utc": "2026-12-02T23:36:56+00:00",

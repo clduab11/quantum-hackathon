@@ -112,7 +112,7 @@ def test_page_reads_the_ledger_and_the_standing_file(tmp_path: Path):
     assert "(6th) scores 33.86322" in text
     assert "invsqrt 34.54 34.54 1.0" in text      # ours, best public, reference
     assert "dqi 79.76 80.12 1.0" in text          # ours had one failed shot under our fixed salt
-    assert "dfthcsos 13.73 13.73 1.0" in text    # latest scored upload (submission-017)
+    assert "dfthcsos 13.73 13.74 1.0" in text    # latest scored upload (submission-017); a newer public refit
     assert text.count("waiting for Kaggle") == 0  # every upload has its public score
     for score in ("1.00000", "2.40948", "5.68935", "6.77899", "10.89339", "11.30048", "13.76646",
                   "16.90171", "17.71949", "18.39393", "19.20572", "27.00209", "27.28993", "33.32790",

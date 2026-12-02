@@ -30,23 +30,23 @@ leaderboard:
   prize_line_score: 33.86322
 
 best_public_per_task:
-  # Kaggle publishes no per-task scores. These are the circuits of the best public bundle we have
-  # measured, which submission-017 ships unchanged (Kaggle's notebook ranking listed the same files at
-  # 33.62252 at the 20:36 UTC read of 2026-12-02, D-CLAUDE-20261202-18; a newer run of that notebook,
-  # titled 33.62285, was not fetched or measured here), as we measured them with Google's verifier:
-  #   invsqrt 34.54: 36 qubits, cost 60,127.76, zero failures (Aaron Flouro, on Elias T.-H. Shieh's
-  #     and maoxin123's circuit).
+  # Kaggle publishes no per-task scores. At the notebook-ranking read below, the best public bundle was
+  # version 53 of the notebook we pin (goodpjw2008), listed at 33.62285; submission-017 ships version 52
+  # of it (33.62252, D-CLAUDE-20261202-18). By hash, version 53 differs from what we ship in one file, the
+  # chemistry factor. Figures as we measured them with Google's verifier:
+  #   invsqrt 34.54: 36 qubits, cost 60,127.76, zero failures (the same file in both versions).
   #   dqi 80.12: 900 qubits, about 316,112 Toffolis per shot, with no failed shot (measured under one
   #     sweep salt; Kaggle's public scores imply the same ratio, computed). Under our fixed salt it
   #     had one failed shot and measured 79.76, which is the "ours" figure on the page.
-  #   dfthcsos 13.73: 405 qubits, T 12,872, lambda_eff 46.8654 (Aaron Flouro's table and
-  #     loaders, weights refit by goodpjw2008; upstream credits in
-  #     ledger/evidence/public-floor-20261202b/provenance.md).
+  #   dfthcsos 13.74: version 53's factor on the same 15 loaders, 405 qubits, T 12,872, lambda_eff
+  #     46.8640, cost 244,309,440.86 (measured 2026-12-02 23:54 UTC, three passes). What we
+  #     ship measures 13.73 (lambda_eff 46.8654, cost 244,316,574.14).
+  # Upstream credits, as the authors state them: ledger/evidence/public-floor-20261202b/provenance.md.
   # Earlier floor (2026-11-13, our own G3 measurement of the submission-013 mix): 26.37 / 67.85 / 11.36.
   read_at_utc: "2026-12-02T23:36:56+00:00"   # the notebook ranking read; the board read is above
   invsqrt: 34.54
   dqi: 80.12
-  dfthcsos: 13.73
+  dfthcsos: 13.74
 
 submission_notes:
   submission-001: The unchanged reference circuits, to prove our upload pipeline end to end.
