@@ -1,0 +1,688 @@
+{
+  "candidate_id": "public-floor-20261201b",
+  "cli_command": "ledger/evidence/public-floor-20261201b/run_candidate.py",
+  "declared_inputs": {
+    "dfthcsos": [
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_0.kmb",
+        "sha256": "f2004c1f1d12f4a0028252aa3febd713856d246ff21134ca91a92348c4bf2994",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_1.kmb",
+        "sha256": "58a6872daeae102b530d617fbbebfcec01ab9de7ec75247eb9e301e707c940c3",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_2.kmb",
+        "sha256": "29904affa1722a771ef2e8aa79c1942549c4457dbf8856d94c7103a518f66619",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_3.kmb",
+        "sha256": "2bb6f847a117ee67f8c5b279a8d2200283848d1aaf3a90710c4f53546303caca",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_4.kmb",
+        "sha256": "f1f4d4fed75c6f693b4b35fd7b61215342adfacccc701a9aa50bf3ce610c5034",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_5.kmb",
+        "sha256": "2792c29547b3e7930a43b11bb0e51fc13b7ed1e4dcfddbf8e387a8de788f6873",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_6.kmb",
+        "sha256": "f6b73d41c2e9b5138d53534861d26dbb83d9f3cb6d1781f112f7bc419b0f5109",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_7.kmb",
+        "sha256": "fccbd626570dbce081d62032b98d0b3bef2a860e803fa4ce9e7530f1c3cacd71",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_8.kmb",
+        "sha256": "d9b184e454b7e80dde499de5f526a6505819cc819bc1cc2fdc3c6f2813287595",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_9.kmb",
+        "sha256": "c19dcdeb1284cb00fa7b3f38efd8ff87d1f1f4ecbc03f688c98740221d8ff7fe",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_10.kmb",
+        "sha256": "e779ca18acaf2c7e00853d2957f3d8284d6f89ecf4a38b8f0e0740a1d1a5d56a",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_11.kmb",
+        "sha256": "a3e64e5547c79c48e11b26757a2361cff4a05c23a491bcbd6a5aa8bc2582f2ae",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_12.kmb",
+        "sha256": "edf8ba4028da728179528ddac5c84823d223f7304069fdad6c07a8eef9138061",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_13.kmb",
+        "sha256": "7d66ccb79fae746629c432ba4de9bd54161ac68019f26717c2223cde97525aa9",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      },
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_14.kmb",
+        "sha256": "a3310559e88ed16e7a88fc7241b35342276b9603731d7ed2694034f58729b301",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      },
+      {
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__submission.npz",
+        "sha256": "4f814bfec859ef805b6b543cd2f40984c5fc9b2cca5a5552e638cece1bfa79f2"
+      }
+    ],
+    "dqi": [
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dqi.kmb",
+        "sha256": "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      }
+    ],
+    "invsqrt": [
+      {
+        "kind": "vendored_circuit",
+        "licence": "Apache-2.0",
+        "licence_record": "ledger/evidence/public-floor-20261201b/provenance.md",
+        "path": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/invsqrt.kmb",
+        "sha256": "4c903fac94428b7f3c6754b6867766ea5c3452c20a5a649815bc8b0494ea4e09",
+        "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054",
+        "version": "46"
+      }
+    ]
+  },
+  "gates": [
+    {
+      "details": {},
+      "evidence_sha256": null,
+      "gate": "G0",
+      "reason": "",
+      "status": "PASS",
+      "timestamp_utc": "2026-12-01T20:33:00.777862+00:00",
+      "zip_sha256": "6edfbd66adb5ff6c9aaed755e09ae22dc5abc59a43cf54646e63e0515d37b5fa"
+    },
+    {
+      "details": {
+        "tasks": {
+          "dfthcsos": {
+            "qubits": 9,
+            "status": "PASS"
+          },
+          "dqi": {
+            "modulus": 4179,
+            "primitive_element": 2,
+            "product": 233,
+            "qubits": 36,
+            "status": "PASS",
+            "toffoli": 63
+          },
+          "invsqrt": {
+            "max_qubits": 46,
+            "num_qubits": 36,
+            "sha256": "4c903fac94428b7f3c6754b6867766ea5c3452c20a5a649815bc8b0494ea4e09",
+            "static_toffoli": 1764,
+            "status": "PASS"
+          }
+        }
+      },
+      "evidence_sha256": null,
+      "gate": "G1",
+      "reason": "",
+      "status": "PASS",
+      "timestamp_utc": "2026-12-01T20:33:01.287658+00:00",
+      "zip_sha256": "6edfbd66adb5ff6c9aaed755e09ae22dc5abc59a43cf54646e63e0515d37b5fa"
+    },
+    {
+      "details": {
+        "tasks": {
+          "dfthcsos": {
+            "E_gap": 3.914898000020912,
+            "Lambda": 283.01236924073896,
+            "brot": 7,
+            "error_1": 0.019999999959999768,
+            "error_2": 0.019999999961812925,
+            "estimated_cost": 249036082.33492184,
+            "estimated_qubits": 405,
+            "estimated_toffoli": 13108,
+            "heuristic_qubits": 370,
+            "heuristic_toffoli": 6500,
+            "lambda_eff": 46.910581858392355,
+            "parity": false,
+            "resources": {
+              "angles_persistent_qubits": 35,
+              "angles_qubits": 128,
+              "angles_selection_qubits": 11,
+              "angles_temporary_qubits": 82,
+              "angles_toffoli": 6608,
+              "angles_toffoli_per_pass": 3304.0,
+              "angles_within_cap": true,
+              "brot": 7,
+              "givens_rotations_toffoli": 1950,
+              "heuristic_persistent_qubits": 83,
+              "heuristic_qubits": 370,
+              "heuristic_temporary_qubits": 287,
+              "heuristic_toffoli": 6500,
+              "inner_state_prep_persistent_qubits": 43,
+              "inner_state_prep_qubits": 330,
+              "inner_state_prep_temporary_qubits": 287,
+              "inner_state_prep_toffoli": 4213,
+              "keep_bits": 10,
+              "outer_state_prep_persistent_qubits": 40,
+              "outer_state_prep_qubits": 130,
+              "outer_state_prep_temporary_qubits": 90,
+              "outer_state_prep_toffoli": 337,
+              "persistent_qubits": 118,
+              "qubits": 405,
+              "temporary_qubits": 287,
+              "toffoli": 13108
+            },
+            "status": "PASS"
+          },
+          "dqi": {
+            "status": "FAIL: MemoryError: bad allocation"
+          },
+          "invsqrt": {
+            "circuit_sha256": "4c903fac94428b7f3c6754b6867766ea5c3452c20a5a649815bc8b0494ea4e09",
+            "max_toffoli_count": 1764,
+            "num_ops": 35480,
+            "num_qubits": 36,
+            "parity": false,
+            "reaction_depth": 1641,
+            "rotation_count": 33.0,
+            "rotation_eps": 3.0347127157720326e-13,
+            "scope": "x=1..1536, one shot per input",
+            "score": 60142.153364595215,
+            "status": "PASS",
+            "t_count": 4.431640625,
+            "toffoli_count": 1433.6666666666667,
+            "toffoli_equivalent": 1670.6153712387559,
+            "verified_shots": 1536,
+            "worst_error_over_tolerance": 0.9988234118645649,
+            "worst_x": 484
+          }
+        }
+      },
+      "evidence_sha256": null,
+      "gate": "G2",
+      "reason": "dqi: FAIL: MemoryError: bad allocation",
+      "status": "FAIL",
+      "timestamp_utc": "2026-12-01T20:34:35.128329+00:00",
+      "zip_sha256": "6edfbd66adb5ff6c9aaed755e09ae22dc5abc59a43cf54646e63e0515d37b5fa"
+    },
+    {
+      "details": {
+        "tasks": {
+          "dfthcsos": {
+            "E_gap": 3.914898000020912,
+            "Lambda": 283.01236924073896,
+            "brot": 7,
+            "error_1": 0.019999999959999768,
+            "error_2": 0.019999999961812925,
+            "estimated_cost": 249036082.33492184,
+            "estimated_qubits": 405,
+            "estimated_toffoli": 13108,
+            "heuristic_qubits": 370,
+            "heuristic_toffoli": 6500,
+            "lambda_eff": 46.910581858392355,
+            "parity": false,
+            "resources": {
+              "angles_persistent_qubits": 35,
+              "angles_qubits": 128,
+              "angles_selection_qubits": 11,
+              "angles_temporary_qubits": 82,
+              "angles_toffoli": 6608,
+              "angles_toffoli_per_pass": 3304.0,
+              "angles_within_cap": true,
+              "brot": 7,
+              "givens_rotations_toffoli": 1950,
+              "heuristic_persistent_qubits": 83,
+              "heuristic_qubits": 370,
+              "heuristic_temporary_qubits": 287,
+              "heuristic_toffoli": 6500,
+              "inner_state_prep_persistent_qubits": 43,
+              "inner_state_prep_qubits": 330,
+              "inner_state_prep_temporary_qubits": 287,
+              "inner_state_prep_toffoli": 4213,
+              "keep_bits": 10,
+              "outer_state_prep_persistent_qubits": 40,
+              "outer_state_prep_qubits": 130,
+              "outer_state_prep_temporary_qubits": 90,
+              "outer_state_prep_toffoli": 337,
+              "persistent_qubits": 118,
+              "qubits": 405,
+              "temporary_qubits": 287,
+              "toffoli": 13108
+            },
+            "status": "PASS"
+          },
+          "dqi": {
+            "failures": 0,
+            "num_qubits": 900,
+            "parity": false,
+            "shots": 1536,
+            "status": "PASS",
+            "toffoli_count": 316105.771484375
+          },
+          "invsqrt": {
+            "circuit_sha256": "4c903fac94428b7f3c6754b6867766ea5c3452c20a5a649815bc8b0494ea4e09",
+            "max_toffoli_count": 1764,
+            "num_ops": 35480,
+            "num_qubits": 36,
+            "parity": false,
+            "reaction_depth": 1641,
+            "rotation_count": 33.0,
+            "rotation_eps": 3.0347127157720326e-13,
+            "scope": "x=1..1536, one shot per input",
+            "score": 60142.153364595215,
+            "status": "PASS",
+            "t_count": 4.431640625,
+            "toffoli_count": 1433.6666666666667,
+            "toffoli_equivalent": 1670.6153712387559,
+            "verified_shots": 1536,
+            "worst_error_over_tolerance": 0.9988234118645649,
+            "worst_x": 484
+          }
+        }
+      },
+      "evidence_sha256": null,
+      "gate": "G2",
+      "reason": "",
+      "status": "PASS",
+      "timestamp_utc": "2026-12-01T20:38:20.015951+00:00",
+      "zip_sha256": "6edfbd66adb5ff6c9aaed755e09ae22dc5abc59a43cf54646e63e0515d37b5fa"
+    },
+    {
+      "details": {
+        "geometric_mean": 33.35436632429478
+      },
+      "evidence_sha256": "ca990f0f5494affa2213a4b1cb8819e798a9e2c30afe043e50bc048df41f56e4",
+      "gate": "G3",
+      "reason": "",
+      "status": "PASS",
+      "timestamp_utc": "2026-12-01T22:33:31.868018+00:00",
+      "zip_sha256": "6edfbd66adb5ff6c9aaed755e09ae22dc5abc59a43cf54646e63e0515d37b5fa"
+    },
+    {
+      "details": {
+        "archive_best": {
+          "candidate_id": "public-floor-20261201",
+          "geometric_mean": 33.27694742740853
+        },
+        "geometric_mean": 33.35436632429478,
+        "parent": 33.27694742740853
+      },
+      "evidence_sha256": null,
+      "gate": "G4",
+      "reason": "",
+      "status": "PASS",
+      "timestamp_utc": "2026-12-01T22:33:32.616555+00:00",
+      "zip_sha256": "6edfbd66adb5ff6c9aaed755e09ae22dc5abc59a43cf54646e63e0515d37b5fa"
+    },
+    {
+      "details": {
+        "rebuild": {
+          "commit": "7d224a33d049d8a4c5021f02199ed82863ccda5f",
+          "copied_inputs": {
+            "dfthcsos/submission.npz": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__submission.npz"
+          },
+          "inputs": {
+            "2792c29547b3e7930a43b11bb0e51fc13b7ed1e4dcfddbf8e387a8de788f6873": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_5.kmb",
+            "29904affa1722a771ef2e8aa79c1942549c4457dbf8856d94c7103a518f66619": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_2.kmb",
+            "2bb6f847a117ee67f8c5b279a8d2200283848d1aaf3a90710c4f53546303caca": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_3.kmb",
+            "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dqi.kmb",
+            "4c903fac94428b7f3c6754b6867766ea5c3452c20a5a649815bc8b0494ea4e09": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/invsqrt.kmb",
+            "4f814bfec859ef805b6b543cd2f40984c5fc9b2cca5a5552e638cece1bfa79f2": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__submission.npz",
+            "58a6872daeae102b530d617fbbebfcec01ab9de7ec75247eb9e301e707c940c3": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_1.kmb",
+            "7d66ccb79fae746629c432ba4de9bd54161ac68019f26717c2223cde97525aa9": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_13.kmb",
+            "a3310559e88ed16e7a88fc7241b35342276b9603731d7ed2694034f58729b301": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_14.kmb",
+            "a3e64e5547c79c48e11b26757a2361cff4a05c23a491bcbd6a5aa8bc2582f2ae": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_11.kmb",
+            "c19dcdeb1284cb00fa7b3f38efd8ff87d1f1f4ecbc03f688c98740221d8ff7fe": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_9.kmb",
+            "d9b184e454b7e80dde499de5f526a6505819cc819bc1cc2fdc3c6f2813287595": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_8.kmb",
+            "e779ca18acaf2c7e00853d2957f3d8284d6f89ecf4a38b8f0e0740a1d1a5d56a": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_10.kmb",
+            "edf8ba4028da728179528ddac5c84823d223f7304069fdad6c07a8eef9138061": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_12.kmb",
+            "f1f4d4fed75c6f693b4b35fd7b61215342adfacccc701a9aa50bf3ce610c5034": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_4.kmb",
+            "f2004c1f1d12f4a0028252aa3febd713856d246ff21134ca91a92348c4bf2994": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_0.kmb",
+            "f6b73d41c2e9b5138d53534861d26dbb83d9f3cb6d1781f112f7bc419b0f5109": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_6.kmb",
+            "fccbd626570dbce081d62032b98d0b3bef2a860e803fa4ce9e7530f1c3cacd71": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_7.kmb"
+          },
+          "status": "PASS",
+          "tasks": {
+            "dfthcsos": {
+              "argv": [
+                "C:\\Users\\cld-main\\Desktop\\github-projects\\quantum-hackathon\\.venv\\Scripts\\python.exe",
+                "-m",
+                "tasks.public_portfolio.generate",
+                "--pin",
+                "FLOOR-20261201B.json",
+                "--task",
+                "dfthcsos",
+                "--out",
+                "C:\\Users\\cld-main\\AppData\\Local\\Temp\\ledger-rebuild-5gny1lbp\\out\\dfthcsos"
+              ],
+              "copied": {
+                "dfthcsos/angle_k_0.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_0.kmb",
+                "dfthcsos/angle_k_1.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_1.kmb",
+                "dfthcsos/angle_k_10.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_10.kmb",
+                "dfthcsos/angle_k_11.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_11.kmb",
+                "dfthcsos/angle_k_12.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_12.kmb",
+                "dfthcsos/angle_k_13.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_13.kmb",
+                "dfthcsos/angle_k_14.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_14.kmb",
+                "dfthcsos/angle_k_2.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_2.kmb",
+                "dfthcsos/angle_k_3.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_3.kmb",
+                "dfthcsos/angle_k_4.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_4.kmb",
+                "dfthcsos/angle_k_5.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_5.kmb",
+                "dfthcsos/angle_k_6.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_6.kmb",
+                "dfthcsos/angle_k_7.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_7.kmb",
+                "dfthcsos/angle_k_8.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_8.kmb",
+                "dfthcsos/angle_k_9.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_9.kmb",
+                "dfthcsos/submission.npz": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__submission.npz"
+              },
+              "diffs": {
+                "changed": [],
+                "extra": [],
+                "missing": []
+              },
+              "identical": true,
+              "returncode": 0,
+              "stderr_tail": ""
+            },
+            "dqi": {
+              "argv": [
+                "C:\\Users\\cld-main\\Desktop\\github-projects\\quantum-hackathon\\.venv\\Scripts\\python.exe",
+                "-m",
+                "tasks.public_portfolio.generate",
+                "--pin",
+                "FLOOR-20261201B.json",
+                "--task",
+                "dqi",
+                "--out",
+                "C:\\Users\\cld-main\\AppData\\Local\\Temp\\ledger-rebuild-5gny1lbp\\out\\dqi"
+              ],
+              "copied": {
+                "dqi.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dqi.kmb"
+              },
+              "diffs": {
+                "changed": [],
+                "extra": [],
+                "missing": []
+              },
+              "identical": true,
+              "returncode": 0,
+              "stderr_tail": ""
+            },
+            "invsqrt": {
+              "argv": [
+                "C:\\Users\\cld-main\\Desktop\\github-projects\\quantum-hackathon\\.venv\\Scripts\\python.exe",
+                "-m",
+                "tasks.public_portfolio.generate",
+                "--pin",
+                "FLOOR-20261201B.json",
+                "--task",
+                "invsqrt",
+                "--out",
+                "C:\\Users\\cld-main\\AppData\\Local\\Temp\\ledger-rebuild-5gny1lbp\\out\\invsqrt"
+              ],
+              "copied": {
+                "invsqrt.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/invsqrt.kmb"
+              },
+              "diffs": {
+                "changed": [],
+                "extra": [],
+                "missing": []
+              },
+              "identical": true,
+              "returncode": 0,
+              "stderr_tail": ""
+            }
+          },
+          "vendored_circuits": {
+            "dfthcsos/angle_k_0.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_0.kmb",
+            "dfthcsos/angle_k_1.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_1.kmb",
+            "dfthcsos/angle_k_10.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_10.kmb",
+            "dfthcsos/angle_k_11.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_11.kmb",
+            "dfthcsos/angle_k_12.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_12.kmb",
+            "dfthcsos/angle_k_13.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_13.kmb",
+            "dfthcsos/angle_k_14.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_14.kmb",
+            "dfthcsos/angle_k_2.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_2.kmb",
+            "dfthcsos/angle_k_3.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_3.kmb",
+            "dfthcsos/angle_k_4.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_4.kmb",
+            "dfthcsos/angle_k_5.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_5.kmb",
+            "dfthcsos/angle_k_6.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_6.kmb",
+            "dfthcsos/angle_k_7.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_7.kmb",
+            "dfthcsos/angle_k_8.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_8.kmb",
+            "dfthcsos/angle_k_9.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dfthcsos__angle_k_9.kmb",
+            "dqi.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/dqi.kmb",
+            "invsqrt.kmb": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054-v46/invsqrt.kmb"
+          }
+        }
+      },
+      "evidence_sha256": null,
+      "gate": "G5",
+      "reason": "",
+      "status": "PASS",
+      "timestamp_utc": "2026-12-01T22:34:11.098258+00:00",
+      "zip_sha256": "6edfbd66adb5ff6c9aaed755e09ae22dc5abc59a43cf54646e63e0515d37b5fa"
+    }
+  ],
+  "generator_commit": "7d224a33d049d8a4c5021f02199ed82863ccda5f",
+  "geometric_mean": 33.35436632429478,
+  "git_branch": "main",
+  "kaggle_submission_id": null,
+  "kickmix_build_id": "cf84657d91fb53d7558872ac64969dd5ad88d0bf7fdd8ae5f7e00b8c95fdf4cc",
+  "kind": "candidate",
+  "manifest_id": "49a04882-ae74-4ed3-bd48-ff71e5297022",
+  "notes": "Apache-2.0 vendored circuits from public Kaggle notebook outputs, pinned by URL, version and SHA-256; the authors' credits and own-work statements are recorded, not certified by this repository. Full licence review deferred to before 2027-01-20 (D-HERMES-20261113-01, D-CLAUDE-20261201-08).",
+  "operator": "unknown",
+  "parent_candidate_id": "public-floor-20261201",
+  "platform": "Windows-11-AMD64",
+  "python_version": "3.13.12",
+  "qualtran_pin": null,
+  "salt_label": "PRA171_LOCAL_PUBLIC_FIXED_SALT_0001",
+  "schema_version": "1",
+  "source_candidate_id": null,
+  "submitted_at_utc": null,
+  "tasks": {
+    "dfthcsos": {
+      "baseline_cost": 3355599588.3155365,
+      "cost": 249036082.33492184,
+      "eps_plus": null,
+      "evidence": [
+        "ca990f0f5494affa2213a4b1cb8819e798a9e2c30afe043e50bc048df41f56e4"
+      ],
+      "failures": null,
+      "files": {
+        "dfthcsos/angle_k_0.kmb": "f2004c1f1d12f4a0028252aa3febd713856d246ff21134ca91a92348c4bf2994",
+        "dfthcsos/angle_k_1.kmb": "58a6872daeae102b530d617fbbebfcec01ab9de7ec75247eb9e301e707c940c3",
+        "dfthcsos/angle_k_10.kmb": "e779ca18acaf2c7e00853d2957f3d8284d6f89ecf4a38b8f0e0740a1d1a5d56a",
+        "dfthcsos/angle_k_11.kmb": "a3e64e5547c79c48e11b26757a2361cff4a05c23a491bcbd6a5aa8bc2582f2ae",
+        "dfthcsos/angle_k_12.kmb": "edf8ba4028da728179528ddac5c84823d223f7304069fdad6c07a8eef9138061",
+        "dfthcsos/angle_k_13.kmb": "7d66ccb79fae746629c432ba4de9bd54161ac68019f26717c2223cde97525aa9",
+        "dfthcsos/angle_k_14.kmb": "a3310559e88ed16e7a88fc7241b35342276b9603731d7ed2694034f58729b301",
+        "dfthcsos/angle_k_2.kmb": "29904affa1722a771ef2e8aa79c1942549c4457dbf8856d94c7103a518f66619",
+        "dfthcsos/angle_k_3.kmb": "2bb6f847a117ee67f8c5b279a8d2200283848d1aaf3a90710c4f53546303caca",
+        "dfthcsos/angle_k_4.kmb": "f1f4d4fed75c6f693b4b35fd7b61215342adfacccc701a9aa50bf3ce610c5034",
+        "dfthcsos/angle_k_5.kmb": "2792c29547b3e7930a43b11bb0e51fc13b7ed1e4dcfddbf8e387a8de788f6873",
+        "dfthcsos/angle_k_6.kmb": "f6b73d41c2e9b5138d53534861d26dbb83d9f3cb6d1781f112f7bc419b0f5109",
+        "dfthcsos/angle_k_7.kmb": "fccbd626570dbce081d62032b98d0b3bef2a860e803fa4ce9e7530f1c3cacd71",
+        "dfthcsos/angle_k_8.kmb": "d9b184e454b7e80dde499de5f526a6505819cc819bc1cc2fdc3c6f2813287595",
+        "dfthcsos/angle_k_9.kmb": "c19dcdeb1284cb00fa7b3f38efd8ff87d1f1f4ecbc03f688c98740221d8ff7fe",
+        "dfthcsos/submission.npz": "4f814bfec859ef805b6b543cd2f40984c5fc9b2cca5a5552e638cece1bfa79f2"
+      },
+      "measured": true,
+      "metrics": {
+        "E_gap": 3.914898000020912,
+        "Lambda": 283.01236924073896,
+        "angles_qubits": 128,
+        "batch_size": 5,
+        "brot": 7,
+        "error_1": 0.019999999959999768,
+        "error_2": 0.019999999961812925,
+        "lambda_eff": 46.910581858392355,
+        "num_circuits": 15,
+        "persistent_qubits": 118,
+        "submission_sha256": "8123e11fa37bc35e650a4e3388294430a7d582cefca1530dc094dea456937d20",
+        "temporary_qubits": 287
+      },
+      "num_qubits": 405,
+      "provenance": {
+        "licence": "Apache-2.0",
+        "notes": "Apache-2.0 vendored circuits from public Kaggle notebook outputs, pinned by URL, version and SHA-256; the authors' credits and own-work statements are recorded, not certified by this repository. Full licence review deferred to before 2027-01-20 (D-HERMES-20261113-01, D-CLAUDE-20261201-08).",
+        "parent_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054"
+      },
+      "ratio": 13.474351013130226,
+      "rotation_count": null,
+      "shots": 78016,
+      "t_count": null,
+      "task": "dfthcsos",
+      "toffoli_count": 13108.0,
+      "verifier_sha256": "0775be7a528922367caebe9e4d051d6199811f1aefeaa4b793eaaa4621b8ec9d"
+    },
+    "dqi": {
+      "baseline_cost": 24439465632206.816,
+      "cost": 306425940832.18787,
+      "eps_plus": 0.0009104197583220583,
+      "evidence": [
+        "ca990f0f5494affa2213a4b1cb8819e798a9e2c30afe043e50bc048df41f56e4"
+      ],
+      "failures": 1,
+      "files": {
+        "dqi.kmb": "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f"
+      },
+      "measured": true,
+      "metrics": {
+        "circuit_sha256": "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f",
+        "empirical_error_rate": 9.765625e-06,
+        "log2_delta": -128.0,
+        "max_toffoli_count": 318962,
+        "mean_error_weight": 31.046737331746634,
+        "phase_errors": 0,
+        "repetition_factor": 1.1967314991687559,
+        "value_errors": 1
+      },
+      "num_qubits": 900,
+      "provenance": {
+        "licence": "Apache-2.0",
+        "notes": "Apache-2.0 vendored circuits from public Kaggle notebook outputs, pinned by URL, version and SHA-256; the authors' credits and own-work statements are recorded, not certified by this repository. Full licence review deferred to before 2027-01-20 (D-HERMES-20261113-01, D-CLAUDE-20261201-08).",
+        "parent_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054"
+      },
+      "ratio": 79.75651658549016,
+      "rotation_count": null,
+      "shots": 102400,
+      "t_count": null,
+      "task": "dqi",
+      "toffoli_count": 316114.04138671875,
+      "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65"
+    },
+    "invsqrt": {
+      "baseline_cost": 2076774.233715282,
+      "cost": 60145.79069715756,
+      "eps_plus": null,
+      "evidence": [
+        "ca990f0f5494affa2213a4b1cb8819e798a9e2c30afe043e50bc048df41f56e4"
+      ],
+      "failures": 0,
+      "files": {
+        "invsqrt.kmb": "4c903fac94428b7f3c6754b6867766ea5c3452c20a5a649815bc8b0494ea4e09"
+      },
+      "measured": true,
+      "metrics": {
+        "circuit_sha256": "4c903fac94428b7f3c6754b6867766ea5c3452c20a5a649815bc8b0494ea4e09",
+        "max_toffoli_count": 1764,
+        "rotation_eps": 3.0347127157720326e-13,
+        "toffoli_equivalent": 1670.7164082543766,
+        "worst_error_over_tolerance": 0.9988234118645649,
+        "worst_x": 484
+      },
+      "num_qubits": 36,
+      "provenance": {
+        "licence": "Apache-2.0",
+        "notes": "Apache-2.0 vendored circuits from public Kaggle notebook outputs, pinned by URL, version and SHA-256; the authors' credits and own-work statements are recorded, not certified by this repository. Full licence review deferred to before 2027-01-20 (D-HERMES-20261113-01, D-CLAUDE-20261201-08).",
+        "parent_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-4054"
+      },
+      "ratio": 34.529003769725634,
+      "rotation_count": 33.0,
+      "shots": 200540928,
+      "t_count": 4.499802748494313,
+      "task": "invsqrt",
+      "toffoli_count": 1433.750663151414,
+      "verifier_sha256": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a"
+    }
+  },
+  "timestamp_utc": "2026-12-01T20:32:41.223951+00:00",
+  "zip_sha256": "6edfbd66adb5ff6c9aaed755e09ae22dc5abc59a43cf54646e63e0515d37b5fa"
+}
