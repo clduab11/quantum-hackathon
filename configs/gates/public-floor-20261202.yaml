@@ -1,0 +1,214 @@
+# Candidate public-floor-20261202: the best public bundle at the 2026-12-02 05:43 UTC board read, from one
+# public notebook output (D-CLAUDE-20261202-04). invsqrt (36 qubits), dqi (900 qubits) and dfthcsos (405 qubits,
+# 7-bit words) are copied unchanged from goodpjw2008 "QCC | Shorter Chemistry Loaders" version 50, a Kaggle
+# notebook whose text states Apache-2.0, pinned by URL, version and SHA-256 in tasks/public_portfolio/FLOOR-20261202.json.
+# Against public-floor-20261201b four chemistry files change: loaders 3, 4 and 5 and the factor. 17 circuits are
+# vendored_circuit inputs (D-PRA341-01, D-HERMES-20261126-01); G5 passes each only when the shipped
+# file is byte-identical to its pin. The factor .npz is a declared non-circuit input (D-PRA211-05).
+# Nothing here is an own-generator claim.
+# Every gate is the public-floor-20261201b gate; no gate is waived. One change: the invsqrt G1/G2 hook
+# checks this pin. G3 still expects 78,016 chemistry shots (1,219 addresses x 64 shots).
+# Provenance: ledger/evidence/public-floor-20261202/provenance.md.
+schema: 1
+salt_label: PRA171_LOCAL_PUBLIC_FIXED_SALT_0001
+gates:
+- id: G0
+  name: pre-flight (metric-only file checks, no simulation)
+  check: ledger.gates.checks:g0_preflight
+  waivable: false
+  params:
+    hook: ledger.gates.g0_preflight:preflight
+- id: G1
+  name: smoke on small instances
+  check: ledger.gates.checks:per_task
+  waivable: false
+  params:
+    hooks:
+      invsqrt: tasks.public_portfolio.gates:g1_floor_c_invsqrt
+      dqi: tasks.dqi.gates:g1_smoke
+      dfthcsos: tasks.dfthcsos.gates:g1_smoke
+- id: G2
+  name: fast proxy
+  check: ledger.gates.checks:per_task
+  waivable: false
+  params:
+    hooks:
+      invsqrt: tasks.public_portfolio.gates:g2_floor_c_invsqrt
+      dqi: tasks.dqi.gates:g2_proxy
+      dfthcsos: tasks.dfthcsos.gates:g2_proxy
+- id: G3
+  name: full local verifier
+  check: ledger.gates.checks:g3_full_verifier
+  waivable: false
+  params:
+    hook: harness.score_local:score_submission
+    expected_shots:
+      invsqrt: 200540928
+      dqi: 102400
+      dfthcsos: 78016
+- id: G4
+  name: strict improvement over parent and archive
+  check: ledger.gates.checks:g4_strict_improvement
+  waivable: false
+- id: G5
+  name: byte-identical rebuild from a clean worktree + provenance
+  check: ledger.gates.checks:g5_rebuild_and_provenance
+  waivable: false
+  params:
+    timeout_seconds: 7200
+generators:
+  invsqrt:
+  - '{python}'
+  - -m
+  - tasks.public_portfolio.generate
+  - --pin
+  - FLOOR-20261202.json
+  - --task
+  - invsqrt
+  - --out
+  - '{out}'
+  dqi:
+  - '{python}'
+  - -m
+  - tasks.public_portfolio.generate
+  - --pin
+  - FLOOR-20261202.json
+  - --task
+  - dqi
+  - --out
+  - '{out}'
+  dfthcsos:
+  - '{python}'
+  - -m
+  - tasks.public_portfolio.generate
+  - --pin
+  - FLOOR-20261202.json
+  - --task
+  - dfthcsos
+  - --out
+  - '{out}'
+inputs:
+  invsqrt:
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/invsqrt.kmb
+    sha256: 4c903fac94428b7f3c6754b6867766ea5c3452c20a5a649815bc8b0494ea4e09
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  dqi:
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dqi.kmb
+    sha256: 3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  dfthcsos:
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dfthcsos__angle_k_0.kmb
+    sha256: f2004c1f1d12f4a0028252aa3febd713856d246ff21134ca91a92348c4bf2994
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dfthcsos__angle_k_1.kmb
+    sha256: 58a6872daeae102b530d617fbbebfcec01ab9de7ec75247eb9e301e707c940c3
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dfthcsos__angle_k_2.kmb
+    sha256: 29904affa1722a771ef2e8aa79c1942549c4457dbf8856d94c7103a518f66619
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dfthcsos__angle_k_3.kmb
+    sha256: 3b9bc818dbeeb4b6bed16430e8169c4f9ac6211bb8861365320cd8ce40ec5c97
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dfthcsos__angle_k_4.kmb
+    sha256: 7b1603c75b5a59794a7bb93cd125a7b57b0c3e6a425924e7d7a32bbec31d9d66
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dfthcsos__angle_k_5.kmb
+    sha256: 2f5bb73672dca9c6bd9b9a2704150125a7699d11f614fbb73476f3dbc36b13b9
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dfthcsos__angle_k_6.kmb
+    sha256: f6b73d41c2e9b5138d53534861d26dbb83d9f3cb6d1781f112f7bc419b0f5109
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dfthcsos__angle_k_7.kmb
+    sha256: fccbd626570dbce081d62032b98d0b3bef2a860e803fa4ce9e7530f1c3cacd71
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dfthcsos__angle_k_8.kmb
+    sha256: d9b184e454b7e80dde499de5f526a6505819cc819bc1cc2fdc3c6f2813287595
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dfthcsos__angle_k_9.kmb
+    sha256: c19dcdeb1284cb00fa7b3f38efd8ff87d1f1f4ecbc03f688c98740221d8ff7fe
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dfthcsos__angle_k_10.kmb
+    sha256: e779ca18acaf2c7e00853d2957f3d8284d6f89ecf4a38b8f0e0740a1d1a5d56a
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dfthcsos__angle_k_11.kmb
+    sha256: a3e64e5547c79c48e11b26757a2361cff4a05c23a491bcbd6a5aa8bc2582f2ae
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dfthcsos__angle_k_12.kmb
+    sha256: edf8ba4028da728179528ddac5c84823d223f7304069fdad6c07a8eef9138061
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dfthcsos__angle_k_13.kmb
+    sha256: 7d66ccb79fae746629c432ba4de9bd54161ac68019f26717c2223cde97525aa9
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  - kind: vendored_circuit
+    path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dfthcsos__angle_k_14.kmb
+    sha256: a3310559e88ed16e7a88fc7241b35342276b9603731d7ed2694034f58729b301
+    source_url: https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544
+    version: '50'
+    licence: Apache-2.0
+    licence_record: ledger/evidence/public-floor-20261202/provenance.md
+  - path: inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50/dfthcsos__submission.npz
+    sha256: 33cf4f887c305dd999c2c878fe0492ee89110f7a9b6b41f6ffd602600c971aec

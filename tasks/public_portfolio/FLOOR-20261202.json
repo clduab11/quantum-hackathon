@@ -1,0 +1,186 @@
+{
+  "kind": "vendored_circuit",
+  "name": "public-floor-20261202",
+  "licence": "Apache-2.0",
+  "licence_record": "ledger/evidence/public-floor-20261202/provenance.md",
+  "decision": "D-CLAUDE-20261202-04",
+  "note": "Each file is byte-identical to the same member of the source notebook output zip. The notebook assembles other authors' published circuits; its credits are recorded in the licence record, not certified by this repository.",
+  "sources": {
+    "goodpjw-v50": {
+      "owner": "goodpjw2008",
+      "slug": "qcc-shorter-chemistry-loaders-lb-33-40544",
+      "version": "50",
+      "script_version_id": 376981251,
+      "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544",
+      "input_dir": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544-v50",
+      "licence": "Apache-2.0",
+      "output_zip": "notebook-output-submission.zip",
+      "output_zip_sha256": "e321b502d9a15657d9876f9f68d67ab0d63510cc4cb5cecee288882b5b51ccf9",
+      "output_zip_size_bytes": 151391655
+    }
+  },
+  "files": [
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "invsqrt.kmb",
+      "task": "invsqrt",
+      "output": "invsqrt.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "4c903fac94428b7f3c6754b6867766ea5c3452c20a5a649815bc8b0494ea4e09",
+      "size_bytes": 301473
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dqi.kmb",
+      "task": "dqi",
+      "output": "dqi.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f",
+      "size_bytes": 1014609960
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dfthcsos__angle_k_0.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_0.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "f2004c1f1d12f4a0028252aa3febd713856d246ff21134ca91a92348c4bf2994",
+      "size_bytes": 501906
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dfthcsos__angle_k_1.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_1.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "58a6872daeae102b530d617fbbebfcec01ab9de7ec75247eb9e301e707c940c3",
+      "size_bytes": 506006
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dfthcsos__angle_k_2.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_2.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "29904affa1722a771ef2e8aa79c1942549c4457dbf8856d94c7103a518f66619",
+      "size_bytes": 276787
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dfthcsos__angle_k_3.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_3.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "3b9bc818dbeeb4b6bed16430e8169c4f9ac6211bb8861365320cd8ce40ec5c97",
+      "size_bytes": 284445
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dfthcsos__angle_k_4.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_4.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "7b1603c75b5a59794a7bb93cd125a7b57b0c3e6a425924e7d7a32bbec31d9d66",
+      "size_bytes": 285272
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dfthcsos__angle_k_5.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_5.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "2f5bb73672dca9c6bd9b9a2704150125a7699d11f614fbb73476f3dbc36b13b9",
+      "size_bytes": 504425
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dfthcsos__angle_k_6.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_6.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "f6b73d41c2e9b5138d53534861d26dbb83d9f3cb6d1781f112f7bc419b0f5109",
+      "size_bytes": 278596
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dfthcsos__angle_k_7.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_7.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "fccbd626570dbce081d62032b98d0b3bef2a860e803fa4ce9e7530f1c3cacd71",
+      "size_bytes": 505181
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dfthcsos__angle_k_8.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_8.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "d9b184e454b7e80dde499de5f526a6505819cc819bc1cc2fdc3c6f2813287595",
+      "size_bytes": 273017
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dfthcsos__angle_k_9.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_9.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "c19dcdeb1284cb00fa7b3f38efd8ff87d1f1f4ecbc03f688c98740221d8ff7fe",
+      "size_bytes": 285191
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dfthcsos__angle_k_10.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_10.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "e779ca18acaf2c7e00853d2957f3d8284d6f89ecf4a38b8f0e0740a1d1a5d56a",
+      "size_bytes": 286038
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dfthcsos__angle_k_11.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_11.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "a3e64e5547c79c48e11b26757a2361cff4a05c23a491bcbd6a5aa8bc2582f2ae",
+      "size_bytes": 506582
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dfthcsos__angle_k_12.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_12.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "edf8ba4028da728179528ddac5c84823d223f7304069fdad6c07a8eef9138061",
+      "size_bytes": 278710
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dfthcsos__angle_k_13.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_13.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "7d66ccb79fae746629c432ba4de9bd54161ac68019f26717c2223cde97525aa9",
+      "size_bytes": 274471
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dfthcsos__angle_k_14.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_14.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "a3310559e88ed16e7a88fc7241b35342276b9603731d7ed2694034f58729b301",
+      "size_bytes": 264112
+    },
+    {
+      "source": "goodpjw-v50",
+      "dataset_file": "dfthcsos__submission.npz",
+      "task": "dfthcsos",
+      "output": "dfthcsos/submission.npz",
+      "kind": "package_input",
+      "sha256": "33cf4f887c305dd999c2c878fe0492ee89110f7a9b6b41f6ffd602600c971aec",
+      "size_bytes": 1864776
+    }
+  ]
+}
