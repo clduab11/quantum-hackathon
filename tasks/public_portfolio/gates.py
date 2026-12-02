@@ -6,7 +6,8 @@
 ``g1_floor_invsqrt``/``g2_floor_invsqrt`` check the one-source public-floor pin
 (FLOOR-20261201.json, D-CLAUDE-20261201-01); ``g1_floor_b_invsqrt``/``g2_floor_b_invsqrt`` check its
 successor (FLOOR-20261201B.json, D-CLAUDE-20261201-08); ``g1_floor_c_invsqrt``/``g2_floor_c_invsqrt`` check
-the one after it (FLOOR-20261202.json, D-CLAUDE-20261202-04).
+the one after it (FLOOR-20261202.json, D-CLAUDE-20261202-04); ``g1_floor_d_invsqrt``/``g2_floor_d_invsqrt`` check
+the next (FLOOR-20261202B.json, D-CLAUDE-20261202-18).
 
 dqi and dfthcsos reuse the existing hooks unchanged (tasks.dqi.gates, tasks.dfthcsos.gates).
 Those two G1 smokes are builder smoke tests that ignore the submission directory, and the G2
@@ -25,6 +26,7 @@ MIX_PIN_NAME = 'MIX-20261113.json'
 FLOOR_PIN_NAME = 'FLOOR-20261201.json'
 FLOOR_B_PIN_NAME = 'FLOOR-20261201B.json'
 FLOOR_C_PIN_NAME = 'FLOOR-20261202.json'
+FLOOR_D_PIN_NAME = 'FLOOR-20261202B.json'
 
 SALT = 'PRA171_LOCAL_PUBLIC_FIXED_SALT_0001'
 MAX_QUBITS = 46
@@ -49,6 +51,10 @@ def floor_b_pin() -> dict:
 
 def floor_c_pin() -> dict:
     return load_pin(FLOOR_C_PIN_NAME)
+
+
+def floor_d_pin() -> dict:
+    return load_pin(FLOOR_D_PIN_NAME)
 
 
 def _pinned_invsqrt(pin: dict | None = None) -> dict:
@@ -135,3 +141,11 @@ def g1_floor_c_invsqrt(submission_dir) -> dict:
 
 def g2_floor_c_invsqrt(submission_dir) -> dict:
     return g2_invsqrt(submission_dir, floor_c_pin())
+
+
+def g1_floor_d_invsqrt(submission_dir) -> dict:
+    return g1_invsqrt(submission_dir, floor_d_pin())
+
+
+def g2_floor_d_invsqrt(submission_dir) -> dict:
+    return g2_invsqrt(submission_dir, floor_d_pin())
