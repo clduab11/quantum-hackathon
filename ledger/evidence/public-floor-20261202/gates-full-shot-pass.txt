@@ -1,0 +1,26 @@
+--- one attempt, started 2026-12-02T07:54:22Z: G0 to G5 passed
+Verifying invsqrt (full shots)...
+Verifying dqi (full shots)...
+Verifying dfthcsos (full shots)...
+MEMGUARD: peak process memory 2.96 GB
+HEAD 1017f630c20c221a1e58320e0235757115bcaaca
+G0 PASS 
+G1 PASS 
+G2 PASS 
+G3 PASS 
+G4 PASS 
+G5 PASS 
+{
+ "manifest": "<repo>\\ledger\\manifests\\candidates\\public-floor-20261202.json",
+ "gates": {
+  "G0": "PASS",
+  "G1": "PASS",
+  "G2": "PASS",
+  "G3": "PASS",
+  "G4": "PASS",
+  "G5": "PASS"
+ },
+ "geometric_mean": 33.35437732997812,
+ "shipping_problems": []
+}
+run_candidate: exit 0 after 5095s at HEAD 1017f630c20c221a1e58320e0235757115bcaaca

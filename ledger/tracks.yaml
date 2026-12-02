@@ -20,8 +20,10 @@ tracks:
     aim: >-
       Start from the best licensed public circuits, test them many times, and upload only what
       passes. Our own code no longer has to generate every circuit.
-    updated_at_utc: "2026-12-01T23:08:55+00:00"
+    updated_at_utc: "2026-12-02T09:52:27+00:00"
     figures:
+      # The three shipped values below follow the latest upload's manifest (a test checks that). The
+      # note that follows describes submission-013's sources and is history.
       # submission-013 manifest: the three-notebook public mix (ahoirg V25 invsqrt, areebbb V8 dqi,
       # atakanaldemir V19 dfthcsos), Apache-2.0 per each notebook page, shipped unchanged as
       # vendored_circuit inputs (D-PRA341-01, D-HERMES-20261113-01). Our own best per circuit, from
@@ -48,8 +50,10 @@ tracks:
     aim: >-
       Describe the molecule's energy more compactly, so the chemistry circuit (dfthcsos) gets
       cheaper while staying accurate enough to pass.
-    updated_at_utc: "2026-12-01T23:08:55+00:00"
+    updated_at_utc: "2026-12-02T09:52:27+00:00"
     figures:
+      # The shipped value below follows the latest upload's manifest. The note that follows describes
+      # submission-013 and is history.
       # submission-013: atakanaldemir V19's public chemistry circuit, shipped unchanged (G3 ratio
       # 11.3610; submission-012's v12 circuit measured 11.3122).
       # D-PRA237-02's 1.10 (our own first verified chemistry circuit) stays in the decisions
@@ -67,8 +71,10 @@ tracks:
     aim: >-
       Make the decoder circuit (dqi) cheaper than any published version, starting from the best
       public one, by removing qubits.
-    updated_at_utc: "2026-12-01T23:08:55+00:00"
+    updated_at_utc: "2026-12-02T09:52:27+00:00"
     figures:
+      # The shipped value below follows the latest upload's manifest. The note that follows describes
+      # submission-013 and is history.
       # submission-013 manifest: areebbb V8's public decoder, shipped unchanged (submission-012's v12
       # decoder measured 67.18). Our own rebuild of the earlier best public decoder (submission-009
       # to -011) measured 54.73.
