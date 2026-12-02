@@ -1,9 +1,11 @@
-# Candidate public-floor-20261202b: the best public bundle at the 2026-12-02 18:56 UTC board read, from one
-# public notebook output (D-CLAUDE-20261202-18). invsqrt (36 qubits), dqi (900 qubits) and dfthcsos (405 qubits,
-# 7-bit words) are copied unchanged from goodpjw2008 "QCC | Shorter Chemistry Loaders" version 52, a Kaggle
-# notebook whose text states Apache-2.0, pinned by URL, version and SHA-256 in tasks/public_portfolio/FLOOR-20261202B.json.
-# Against public-floor-20261202 17 files change: the invsqrt circuit, all 15 chemistry loaders and the factor,
-# which the notebook takes from Aaron Flouro's Apache-2.0 bundle and refits. The dqi circuit is byte-identical.
+# Candidate public-floor-20261202b: a public bundle that computes to more than any public notebook score listed at
+# the 2026-12-02 18:56 UTC board read (its own notebook version had no score yet), from one public notebook
+# output (D-CLAUDE-20261202-18). invsqrt (36 qubits), dqi (900 qubits) and dfthcsos (405 qubits, 7-bit words) are
+# copied unchanged from the output of goodpjw2008 "QCC | Shorter Chemistry Loaders" version 52, pinned by URL,
+# version and SHA-256 in tasks/public_portfolio/FLOOR-20261202B.json. Against public-floor-20261202 17 files change.
+# The invsqrt circuit and the 15 chemistry loaders are Aaron Flouro's, from a dataset this repository has never
+# pinned and did not fetch (Kaggle licence field: Apache 2.0; his NOTICE has not been read here). The factor is the
+# notebook author's refit of his weights, under the notebook text's Apache-2.0. The dqi circuit is byte-identical.
 # 17 circuits are vendored_circuit inputs (D-PRA341-01, D-HERMES-20261126-01); G5 passes each only when the
 # shipped file is byte-identical to its pin. The factor .npz is a declared non-circuit input (D-PRA211-05).
 # Nothing here is an own-generator claim.

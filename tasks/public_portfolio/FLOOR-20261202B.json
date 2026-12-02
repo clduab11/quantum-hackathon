@@ -4,7 +4,7 @@
   "licence": "Apache-2.0",
   "licence_record": "ledger/evidence/public-floor-20261202b/provenance.md",
   "decision": "D-CLAUDE-20261202-18",
-  "note": "Each file is byte-identical to the same member of the source notebook output zip. The notebook assembles other authors' published circuits; its credits are recorded in the licence record, not certified by this repository.",
+  "note": "Each file is byte-identical to the same member of the source notebook output zip. The notebook assembles other authors' published circuits; its credits are recorded in the licence record, not certified by this repository. In this version the invsqrt circuit and the 15 loaders are Aaron Flouro's, as the notebook's own hash checks show (dataset aaronflouro/vqcc-33-62172-bundle, which was not fetched here; his NOTICE has not been read here).",
   "sources": {
     "goodpjw-v52": {
       "owner": "goodpjw2008",
