@@ -1,0 +1,6 @@
+started 2026-12-03T09:22:07Z
+cwd: worktrees/fresh-main-20261202 at 632662c (harness/salt_sweep.py unchanged since: 0 lines of diff against origin/main)
+zip: <ops>\public-floor-20261203b\public-floor-20261203b.zip
+zip sha256: d56eb84022a12f8da854fc96c6750ad2b2141925fd9586fda1a85cde5c036350
+command: python -X utf8 harness/salt_sweep.py <zip> --out <public-floor-20261203b/salt-sweep.jsonl> --tasks dfthcsos --count 4 --public-salt
+ended 2026-12-03T09:24:36Z exit 0
