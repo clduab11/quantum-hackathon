@@ -12,36 +12,36 @@
 schema: 1
 
 leaderboard:
-  # 2026-12-03 full public board read at 02:44:26Z through Kaggle's public page API (4105 ranked
+  # 2026-12-03 full public board read at 06:17:09Z through Kaggle's public page API (4111 ranked
   # teams; the payload's one other row is Kaggle's unranked sample_submission.zip benchmark),
-  # Claude session for Chris, after submission-018 scored 33.62285. Rank 222 is Kaggle's own Rank
-  # field; 117 teams show 33.62285, ours included, and 105 have a higher score. The public
-  # board's gold line ends at rank 18 (33.69920) and its silver line at rank 205
-  # (33.62285); we show bronze. Top of the board: #1 Entangled Team 35.16799,
-  # #2 Cat with 2 Qubits 35.03188, #6 33.87533. Prior standing was the 23:36:56Z read of 2026-12-02
-  # (rank 137 of 4101 at 33.62252, submission-017); at the 2026-12-03T02:13:27Z read, just before the upload,
-  # we stood at rank 250 of 4104.
-  read_at_utc: "2026-12-03T02:44:26+00:00"
-  our_score: 33.62285         # our public score when the rank was read
-  rank: 222
-  teams: 4105
+  # Claude session for Chris, after submission-019 scored 33.62315. Rank 184 is Kaggle's own Rank
+  # field; 42 teams show 33.62315, ours included, and 142 have a higher score. The public
+  # board's gold line ends at rank 18 (33.71332) and its silver line at rank 205
+  # (33.62307); we show silver. Top of the board: #1 Entangled Team 35.16799,
+  # #2 Cat with 2 Qubits 35.03188, #6 33.94019. Prior standing was the 02:44:26Z read of 2026-12-03
+  # (rank 222 of 4105 at 33.62285, submission-018); at the 2026-12-03T05:43:35Z read, just before the upload,
+  # we stood at rank 278 of 4111.
+  read_at_utc: "2026-12-03T06:17:09+00:00"
+  our_score: 33.62315         # our public score when the rank was read
+  rank: 184
+  teams: 4111
   leader_score: 35.16799
   prize_line_place: 6         # last paid place (D-PRA202-14)
-  prize_line_score: 33.87533
+  prize_line_score: 33.94019
 
 best_public_per_task:
   # Kaggle publishes no per-task scores. At the notebook-ranking read below, the highest listed public
-  # notebook score was 33.62307 (manwithacat), above the 33.62285 of submission-018; that bundle
-  # had not been fetched then; the figures below are those of the bundle we ship (D-CLAUDE-20261203-01) and
+  # notebook score was 33.62335 (goodpjw2008 and ozertuu), above the 33.62315 of submission-019; nothing
+  # above ours had been fetched then; the figures below are those of the bundle we ship (D-CLAUDE-20261203-03) and
   # are not known to be the best public ones. As we measured them with Google's verifier:
   #   invsqrt 34.54: 36 qubits, cost 60,127.76, zero failures.
   #   dqi 80.12: 900 qubits, about 316,112 Toffolis per shot, with no failed shot (measured under one
   #     sweep salt; Kaggle's public scores imply the same ratio, computed). Under our fixed salt it
   #     had one failed shot and measured 79.76, which is the "ours" figure on the page.
-  #   dfthcsos 13.74: 405 qubits, T 12,872, lambda_eff 46.8640, cost 244,309,440.86.
-  # Upstream credits, as the authors state them: ledger/evidence/public-floor-20261202c/provenance.md.
+  #   dfthcsos 13.74: 405 qubits, T 12,872, lambda_eff 46.8627, cost 244,302,831.70.
+  # Upstream credits, as the authors state them: ledger/evidence/public-floor-20261203/provenance.md.
   # Earlier floor (2026-11-13, our own G3 measurement of the submission-013 mix): 26.37 / 67.85 / 11.36.
-  read_at_utc: "2026-12-03T02:44:26+00:00"   # the notebook ranking read; the board read is above
+  read_at_utc: "2026-12-03T06:17:09+00:00"   # the notebook ranking read; the board read is above
   invsqrt: 34.54
   dqi: 80.12
   dfthcsos: 13.74
@@ -65,6 +65,7 @@ submission_notes:
   submission-016: "Only change: a slightly cheaper public chemistry circuit (dfthcsos)."
   submission-017: "Cheaper public square-root and chemistry circuits, copied unchanged."
   submission-018: "Only change: re-tuned public chemistry weights."
+  submission-019: "Only change: cheaper public chemistry weights."
 
 # The public Kaggle notebook, once it is published. null hides the link.
 notebook_url: null
