@@ -15,7 +15,7 @@ notebook's words: "A weights-only refit of goodpjw2008's public chemistry family
 - The public board's medal column showed bronze at rank 278 before the upload and shows silver
   at rank 184 after it; gold ends at rank 18 (33.71332) and silver at rank
   205 (33.62307). The public board is not the final ranking.
-- This was not the highest listed public notebook score at the 2026-12-03T06:17:09Z read: the notebook ranking's highest listed score was 33.62335 (goodpjw2008 and ozertuu), and 20 teams on the board showed it. Nothing listed above this upload had been fetched or measured here when the read was taken. At the 2026-12-03T05:43:35Z read, before the upload, the notebook ranking's highest listed score was 33.62317 (dennis6886 and jinusun).
+- This was not the highest listed public notebook score when it was uploaded or at the later read. At the 2026-12-03T05:43:35Z read, before the upload, the notebook ranking's highest listed score was 33.62317 (dennis6886 and jinusun), which 12 teams on the board showed; a notebook by ozertuu carried 33.62335 in its title at a listed score of 33.62315, and 4 teams on the board showed 33.62335. At the 2026-12-03T06:17:09Z read it was 33.62335 (goodpjw2008 and ozertuu), which 20 teams on the board showed. The notebooks listed above this upload at that read (ozertuu, goodpjw2008, jinusun, dennis6886) were not fetched, so whether any of their files are ours is not known. goodpjw2008's is a new notebook, "Past the One-Norm Kink", not a version of the one we pin.
 - Local G0 to G5: all PASS on zip `cd9b2d40...` at commit `7bb3620`. One attempt (started 2026-12-03T03:43:31Z): G0 to G5 passed in 7,189 seconds with a peak process memory of 2.95 GB
   (`gates-full-shot-pass.txt`, `G3.json`). Local geometric mean 33.571752863495504
   under the fixed public salt, against 33.571450128336295 for submission-018.
@@ -39,7 +39,7 @@ circuits reproduced their fixed-salt costs exactly.
 - dfthcsos: fixed salt and two sweep salts on the exact candidate zip, same cost each time (244,302,831.7019),
   which is G3's cost to the last digit. The command and the zip's SHA-256 are in `salt-sweep.command.txt`.
 - invsqrt: not run again. The file is byte-identical to submission-017's, so the two sweep results in
-  `../public-floor-20261202b/salt-sweep.jsonl` apply: zero failures under both sweep salts, cost 60,127.76 and 60,127.77.
+  `../public-floor-20261202b/salt-sweep.jsonl` apply: PASS under both sweep salts, cost 60,127.76 and 60,127.77.
 - dqi: not run again. The file is byte-identical to submission-014's, so the three sweep results in
   `../public-floor-20261201/salt-sweep.jsonl` apply: failed shots 0 under 0001, 2 under 0002, 2 under 0003.
 

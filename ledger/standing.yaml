@@ -31,8 +31,9 @@ leaderboard:
 
 best_public_per_task:
   # Kaggle publishes no per-task scores. At the notebook-ranking read below, the highest listed public
-  # notebook score was 33.62335 (goodpjw2008 and ozertuu), above the 33.62315 of submission-019; nothing
-  # above ours had been fetched then; the figures below are those of the bundle we ship (D-CLAUDE-20261203-03) and
+  # notebook score was 33.62335 (goodpjw2008 and ozertuu), above the 33.62315 of submission-019. The notebooks
+  # listed above ours (ozertuu, goodpjw2008, jinusun, dennis6886) were not fetched; no per-task public figure was read then.
+  # The figures below are those of the bundle we ship (D-CLAUDE-20261203-03) and
   # are not known to be the best public ones. As we measured them with Google's verifier:
   #   invsqrt 34.54: 36 qubits, cost 60,127.76, zero failures.
   #   dqi 80.12: 900 qubits, about 316,112 Toffolis per shot, with no failed shot (measured under one
