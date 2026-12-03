@@ -63,8 +63,8 @@ tracks:
         value: 13.74
         state: shipped
       # 2026-11-26 reset (Linear PRX-333): the best public chemistry circuit stated 13.47 then; it is
-      # 13.74 at the 2026-12-02 read, the last read of a per-task public figure; we ship
-      # 13.7357 since submission-020.
+      # 13.74 at the 2026-12-02 read. The notebook whose chemistry files we ship since submission-020
+      # states their cost (244,298,424.42); we measure that cost, a ratio of 13.7357.
       - label: Beat the best public chemistry circuit, 13.74
         state: in work
 

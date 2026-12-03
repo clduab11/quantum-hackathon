@@ -18,7 +18,7 @@ circuits keep their pin. Licence and credits: `provenance.md`.
   206 (33.62335). The public board is not the final ranking.
 - At the 2026-12-03T11:48:26Z read the public notebook ranking's highest listed score was 33.62335, the score of this upload, listed for 8 notebooks; 129 teams on the board showed it. goodpjw2008's "Past the One-Norm Kink" is one of them; its output is the bundle uploaded here, file for file. The listed versions of the others (alexchilton, areebbb, dennis6886, ghazarosbarseghyan91, kozykappa, mizeroluckygall and ozertuu) were not fetched, so whether their bundles are this one is not known. At the 2026-12-03T11:15:27Z read, before the upload, the notebook ranking's highest listed score was 33.62335 (alexchilton, dennis6886, ghazarosbarseghyan91, goodpjw2008, kozykappa and ozertuu).
 - Local G0 to G5: all PASS on zip `d56eb840...` at commit `2ac719d`. One attempt (started 2026-12-03T09:48:57Z): G0 to G5 passed in 5,155 seconds with a peak process memory of 2.96 GB
-  (`gates-full-shot-pass.txt`, `G3.json`). Local geometric mean 33.57195474690406
+  (`gates-start.txt`, `gates-full-shot-pass.txt`, `G3.json`). Local geometric mean 33.57195474690406
   under the fixed public salt, against 33.571752863495504 for submission-019.
 
 | Task | Ratio | Qubits | Cost | Notes |
@@ -53,6 +53,7 @@ all three tasks of this bundle, and an unknown salt can fall outside that range.
 
 - `provenance.md`: licence record, pins and upstream credits.
 - `run_candidate.py`, `upload_submission.py`: the gate runner and the upload helper used.
+- `gates-start.txt`: the line the launcher wrote when the gate run started.
 - `gates-full-shot-pass.txt`, `G3.json`: the gate run and the full-shot results.
 - `upload-attempts.txt`: an excerpt, not the whole log: the upload helper's lines for the single upload, with the
   Kaggle CLI's version warning left out, then the two result lines of the ledger command.
