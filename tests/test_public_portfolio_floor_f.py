@@ -356,7 +356,8 @@ def test_decision_records_the_direction_and_the_open_review():
     for needle in ('2027-01-20', 'licen', 'deferred', 'D-HERMES-20261113-01', 'D-HERMES-20261126-01',
                    'D-CLAUDE-20261130-01', 'goodpjw2008', 'Elias T.-H. Shieh', 'maoxin123', 'konradbhopenottaken',
                    'jday96314', 'Syed Asad Ali', 'Aaron Flouro', 'aaronflouro/vqcc-33-62172-bundle', '19ac00a3', '3fb3bafb',
-                   'a15f8e88', 'manwithacat', 'James Barlow', 'Yes, fetch it', 'not prize money',
+                   'a15f8e88', 'manwithacat', 'James Barlow', 'Yes, fetch it', 'Yes, merge and upload',
+                   'D-PRA236-01', 'not prize money',
                    'No gate is waived', 'waits for'):
         assert needle in text, needle
     assert row.date == '2026-12-03'

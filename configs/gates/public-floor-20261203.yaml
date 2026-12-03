@@ -5,10 +5,12 @@
 # pinned to the output of manwithacat "VQCC Hedge Wizardry Notebook" version 35: its 15 loaders are
 # byte-identical to the ones shipped before, and its factor is that author's weights-only refit (entry HW-32).
 # Every file is pinned by URL, version and SHA-256 in tasks/public_portfolio/FLOOR-20261203.json.
-# The second notebook is a source this repository had not pinned before. Its own dqi circuit is not used.
-# The invsqrt circuit and the 15 chemistry loaders are Aaron Flouro's, from a dataset this repository has never
-# pinned (Kaggle licence field: Apache 2.0). Of that dataset only the NOTICE file was fetched; it is carried in
-# notices/58-public-floor-f.txt, with the part of manwithacat's NOTICE that covers the factor.
+# This repository had not pinned the second notebook before (another notebook of its author is pinned for the dqi
+# Hankel work, D-PRA236-01). Its own dqi circuit is not used.
+# The invsqrt circuit and the 15 chemistry loaders are, as goodpjw2008's notebook states it, Aaron Flouro's, from a
+# dataset this repository has never pinned (Kaggle licence field: Apache 2.0). Of that dataset only the NOTICE file
+# was fetched; it is carried in notices/58-public-floor-f.txt, with the parts of manwithacat's NOTICE that cover the
+# factor. manwithacat's notebook states the lineage differently; neither statement is verified here.
 # 17 circuits are vendored_circuit inputs (D-PRA341-01, D-HERMES-20261126-01); G5 passes each only when the
 # shipped file is byte-identical to its pin. The factor .npz is a declared non-circuit input (D-PRA211-05).
 # Nothing here is an own-generator claim.
