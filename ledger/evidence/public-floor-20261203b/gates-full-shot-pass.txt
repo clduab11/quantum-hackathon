@@ -1,0 +1,25 @@
+Verifying invsqrt (full shots)...
+Verifying dqi (full shots)...
+Verifying dfthcsos (full shots)...
+MEMGUARD: peak process memory 2.96 GB
+HEAD 2ac719d1b2f3f77b5ffcfa709cfe72960c0cc6b0
+G0 PASS 
+G1 PASS 
+G2 PASS 
+G3 PASS 
+G4 PASS 
+G5 PASS 
+{
+ "manifest": "<repo>\\ledger\\manifests\\candidates\\public-floor-20261203b.json",
+ "gates": {
+  "G0": "PASS",
+  "G1": "PASS",
+  "G2": "PASS",
+  "G3": "PASS",
+  "G4": "PASS",
+  "G5": "PASS"
+ },
+ "geometric_mean": 33.57195474690406,
+ "shipping_problems": []
+}
+run_candidate: exit 0 after 5155s at HEAD 2ac719d1b2f3f77b5ffcfa709cfe72960c0cc6b0

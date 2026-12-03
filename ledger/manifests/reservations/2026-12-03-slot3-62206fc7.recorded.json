@@ -1,0 +1,14 @@
+{
+  "candidate_id": "public-floor-20261203b",
+  "error": "",
+  "kaggle_submission_id": "59299375",
+  "operator": "unknown",
+  "outcome": "recorded",
+  "reservation_id": "62206fc7-feda-4942-b750-8ab3d0b72f83",
+  "reserved_at_utc": "2026-12-03T11:15:33.110691+00:00",
+  "resolved_at_utc": "2026-12-03T11:15:43.263585+00:00",
+  "slot": 3,
+  "submission_id": "submission-020",
+  "utc_day": "2026-12-03",
+  "zip_sha256": "d56eb84022a12f8da854fc96c6750ad2b2141925fd9586fda1a85cde5c036350"
+}
