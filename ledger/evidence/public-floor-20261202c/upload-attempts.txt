@@ -1,0 +1,8 @@
+--- 2026-12-03T02:13:49Z submit ledger\queue\public-floor-20261202c.zip as C:\Users\cld-main\Desktop\ops\quantum-hackathon-phase0-data\upload-stage\93072-d3ijvekg\submission.zip sha256 6601d49c93b97bec09bffba3456295a59492aa49f712992c5794f02f9fe8f336
+rc=0
+STDOUT:
+Successfully submitted to Google Quantum AI - Verifiable Quantum Circuit Compilation
+STDERR:
+
+recorded submission-018 (Kaggle 59281112)
+submit exit=0
