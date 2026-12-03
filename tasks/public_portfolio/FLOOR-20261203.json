@@ -1,0 +1,198 @@
+{
+  "kind": "vendored_circuit",
+  "name": "public-floor-20261203",
+  "licence": "Apache-2.0",
+  "licence_record": "ledger/evidence/public-floor-20261203/provenance.md",
+  "decision": "D-CLAUDE-20261203-03",
+  "note": "Each file is byte-identical to the same member of its source notebook output zip. Two sources. The invsqrt and dqi circuits are those of the previous candidate, from the notebook we already pin (goodpjw2008, version 53). The 16 chemistry files are from manwithacat's \"VQCC Hedge Wizardry Notebook\", version 35: its 15 loaders are byte-identical to the ones shipped before, and its factor is that author's weights-only refit. The notebooks assemble other authors' published circuits; their credits are recorded in the licence record, not certified by this repository. The invsqrt circuit and the 15 loaders are Aaron Flouro's as goodpjw2008's notebook states it (dataset aaronflouro/vqcc-33-62172-bundle, of which only the NOTICE file was fetched here; it is carried in the notices file). manwithacat's notebook states their lineage differently; neither statement is verified here.",
+  "sources": {
+    "goodpjw-v53": {
+      "owner": "goodpjw2008",
+      "slug": "qcc-shorter-chemistry-loaders-lb-33-62285",
+      "version": "53",
+      "script_version_id": 377338471,
+      "source_url": "https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-62285",
+      "input_dir": "inputs/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-62285-v53",
+      "licence": "Apache-2.0",
+      "output_zip": "notebook-output-submission.zip",
+      "output_zip_sha256": "68f1187a1eaf63b5b1781e0584d3108b91ee218f5e4807e7d29d85217d5d6285",
+      "output_zip_size_bytes": 151404684
+    },
+    "manwithacat-v35": {
+      "owner": "manwithacat",
+      "slug": "vqcc-hedge-wizardry-notebook",
+      "version": "35",
+      "script_version_id": 377402964,
+      "source_url": "https://www.kaggle.com/code/manwithacat/vqcc-hedge-wizardry-notebook",
+      "input_dir": "inputs/manwithacat/vqcc-hedge-wizardry-notebook-v35",
+      "licence": "Apache-2.0",
+      "output_zip": "notebook-output-submission.zip",
+      "output_zip_sha256": "aca4763c4833222cccca3e8c85440230178abb442d9b9dff3c2d9b67b3a096c8",
+      "output_zip_size_bytes": 109265445
+    }
+  },
+  "files": [
+    {
+      "source": "goodpjw-v53",
+      "dataset_file": "invsqrt.kmb",
+      "task": "invsqrt",
+      "output": "invsqrt.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "19ac00a3612d1d20489b842bd9b4796d2a7f8e174d67fe924612db7b58aca7e1",
+      "size_bytes": 300783
+    },
+    {
+      "source": "goodpjw-v53",
+      "dataset_file": "dqi.kmb",
+      "task": "dqi",
+      "output": "dqi.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f",
+      "size_bytes": 1014609960
+    },
+    {
+      "source": "manwithacat-v35",
+      "dataset_file": "dfthcsos__angle_k_0.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_0.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "f5edd89038c4a6a7871c1fe86ff33242e147ad1b2a840758e503f27c6c7de7ea",
+      "size_bytes": 408314
+    },
+    {
+      "source": "manwithacat-v35",
+      "dataset_file": "dfthcsos__angle_k_1.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_1.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "0022d6b17fa7d8d0189194926e2d602ae2a14f4ce13fe41086969822d878b0b5",
+      "size_bytes": 406293
+    },
+    {
+      "source": "manwithacat-v35",
+      "dataset_file": "dfthcsos__angle_k_2.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_2.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "e6b62ad9444b7f0a16e2e76d1f79961ed1b8a78ab8c4ff5fc85902bffa5e3107",
+      "size_bytes": 337876
+    },
+    {
+      "source": "manwithacat-v35",
+      "dataset_file": "dfthcsos__angle_k_3.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_3.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "6621eac21cddfff6b4e86e788a9e8feef1c59b2760df5e3a7b14a4f5aa3f10c1",
+      "size_bytes": 330913
+    },
+    {
+      "source": "manwithacat-v35",
+      "dataset_file": "dfthcsos__angle_k_4.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_4.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "15a2330bf1c0cc04a708c3f01c909ff63eb5841fed7e73b83d59163052b155a2",
+      "size_bytes": 334041
+    },
+    {
+      "source": "manwithacat-v35",
+      "dataset_file": "dfthcsos__angle_k_5.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_5.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "7807ab5702bc1f41444e355cebcd41abf7a28ac7f5ae3d1213775f5b2ccb2373",
+      "size_bytes": 414805
+    },
+    {
+      "source": "manwithacat-v35",
+      "dataset_file": "dfthcsos__angle_k_6.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_6.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "29bf1b51036385e7d99ed81113912c29630f2aff7c8afeefec4fdf1a93f5ed9a",
+      "size_bytes": 341278
+    },
+    {
+      "source": "manwithacat-v35",
+      "dataset_file": "dfthcsos__angle_k_7.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_7.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "b7724a543b5c462f8287d6fa9e1ec2e77ddd0806ef341aaeb15bb1b556e3a4cf",
+      "size_bytes": 416588
+    },
+    {
+      "source": "manwithacat-v35",
+      "dataset_file": "dfthcsos__angle_k_8.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_8.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "7d534d5933291ba6d32cc2972b9f50f45d8b6b590f6ee0498781b9879812a03b",
+      "size_bytes": 338912
+    },
+    {
+      "source": "manwithacat-v35",
+      "dataset_file": "dfthcsos__angle_k_9.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_9.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "9d40a82c915fffaefa8ea27ec80958451f560897d5f9a389d5da268add4ce176",
+      "size_bytes": 330782
+    },
+    {
+      "source": "manwithacat-v35",
+      "dataset_file": "dfthcsos__angle_k_10.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_10.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "4ad6d88632e14af9146c3e895b52f54646a4b89c02567b4a5e1e26dd4ca0e4a2",
+      "size_bytes": 327237
+    },
+    {
+      "source": "manwithacat-v35",
+      "dataset_file": "dfthcsos__angle_k_11.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_11.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "3ace884bffd5159058789b58301950bccda4235952a6b88499995d44c7272c7f",
+      "size_bytes": 422904
+    },
+    {
+      "source": "manwithacat-v35",
+      "dataset_file": "dfthcsos__angle_k_12.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_12.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "21c479b4f8dbd4cd1fac4c8bc67b1b600207e06eefe6947eef06b76bd1b7445e",
+      "size_bytes": 341666
+    },
+    {
+      "source": "manwithacat-v35",
+      "dataset_file": "dfthcsos__angle_k_13.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_13.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "88502ccdbb2195003a6440a5f906e8293270a0875954212d7469362086060e15",
+      "size_bytes": 326757
+    },
+    {
+      "source": "manwithacat-v35",
+      "dataset_file": "dfthcsos__angle_k_14.kmb",
+      "task": "dfthcsos",
+      "output": "dfthcsos/angle_k_14.kmb",
+      "kind": "vendored_circuit",
+      "sha256": "0c795ad2435783b5279f2bbc912b6a6b58358a8067d9738f11fed8b6ad8866c4",
+      "size_bytes": 326605
+    },
+    {
+      "source": "manwithacat-v35",
+      "dataset_file": "dfthcsos__submission.npz",
+      "task": "dfthcsos",
+      "output": "dfthcsos/submission.npz",
+      "kind": "package_input",
+      "sha256": "a15f8e887e366f83c5af9d6d2a7ec899d36886a1013111887354b9a43e03309a",
+      "size_bytes": 1855700
+    }
+  ]
+}
