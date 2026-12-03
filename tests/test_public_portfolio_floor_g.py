@@ -252,6 +252,16 @@ def test_runner_identity():
     assert f'ledger/evidence/{CANDIDATE}' not in run.CANDIDATE_PATHS
 
 
+def test_runner_clean_tree_check_covers_every_hook_module(raw):
+    """The G1 and G2 hooks are imported from the checkout, so a resumed run must refuse edits to them."""
+    run = _runner()
+    modules = {hook.split(':')[0].replace('.', '/') + '.py'
+               for gate in raw['gates'] for hook in (gate.get('params') or {}).get('hooks', {}).values()}
+    assert modules == {'tasks/public_portfolio/gates.py', 'tasks/dqi/gates.py', 'tasks/dfthcsos/gates.py'}
+    for module in modules:
+        assert any(module == p or module.startswith(p + '/') for p in run.CANDIDATE_PATHS), module
+
+
 def test_runner_refuses_another_zip(tmp_path):
     other = tmp_path / 'other.zip'
     other.write_bytes(b'not the candidate')

@@ -3,8 +3,9 @@
 # invsqrt (36 qubits) and dqi (900 qubits) stay pinned to the output of goodpjw2008 "QCC | Shorter Chemistry
 # Loaders" version 53, as in public-floor-20261203. The 16 chemistry files (405 qubits, 7-bit words) are pinned
 # to the output of his new notebook "QCC | Past the One-Norm Kink | LB 33.62335" version 1: its 15 loaders
-# are byte-identical to the ones shipped before, and its factor is that author's refit of the factor shipped
-# before (manwithacat's HW-32). All 18 files equal the 18 members of the new notebook's output zip.
+# are byte-identical to the ones shipped before, and its factor is, as that notebook states it, that author's
+# refit of the factor shipped before (manwithacat's HW-32). All 18 files equal the 18 members of the new
+# notebook's output zip.
 # Every file is pinned by URL, version and SHA-256 in tasks/public_portfolio/FLOOR-20261203B.json.
 # The new notebook is not a version of the pinned one. Chris put it under the same rules on 2026-12-03
 # ("Yes, same rules"). manwithacat's notebook is no longer the source of any pinned file.

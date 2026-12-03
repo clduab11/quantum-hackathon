@@ -36,9 +36,13 @@ DEFAULT_ZIP = Path(os.environ.get(
 DEFAULT_PACKAGE_ROOT = Path(os.environ.get(
     'PUBLIC_FLOOR_PACKAGE_ROOT', 'C:/Users/cld-main/Desktop/ops/quantum-hackathon-phase0-data'))
 # A candidate is only as committed as these paths; G5 rebuilds them at the recorded revision.
+# tasks/dqi and tasks/dfthcsos hold the G1 and G2 hook modules of those tasks and what they import. The hooks
+# run from the checkout, not from the recorded revision, so a resumed run must refuse edits there too.
 CANDIDATE_PATHS = (
     '.gitattributes',
     'tasks/public_portfolio',
+    'tasks/dqi',
+    'tasks/dfthcsos',
     'configs/gates/public-floor-20261203b.yaml',
     'ledger/evidence/public-floor-20261203b/run_candidate.py',
     'ledger/evidence/public-floor-20261203b/provenance.md',
