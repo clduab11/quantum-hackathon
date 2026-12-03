@@ -106,17 +106,17 @@ def test_malformed_standing_fails_the_build(change):
 def test_page_reads_the_ledger_and_the_standing_file(tmp_path: Path):
     page = build(tmp_path / "public").read_text(encoding="utf-8")
     text = _text(page)
-    # The rank was read at 33.40544 (2026-12-02 14:51:06Z board read; no upload since submission-016).
-    assert "Our public score is 33.40544, rank 220 of 4079 teams on 2 December 2026." in text
+    # The rank was read at 33.62252 (2026-12-02 23:36:56Z board read, after submission-017 scored).
+    assert "Our public score is 33.62252, rank 137 of 4101 teams on 2 December 2026." in text
     assert "The leader scores 35.16799." in text
-    assert "(6th) scores 33.85905" in text
-    assert "invsqrt 34.53 34.53 1.0" in text      # ours, best public, reference
+    assert "(6th) scores 33.86322" in text
+    assert "invsqrt 34.54 34.54 1.0" in text      # ours, best public, reference
     assert "dqi 79.76 80.12 1.0" in text          # ours had one failed shot under our fixed salt
-    assert "dfthcsos 13.47 13.47 1.0" in text    # latest scored upload (submission-016)
+    assert "dfthcsos 13.73 13.74 1.0" in text    # latest scored upload (submission-017); a newer public refit
     assert text.count("waiting for Kaggle") == 0  # every upload has its public score
     for score in ("1.00000", "2.40948", "5.68935", "6.77899", "10.89339", "11.30048", "13.76646",
                   "16.90171", "17.71949", "18.39393", "19.20572", "27.00209", "27.28993", "33.32790",
-                  "33.40543", "33.40544"):
+                  "33.40543", "33.40544", "33.62252"):
         assert score in text
     assert "20 January 2027" in text
 
@@ -150,13 +150,13 @@ def test_page_is_one_plain_screen(tmp_path: Path):
 def test_circuit_draws_the_latest_upload_from_the_ledger(tmp_path: Path):
     page = build(tmp_path / "public").read_text(encoding="utf-8")
     svg = page[page.index("<svg"):page.index("</svg>")]
-    # submission-016: every gate passed on the uploaded zip; G1 and G2 are per circuit.
+    # submission-017: every gate passed on the uploaded zip; G1 and G2 are per circuit.
     assert '<g class="gate pass"><title>G0, all circuits: Passed</title>' in svg
     assert '<g class="gate pass"><title>G2 dqi: Passed</title>' in svg
     assert '<g class="gate pass"><title>G3, all circuits: Passed</title>' in svg
     assert '<g class="gate pass"><title>G5, all circuits: Passed</title>' in svg
     assert "notrun" not in svg and "fail" not in svg
-    for ratio in (">34.53</text>", ">79.76</text>", ">13.47</text>"):
+    for ratio in (">34.54</text>", ">79.76</text>", ">13.73</text>"):
         assert ratio in svg
     assert svg.count('class="inner"') == 3            # G0, G3, G5 are never waived
     text = _text(page)
@@ -311,7 +311,7 @@ def test_unscored_upload_waits_and_the_rank_says_when_it_is_stale():
     text = _text(render_page(shipped, _standing(), {"s-1": 9.5}))
     assert "waiting for Kaggle" in text
     # The latest scored upload is s-1, whose score differs from the one the rank was read at.
-    assert "Our public score is 9.50000, rank 220 of 4079 teams on 2 December 2026, before this " \
+    assert "Our public score is 9.50000, rank 137 of 4101 teams on 2 December 2026, before this " \
            "score came in." in text
 
 
