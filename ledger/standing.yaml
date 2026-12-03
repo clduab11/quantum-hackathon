@@ -12,38 +12,36 @@
 schema: 1
 
 leaderboard:
-  # 2026-12-02 full public board read at 23:36:56Z through Kaggle's public page API (4101 ranked
+  # 2026-12-03 full public board read at 02:44:26Z through Kaggle's public page API (4105 ranked
   # teams; the payload's one other row is Kaggle's unranked sample_submission.zip benchmark),
-  # Claude session for Chris, after submission-017 scored 33.62252. Rank 137 is Kaggle's own Rank
-  # field; 32 teams show 33.62252, ours included, and 105 have a higher score. The public
-  # board's gold line ends at rank 18 (33.63710) and its silver line at rank 205
-  # (33.61945); we show silver. Top of the board: #1 Entangled Team 35.16799,
-  # #2 Cat with 2 Qubits 35.03188, #6 33.86322. Prior standing was the 14:51:06Z read of 2026-12-02
-  # (rank 220 of 4079 at 33.40544, submission-016); at the 2026-12-02T23:15:32Z read, just before the upload,
-  # we stood at rank 358 of 4101.
-  read_at_utc: "2026-12-02T23:36:56+00:00"
-  our_score: 33.62252         # our public score when the rank was read
-  rank: 137
-  teams: 4101
+  # Claude session for Chris, after submission-018 scored 33.62285. Rank 222 is Kaggle's own Rank
+  # field; 117 teams show 33.62285, ours included, and 105 have a higher score. The public
+  # board's gold line ends at rank 18 (33.69920) and its silver line at rank 205
+  # (33.62285); we show bronze. Top of the board: #1 Entangled Team 35.16799,
+  # #2 Cat with 2 Qubits 35.03188, #6 33.87533. Prior standing was the 23:36:56Z read of 2026-12-02
+  # (rank 137 of 4101 at 33.62252, submission-017); at the 2026-12-03T02:13:27Z read, just before the upload,
+  # we stood at rank 250 of 4104.
+  read_at_utc: "2026-12-03T02:44:26+00:00"
+  our_score: 33.62285         # our public score when the rank was read
+  rank: 222
+  teams: 4105
   leader_score: 35.16799
   prize_line_place: 6         # last paid place (D-PRA202-14)
-  prize_line_score: 33.86322
+  prize_line_score: 33.87533
 
 best_public_per_task:
-  # Kaggle publishes no per-task scores. At the notebook-ranking read below, the best public bundle was
-  # version 53 of the notebook we pin (goodpjw2008), listed at 33.62285; submission-017 ships version 52
-  # of it (33.62252, D-CLAUDE-20261202-18). By hash, version 53 differs from what we ship in one file, the
-  # chemistry factor. Figures as we measured them with Google's verifier:
-  #   invsqrt 34.54: 36 qubits, cost 60,127.76, zero failures (the same file in both versions).
+  # Kaggle publishes no per-task scores. At the notebook-ranking read below, the highest listed public
+  # notebook score was 33.62307 (manwithacat), above the 33.62285 of submission-018; that bundle
+  # had not been fetched then; the figures below are those of the bundle we ship (D-CLAUDE-20261203-01) and
+  # are not known to be the best public ones. As we measured them with Google's verifier:
+  #   invsqrt 34.54: 36 qubits, cost 60,127.76, zero failures.
   #   dqi 80.12: 900 qubits, about 316,112 Toffolis per shot, with no failed shot (measured under one
   #     sweep salt; Kaggle's public scores imply the same ratio, computed). Under our fixed salt it
   #     had one failed shot and measured 79.76, which is the "ours" figure on the page.
-  #   dfthcsos 13.74: version 53's factor on the same 15 loaders, 405 qubits, T 12,872, lambda_eff
-  #     46.8640, cost 244,309,440.86 (measured 2026-12-02 23:54 UTC, three passes). What we
-  #     ship measures 13.73 (lambda_eff 46.8654, cost 244,316,574.14).
-  # Upstream credits, as the authors state them: ledger/evidence/public-floor-20261202b/provenance.md.
+  #   dfthcsos 13.74: 405 qubits, T 12,872, lambda_eff 46.8640, cost 244,309,440.86.
+  # Upstream credits, as the authors state them: ledger/evidence/public-floor-20261202c/provenance.md.
   # Earlier floor (2026-11-13, our own G3 measurement of the submission-013 mix): 26.37 / 67.85 / 11.36.
-  read_at_utc: "2026-12-02T23:36:56+00:00"   # the notebook ranking read; the board read is above
+  read_at_utc: "2026-12-03T02:44:26+00:00"   # the notebook ranking read; the board read is above
   invsqrt: 34.54
   dqi: 80.12
   dfthcsos: 13.74
@@ -66,6 +64,7 @@ submission_notes:
   submission-015: "Only changes: a cheaper public square-root circuit (invsqrt) and re-tuned chemistry weights."
   submission-016: "Only change: a slightly cheaper public chemistry circuit (dfthcsos)."
   submission-017: "Cheaper public square-root and chemistry circuits, copied unchanged."
+  submission-018: "Only change: re-tuned public chemistry weights."
 
 # The public Kaggle notebook, once it is published. null hides the link.
 notebook_url: null

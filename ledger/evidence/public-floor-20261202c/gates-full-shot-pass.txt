@@ -1,0 +1,48 @@
+--- attempt 1, started 2026-12-03T00:33:21Z: G0 and G1 passed, G2 stopped on a memory error in the dqi step
+MEMGUARD: peak process memory 2.91 GB
+HEAD a9855837a1f0cf4aa0d2cb8d61df649a2573db0c
+G0 PASS 
+G1 PASS 
+G2 FAIL 
+{
+ "manifest": "<repo>\\ledger\\manifests\\candidates\\public-floor-20261202c.json",
+ "gates": {
+  "G0": "PASS",
+  "G1": "PASS",
+  "G2": "FAIL"
+ },
+ "geometric_mean": null,
+ "shipping_problems": [
+  "G2 not cleared on the current zip",
+  "G3 not cleared on the current zip",
+  "G4 not cleared on the current zip",
+  "G5 not cleared on the current zip",
+  "not every task is measured"
+ ]
+}
+run_candidate: exit 1 after 144s at HEAD a9855837a1f0cf4aa0d2cb8d61df649a2573db0c
+
+--- attempt 2, started 2026-12-03T00:36:55Z: resumed, G2 to G5 passed
+Verifying invsqrt (full shots)...
+Verifying dqi (full shots)...
+Verifying dfthcsos (full shots)...
+MEMGUARD: peak process memory 2.95 GB
+HEAD a9855837a1f0cf4aa0d2cb8d61df649a2573db0c
+G2 PASS 
+G3 PASS 
+G4 PASS 
+G5 PASS 
+{
+ "manifest": "<repo>\\ledger\\manifests\\candidates\\public-floor-20261202c.json",
+ "gates": {
+  "G0": "PASS",
+  "G1": "PASS",
+  "G2": "PASS",
+  "G3": "PASS",
+  "G4": "PASS",
+  "G5": "PASS"
+ },
+ "geometric_mean": 33.571450128336295,
+ "shipping_problems": []
+}
+run_candidate: exit 0 after 5774s at HEAD a9855837a1f0cf4aa0d2cb8d61df649a2573db0c
