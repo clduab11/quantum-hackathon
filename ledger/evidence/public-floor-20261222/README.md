@@ -7,7 +7,9 @@ public circuit files: rank and medals, not prize money (D-CLAUDE-20261222-02).
 
 ## Result
 
-- Kaggle public score: pending when this was written. The source notebook's page score is 33.68330.
+- Kaggle public score **33.68330** (Complete at the 2026-12-22 02:22 UTC read), the source notebook's page score to the
+  last digit. Rank 424 of 5,383 teams at the read that followed, inside the bronze line (rank 538) and outside silver
+  (rank 269). The public board is not the final ranking.
 - Uploaded from a private, unmodified copy: chrisdukes/vqcc-33-6833-lb-adaptive-carry-refit, version 1
   (script version 386191310). Its results.json lists the same 18 member hashes as the source's.
 
