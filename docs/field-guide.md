@@ -126,9 +126,8 @@ gates of compute–copy–uncompute patterns.
 | --- | --- |
 | 2026-10-22 | Start |
 | 2026-11-20 | Mid-Competition Milestone Prize: highest public-leaderboard score at this instant, **public notebook required**, kept public to the end |
-| 2027-01-04 | Longest Leader Prize window closes; qualifying notebooks and datasets must be public by then |
 | 2027-01-13 | Entry deadline and team-merger deadline |
-| 2027-01-20 | Final submission deadline |
+| 2027-01-20 | Final submission deadline and close of the Longest Leader Prize window (D-CLAUDE-20261222-03); for prize participants, qualifying notebooks and datasets are made public after it |
 
 Prizes total $150,000: leaderboard $50k / $25k / $10k / $5k / $5k / $5k for places 1–6, plus $10k
 Mid-Competition Milestone, $10k Longest Leader and three $10k single-task prizes (fusion, combinatorial
@@ -242,7 +241,7 @@ work and the chemistry factor search run in parallel. The 2026-11-20 milestone p
 
 - **Prizes and dates.** It listed the $150k pool and the three single-task prizes but omitted the two
   notebook-gated prizes: the Mid-Competition Milestone (2026-11-20, $10k) and the Longest Leader (window to
-  2027-01-04, $10k). Both require public notebooks and datasets, which changes what "ready" means for a
+  2027-01-20 by the Overview read on 2026-12-22, D-CLAUDE-20261222-03; $10k). Both require public notebooks and datasets, which changes what "ready" means for a
   November upload.
 - **"A focused single-task campaign is strategically valid."** Only with three valid circuits: a failing task
   rejects the zip, and the single-task prize is awarded to a selected submission, not to a bare circuit.
