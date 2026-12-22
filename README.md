@@ -30,8 +30,8 @@ A short field guide; the full, sourced version is [docs/field-guide.md](docs/fie
   by 20.6 %), attack peak qubit count first on `dqi`, and treat the chemistry factorisation, Givens tree and
   QROM layout as one objective because a local circuit win can raise λ_eff.
 - **Calendar (23:59 UTC):** 2026-11-20 Mid-Competition Milestone Prize (public notebook required);
-  2027-01-04 Longest Leader window closes; 2027-01-13 entry and team-merger deadline; 2027-01-20 final
-  submission. Prizes: $150,000 in total, places 1–6 plus $10k milestone, $10k longest leader and three $10k
+  2027-01-13 entry and team-merger deadline; 2027-01-20 final submission and the close of the Longest Leader
+  window (D-CLAUDE-20261222-03). Prizes: $150,000 in total, places 1–6 plus $10k milestone, $10k longest leader and three $10k
   single-task prizes, all under the same licensing and reproducibility duties.
 - **Where we stand (external leaderboard read 2026-11-02; the committed standing moves with PR #81):**
   submission-011 measures 19.21 locally at the fixed salt (invsqrt 13.24× at
